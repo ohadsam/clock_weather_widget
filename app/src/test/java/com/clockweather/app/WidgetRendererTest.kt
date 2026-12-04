@@ -102,9 +102,9 @@ class WidgetRendererTest {
             val withSong = WidgetRenderer.render(ctx, 660, 680, 2f, base.copy(music = song))
             val withRadio = WidgetRenderer.render(ctx, 660, 680, 2f, base.copy(music = radio))
             val hidden = WidgetRenderer.render(ctx, 660, 680, 2f, base.copy(music = song, settings = base.settings.copy(showMusic = false)))
-            assertTrue(opaquePixels(withSong) > opaquePixels(quiet), "the banner adds a pill")
+            assertTrue("the banner adds a pill", opaquePixels(withSong) > opaquePixels(quiet))
             assertTrue(opaquePixels(withRadio) > opaquePixels(quiet))
-            assertEquals(opaquePixels(quiet), opaquePixels(hidden), "the hide switch removes the banner")
+            assertEquals("the hide switch removes the banner", opaquePixels(quiet), opaquePixels(hidden))
             // A tiny widget keeps the clock and must not crash with music on.
             assertTrue(opaquePixels(WidgetRenderer.render(ctx, 220, 140, 2f, base.copy(music = song))) > 0)
         }
