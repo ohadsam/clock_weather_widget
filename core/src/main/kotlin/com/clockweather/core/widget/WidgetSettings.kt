@@ -48,6 +48,8 @@ data class WidgetSettings(
     val showHolidays: Boolean = true,
     val showAlarm: Boolean = true,
     val showAgenda: Boolean = true,
+    /** The small now-playing banner for the owner's music app (OS Music); shown only while that app is active. */
+    val showMusic: Boolean = true,
     val showWorldClocks: Boolean = true,
     val showSteps: Boolean = false,
     val showAirQuality: Boolean = false,
@@ -95,6 +97,8 @@ data class WidgetSettings(
     val specialEventsDays: Int = 7,
     /** DERIVED, never stored by the user: the app sets it from the timer state so the layout plan reserves the row. */
     val timerRowActive: Boolean = false,
+    /** DERIVED like [timerRowActive]: the app sets it while the music app is playing so the layout plan reserves the banner row. */
+    val musicRowActive: Boolean = false,
     /** Notify when rain is about to start at the active place (opt-in; needs the notification permission). */
     val rainAlert: Boolean = false,
     /** Quiet hours: no animations and no alerts between these hours. */
@@ -140,6 +144,7 @@ data class WidgetSettings(
             alarmShowWithinHours = alarmShowWithinHours.coerceIn(0, 168),
             agendaCalendarIds = agendaCalendarIds.take(40),
             timerRowActive = false,
+            musicRowActive = false,
             specialEventsDays = specialEventsDays.coerceIn(1, 30),
             perWidget = perWidget.filter { (k, v) -> k.toIntOrNull() != null && !v.isEmpty }.entries.take(MAX_WIDGETS).associate { it.key to it.value },
             nightPaletteId = if (Palettes.byId(nightPaletteId) != null) nightPaletteId else "midnight",

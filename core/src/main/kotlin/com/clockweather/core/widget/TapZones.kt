@@ -1,7 +1,7 @@
 package com.clockweather.core.widget
 
 /** What a tap on a part of the widget should open. The app maps each to a screen or to the matching other app. */
-enum class TapTarget { CLOCK, DATE, WEATHER, ALARM, TIMERS, AGENDA, WORLD, SUN_STEPS }
+enum class TapTarget { CLOCK, DATE, WEATHER, ALARM, TIMERS, AGENDA, WORLD, SUN_STEPS, MUSIC }
 
 /**
  * Splits the widget height into [ROWS] equal invisible tap rows and says which section each row belongs to, from the same
@@ -20,6 +20,7 @@ object TapZones {
         Section.AGENDA_BANNER -> TapTarget.AGENDA
         Section.WORLD_CLOCKS -> TapTarget.WORLD
         Section.FOOTER -> TapTarget.SUN_STEPS
+        Section.MUSIC_BANNER -> TapTarget.MUSIC
     }
 
     fun rows(plan: LayoutPlan): List<TapTarget> {

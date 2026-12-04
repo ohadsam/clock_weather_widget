@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0
+- Music banner: while the owner's music app (OS Music) is playing, the widget shows a small pill in the widget's own style: current song, next song, and play/pause + skip buttons. A radio broadcast shows the station only (no next, no skip). Tapping the name opens the player.
+- Settings -> Music banner: a switch to hide it, and a button to the system "Notification access" screen (the one permission Android requires to see another app's media session; no notification is read or stored).
+- The banner is planned like every other section (never takes the clock's share, absent on tiny widgets, bottom row), mirrors for Hebrew, buttons have TalkBack labels and 40 dp tap zones. Clock-only and weather widgets never show it.
+
 ## 0.4.0
 - New dashboard card "Today and next": holiday, weather, alarm, next events, timers, special events and sunset / candle lighting in one list.
 - Launcher shortcuts, candle-lighting notification, backup to/from a file, upcoming events on the watch tile.

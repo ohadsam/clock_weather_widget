@@ -323,4 +323,16 @@
     <string name="backup_load_file">טען גיבוי מקובץ</string>
     <string name="backup_file_saved">הגיבוי נשמר לקובץ</string>
     <string name="today_nothing">אין מה להציג להיום כרגע</string>
+
+    <!-- Music banner (OS Music) -->
+    <string name="music_open">פתח את נגן המוזיקה</string>
+    <string name="music_play_pause">נגן או עצור</string>
+    <string name="music_next">השיר הבא</string>
+    <string name="sec_music">באנר מוזיקה</string>
+    <string name="sec_music_sum">השיר או הרדיו שמתנגנים באפליקציית המוזיקה</string>
+    <string name="show_music">הצג באנר מוזיקה</string>
+    <string name="music_hint">כשאפליקציית OS Music מנגנת, מופיע בווידג\'ט פס קטן עם השיר הנוכחי, השיר הבא וכפתורי נגן, עצור ודלג. בשידור רדיו מוצג שם התחנה בלבד. כבו את המתג כדי להסתיר את הפס.</string>
+    <string name="music_access_off">כדי שהפס יופיע צריך לאשר לאפליקציה \"גישה להתראות\". היא לא קוראת התראות, רק רואה מה מתנגן ב-OS Music.</string>
+    <string name="music_access_on">הגישה אושרה. הפס יופיע כשהמוזיקה מנגנת.</string>
+    <string name="music_grant">פתח את הגדרות הגישה</string>
 </resources>

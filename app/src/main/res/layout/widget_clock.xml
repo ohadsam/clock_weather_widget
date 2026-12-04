@@ -119,6 +119,44 @@
             android:layout_weight="1" />
     </LinearLayout>
 
+    <!-- Music banner tap zones. The banner is always the bottom row of the bitmap (30 dp tall, inset 10 dp), so these sit at
+         fixed places; the provider shows the row that matches the language direction, and hides both when the banner is off. -->
+    <LinearLayout
+        android:id="@+id/music_row_ltr"
+        android:layout_width="match_parent"
+        android:layout_height="30dp"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:orientation="horizontal"
+        android:layoutDirection="ltr"
+        android:visibility="gone">
+        <FrameLayout android:id="@+id/music_open_ltr" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:contentDescription="@string/music_open" />
+        <FrameLayout android:id="@+id/music_play_ltr" android:layout_width="40dp" android:layout_height="match_parent"
+            android:contentDescription="@string/music_play_pause" />
+        <FrameLayout android:id="@+id/music_next_ltr" android:layout_width="40dp" android:layout_height="match_parent"
+            android:contentDescription="@string/music_next" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/music_row_rtl"
+        android:layout_width="match_parent"
+        android:layout_height="30dp"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:orientation="horizontal"
+        android:layoutDirection="ltr"
+        android:visibility="gone">
+        <FrameLayout android:id="@+id/music_next_rtl" android:layout_width="40dp" android:layout_height="match_parent"
+            android:contentDescription="@string/music_next" />
+        <FrameLayout android:id="@+id/music_play_rtl" android:layout_width="40dp" android:layout_height="match_parent"
+            android:contentDescription="@string/music_play_pause" />
+        <FrameLayout android:id="@+id/music_open_rtl" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:contentDescription="@string/music_open" />
+    </LinearLayout>
+
     <FrameLayout
         android:id="@+id/tap_settings"
         android:layout_width="40dp"

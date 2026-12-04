@@ -3,7 +3,10 @@
 ## Product
 Widget-first native Android app. The home-screen widget is the product: a big, beautiful, resizable, **transparent** widget (reference: an HTC-Sense-style flip clock over the wallpaper with a dark weather panel below; direction only, not a copy). Shows: flip / digital / analog / minimal clock, weather (current, max/min, "rain expected / sunny"), Gregorian + Hebrew date with holidays, next alarm (from a chosen alarm app, e.g. SmartRing), a rotating banner of today's Google Calendar events, up to 3 extra time zones, sunrise/sunset, optional steps. The app = live preview + settings + weather drill-down (hourly temp / rain / humidity, up to 4 places). Tapping widget regions opens the matching screen.
 
-## Status (2026-11-21, version 0.3.0)
+## Status (2026-12-04, version 0.5.0)
+- 0.5.0 adds the music banner for OS Music: `music/MusicWatcher.kt` (media session via Notification Access), pure rules in `core/.../music/MusicBanner.kt`, `Section.MUSIC_BANNER` (always the bottom row), `showMusic` + derived `musicRowActive`. Needs a phone: access grant, real OS Music session metadata (title, duration, queue for "next"), button taps.
+
+## Earlier status (2026-11-21, version 0.3.0)
 - `:core` green (`gradle :core:test`, ~120 tests). `:app` compiles and passes CI on `main`; every push publishes the signed APK as pre-release `latest`. Art integrated: logo, 16 weather loops, pocket watch (gold, silver, rose), UI spots, 13 holiday badges. Optional pending: round 7 seasonal ornaments (`docs/prompts/ROUND7_SEASONAL_PROMPT.md`).
 - Built: widget (5 types, tap zones per section, smart content, quiet hours, festive/night looks), dashboard of customisable cards with drill-downs, forecast charts, places + map + world places, several labelled timers and date countdowns, updater + share, backup/look codes, permissions and widget-status screens, first-run guide. Nothing here is verified on a phone yet (see AGENT.md "Not verifiable").
 - Next: `docs/PLAN.md` (per-widget settings, emulator UI tests with screenshots, in-app guide screenshots, `/simplify` + `/code-review` passes).
@@ -30,6 +33,11 @@ Widget-first native Android app. The home-screen widget is the product: a big, b
 |---|---|
 | `app/src/androidTest/java/com/clockweather/app/ScreenshotJourneyTest.kt` | Emulator test: walks the main screens and saves screenshots |
 | `app/src/androidTest/java/com/clockweather/app/HomeScreenTest.kt` | Emulator smoke test |
+| `app/src/main/java/com/clockweather/app/music/MusicWatcher.kt` | Follows OS Music's media session; holds "now playing"; sends play/pause/next |
+| `app/src/main/java/com/clockweather/app/music/MusicListenerService.kt` | Empty notification listener, only so Android can grant Notification access |
+| `app/src/main/java/com/clockweather/app/music/MusicActionReceiver.kt` | Receives the banner's button taps (not exported) |
+| `core/src/main/kotlin/com/clockweather/core/music/MusicBanner.kt` | Pure rules of the music banner: text cleaning, radio, next, visibility |
+| `core/src/test/kotlin/com/clockweather/core/music/MusicBannerTest.kt` | Tests of those rules |
 | `app/src/main/java/com/clockweather/app/MainActivity.kt` | App entry + state navigation |
 | `app/src/main/java/com/clockweather/app/WidgetConfigActivity.kt` | Launcher configure hook for the widget |
 | `app/src/main/java/com/clockweather/app/data/AlarmSource.kt` | System next alarm (getNextAlarmClock) |

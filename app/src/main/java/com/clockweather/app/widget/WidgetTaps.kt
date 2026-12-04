@@ -20,6 +20,7 @@ object WidgetTaps {
                 ?: ClockWidgetProvider.open(ctx, "weather", code)
             TapTarget.ALARM -> SourceApps.alarmPending(ctx) ?: ClockWidgetProvider.open(ctx, "detail:alarm", code)
             TapTarget.WORLD, TapTarget.TIMERS -> ClockWidgetProvider.open(ctx, "home", code)
+            TapTarget.MUSIC -> ctx.packageManager.getLaunchIntentForPackage(com.clockweather.core.music.MusicBanner.OS_MUSIC_PACKAGE)?.let { activity(ctx, it, code) } ?: ClockWidgetProvider.open(ctx, "home", code)
             TapTarget.SUN_STEPS -> ClockWidgetProvider.open(ctx, "detail:sun", code)
         }
     }

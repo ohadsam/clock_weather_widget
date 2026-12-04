@@ -25,6 +25,7 @@ Scope: **W** = affects the home-screen widget, **D** = the in-app dashboard, **S
 | `showHolidays` | `Boolean` | `true` | Date line: today's holiday with its badge. |
 | `showAlarm` | `Boolean` | `true` | Next-alarm chip. |
 | `showAgenda` | `Boolean` | `true` | Today's calendar events banner. |
+| `showMusic` | `Boolean` | `true` | Music banner while OS Music plays (needs Notification access). |
 | `showWorldClocks` | `Boolean` | `true` | Extra time-zone row. |
 | `showSteps` | `Boolean` | `false` | Steps today in the footer (also starts `StepWorker`). |
 | `showSunTimes` | `Boolean` | `true` | Sunrise/sunset in the footer. |
@@ -55,6 +56,7 @@ Scope: **W** = affects the home-screen widget, **D** = the in-app dashboard, **S
 | `showAirQuality` | `Boolean` | `false` | Dashboard weather card: one line with air quality, UV and pollen (needs the extra host `air-quality-api.open-meteo.com`; off by default). |
 | `shabbatMode` | `Boolean` | `false` | From candle lighting to nightfall: no animations and no rain alerts; one "candle lighting" notification 15 minutes before it and one "Shabbat ended" notification at nightfall (needs the notification permission). |
 | `showTimers` | `Boolean` | `true` | Show an active stopwatch / countdown as a row in the widget. |
+| `musicRowActive` | `Boolean` | `false` | DERIVED, never stored: the app sets it while OS Music plays so the layout reserves the banner row. |
 | `timerRowActive` | `Boolean` | `false` | DERIVED, never stored by the user: the app sets it from the timer state so the layout plan reserves the row. |
 | `rainAlert` | `Boolean` | `false` | Notify when rain is about to start at the active place (opt-in; needs the notification permission). |
 | `quietHoursEnabled` | `Boolean` | `false` | Quiet hours: no animations and no alerts between these hours. |

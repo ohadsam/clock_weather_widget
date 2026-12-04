@@ -18,8 +18,8 @@ enum class WidgetKind(val id: String, val he: String, val en: String) {
 
     fun shape(s: WidgetSettings): WidgetSettings = when (this) {
         CLASSIC -> s
-        CLOCK -> s.copy(showClock = true, showWeather = false, showAgenda = false, showWorldClocks = false, showAlarm = false, showSteps = false, showSunTimes = false)
-        WEATHER -> s.copy(showClock = false, showWeather = true, showAgenda = false, showWorldClocks = false, showAlarm = false)
+        CLOCK -> s.copy(showClock = true, showWeather = false, showAgenda = false, showMusic = false, showWorldClocks = false, showAlarm = false, showSteps = false, showSunTimes = false)
+        WEATHER -> s.copy(showClock = false, showWeather = true, showAgenda = false, showMusic = false, showWorldClocks = false, showAlarm = false)
         AGENDA -> s.copy(showClock = false, showWeather = false, showAgenda = true, showWorldClocks = false, showSunTimes = false, showSteps = false)
         STRIP -> s
     }

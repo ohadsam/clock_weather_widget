@@ -22,6 +22,7 @@ Five widget types (picker entries): classic (everything), clock only, weather, a
 | Shabbat and Yom Tov mode (calm look, no alerts) | `ShabbatMode`, tick in `ClockWidgetProvider` | `shabbatMode` | `JewishDayTest` |
 | TalkBack sentence for the whole widget; reduce-motion follows the system; High contrast and Big text presets | `Speech`, `WidgetSpeech`, `Preset` | - | `JewishDayTest` |
 | Tap zones: clock -> app, date/events -> calendar, weather -> weather app or our weather screen, alarm -> alarm app, footer -> sun screen, gear -> Settings | `TapZones`, `WidgetTaps`, `widget_clock.xml` | `showSettingsButton`, `weatherAppPackage` | `TapZonesAndHealthTest` |
+| Music banner: current + next song, play/pause/skip, radio station (OS Music) | `MusicWatcher`, `MusicBanner`, `Section.MUSIC_BANNER` | `showMusic` | `MusicBannerTest`, `MusicSectionTest`, `WidgetRendererTest` |
 | Smart content (show only what matters now) | `AutoContent.apply` in `Snapshot` | `autoContent` | `AutoContentTest` |
 | Festive holiday looks, automatic night look | `Season`, `Appearance` | `seasonalTheme`, `autoDayNight`, `nightPaletteId` | `TimerItemsTest` (seasons) |
 | Quiet hours (no animation, no alerts) | `QuietHours`, tick in `ClockWidgetProvider` | `quietHoursEnabled`, `quietFromHour`, `quietToHour` | `TimersTest` |

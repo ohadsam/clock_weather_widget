@@ -17,3 +17,6 @@ New `:core` logic gets a test next to it in the same commit (time passed as a pa
 
 ## Cannot be proven in the sandbox or by CI
 The widget on a real launcher and wallpaper, flip/lid/weather animation smoothness, exact-alarm timing and battery, permission dialogs, notification sound and vibration, Google Calendar content, SmartRing alarms appearing under their package, the OpenStreetMap map and tap, the installer prompt of the in-app update, the step sensor. These are listed in `AGENT.md` -> "Not verifiable here" and must be said plainly in every report.
+
+## Music banner
+`:core` `MusicBannerTest` and `MusicSectionTest` (layout, tap rows, derived flag); `WidgetRendererTest` draws the pill in he/en, song/radio, hidden. Not provable without a phone: the Notification-access grant, real OS Music session data (title, duration, queue) and the button taps.

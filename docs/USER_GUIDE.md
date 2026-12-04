@@ -45,6 +45,10 @@ Settings > Backup and sharing: send your look as a short code, back up all setti
 ## Stopwatch and countdown
 Two dashboard cards. Start either one and it also appears as a row in the widget (minutes, updated every minute); the dashboard shows live seconds. The countdown rings a notification when it ends (allow notifications when asked).
 
+## Music banner
+While OS Music plays, a small bar appears at the bottom of the widget: the song, the next song, and the play/pause and skip buttons (a radio station shows its name only). Tap the name to open the player.
+One-time setup: Settings -> Music banner -> open the access settings and allow ClockWise "Notification access". It does not read your notifications. To hide the bar, turn off "Show the music banner".
+
 ## Rain alert and quiet hours
 Settings > What to show: turn on the rain alert to get one notification shortly before rain starts at your active place. Quiet hours switch off animations and alerts at night.
 

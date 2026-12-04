@@ -17,7 +17,7 @@ class WidgetTest {
         val medium = WidgetLayout.plan(260, 150, full)
         assertTrue(Section.WEATHER_PANEL in medium)
         val large = WidgetLayout.plan(320, 360, full.copy(timerRowActive = true))
-        assertTrue(large.sections.containsAll(Section.values().filter { it != Section.STRIP }))
+        assertTrue(large.sections.containsAll(Section.values().filter { it != Section.STRIP && it != Section.MUSIC_BANNER }))
         assertFalse(Section.TIMERS in WidgetLayout.plan(320, 360, full)) // no row unless a timer is active
         assertTrue(large.clockHeightDp >= 360 * 0.42f)
         assertEquals(Section.CLOCK, large.sections.first())
@@ -88,5 +88,49 @@ class WidgetTest {
             assertTrue(Palettes.contrast(p.accent, p.panel) >= 3.0, "${p.id} accent on panel")
         }
         assertEquals(Palettes.ALL.size, Palettes.ALL.map { it.id }.toSet().size)
+    }
+}
+
+class MusicSectionTest {
+    private val s = WidgetSettings(musicRowActive = true)
+
+    @Test fun bannerAppearsOnlyWhileMusicIsActive() {
+        assertFalse(Section.MUSIC_BANNER in WidgetLayout.plan(320, 360, WidgetSettings()))
+        assertTrue(Section.MUSIC_BANNER in WidgetLayout.plan(320, 360, s))
+    }
+
+    @Test fun hideSettingRemovesTheBanner() {
+        assertFalse(Section.MUSIC_BANNER in WidgetLayout.plan(320, 360, s.copy(showMusic = false)))
+    }
+
+    @Test fun bannerIsAlwaysTheBottomRowSoItsButtonsSitAtAFixedPlace() {
+        for ((w, h) in listOf(320 to 360, 300 to 200, 260 to 150)) {
+            val p = WidgetLayout.plan(w, h, s.copy(timerRowActive = true))
+            if (Section.MUSIC_BANNER in p) assertEquals(Section.MUSIC_BANNER, p.sections.last())
+        }
+        assertEquals(Section.MUSIC_BANNER, WidgetLayout.plan(300, 200, s, WidgetKind.AGENDA).sections.last())
+    }
+
+    @Test fun smallWidgetsKeepTheClockInsteadOfTheBanner() {
+        assertEquals(listOf(Section.CLOCK), WidgetLayout.plan(110, 70, s).sections)
+    }
+
+    @Test fun clockOnlyAndWeatherWidgetsNeverShowIt() {
+        assertFalse(Section.MUSIC_BANNER in WidgetLayout.plan(300, 300, s, WidgetKind.CLOCK))
+        assertFalse(Section.MUSIC_BANNER in WidgetLayout.plan(300, 300, s, WidgetKind.WEATHER))
+    }
+
+    @Test fun clockKeepsItsShareWithTheBanner() {
+        assertTrue(WidgetLayout.plan(320, 260, s).clockHeightDp >= 260 * 0.42f)
+    }
+
+    @Test fun tapRowsOfTheBannerOpenTheMusicApp() {
+        val rows = TapZones.rows(WidgetLayout.plan(300, 200, s, WidgetKind.AGENDA))
+        assertEquals(TapTarget.MUSIC, rows.last())
+    }
+
+    @Test fun derivedFlagIsNeverStoredAndOldSettingsShowTheBanner() {
+        assertFalse(WidgetSettings.decode(WidgetSettings.encode(s)).musicRowActive)
+        assertTrue(WidgetSettings.decode("{\"version\":1}").showMusic)
     }
 }

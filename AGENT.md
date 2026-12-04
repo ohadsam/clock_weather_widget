@@ -1,5 +1,10 @@
 # AGENT.md - memory for the next session
 
+## Music banner (0.5.0, 2026-12-04, built from the OS Music session)
+- Done: pure rules + tests in core, `MUSIC_BANNER` section (bottom row), renderer pill, tap zones in `widget_clock.xml` (two rows, LTR/RTL), `MusicWatcher` + listener service + receiver, settings section, docs.
+- Radio = media-session duration <= 0 (no length). OPEN, phone only: Notification Access grant flow, real OS Music metadata and queue ("next" needs OS Music to publish its queue; Media3 does by default), tap zones on a real launcher, a brief "radio" flash while a song is still loading (duration not known yet).
+- Lesson: this repo's real branch is `main`; the clone's default HEAD was a stale branch 64 commits behind. Always `git fetch origin main` and check the version before editing.
+
 ## Release 0.4.0 (2026-11-22, release checklist by reading + CI)
 - Done since 0.3.0: Wear OS module (`:wear`, date tile + weather/timers/events tile fed over the Data Layer), interval timer, Havdalah + candle-lighting notifications, air quality line, share to WhatsApp / e-mail, launcher shortcuts, backup to a file, daylight arc on the analog dial, rain/snow on the weather card, chain art for the pocket watch, "Today and next" dashboard card, round 7B ornaments (Purim, flag, Hanukkah days).
 - Reviews (by reading the diff): architecture OK (`:core` stays pure; app code only fills facts); security OK (no new permission; Data Layer item is local to the owner's paired devices; backup file import is capped at 200 KB and prefix-checked; exported services are the tile services and the GMS listener only); performance OK (WearSync sends only changes; particles only while animation is on); QA: Today card rows capped at 9, empty state text, old watch payloads still decode.

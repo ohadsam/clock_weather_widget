@@ -19,6 +19,8 @@ data class RenderState(
     val nextAlarm: NextAlarm?,
     val agenda: List<AgendaEvent>,
     val steps: Int? = null,
+    /** What the music app is playing (null = no banner). */
+    val music: com.clockweather.core.music.MusicNow? = null,
     /** Texts of the active timers and the nearest date countdown (empty = no timer row); built by Snapshot at the render time. */
     val timerLines: List<String> = emptyList(),
     /** Flip animation: digits shown before the change and progress 0..1 (null = static). */
