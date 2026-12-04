@@ -39,3 +39,4 @@ Status: DONE (verified as noted) · CODE (written, needs CI/phone proof) · ART 
 | R32 | (owner) Calendar means Google Calendar, not Outlook | DONE in code and docs (device calendar route) |
 | R33 | (owner) Prompts in an organised, copy-ready form | DONE `docs/prompts/00_ALL_PROMPTS_IN_ORDER.md` |
 | R34 | (owner) The app is named **ClockWise**: in the logo (wordmark), the prompt, and the app itself | DONE in strings (app + widget names, he/en), docs, CI APK names, Gradle root, Round 0 prompt (logo lockups + wordmark). applicationId stays `com.clockweather.app` on purpose (in-place updates). Logo ART waits for owner |
+| R35 | (owner) A small banner in the widget while the OS Music app plays: current + next song, play/pause/skip, in ClockWise's own design, radio too, with an option to hide it | CODE 0.2.0 (see CHANGELOG); Notification Access needed once; radio = no next; phone-only proof pending |

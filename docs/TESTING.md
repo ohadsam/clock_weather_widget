@@ -10,5 +10,8 @@
 ## Full regression at the end of a stage
 `gradle :core:test` + CI (app unit tests, lint, assemble) + emulator UI tests with screenshots of every screen and every widget size/style (open the images and LOOK) + usability audit (touch targets 48 dp, contrast over light/dark wallpaper, font 2.0) + live check of the published APK.
 
+## Music banner
+`:core` `MusicBannerTest` + `MusicSectionTest` (layout); `WidgetRendererTest` draws the pill (he/en, song/radio, hidden). Not provable without a phone: the Notification-access grant, real OS Music session metadata (title/duration/queue), and the button taps.
+
 ## Cannot be proven here
 Widget on a real launcher/wallpaper, flip smoothness, exact alarms and battery, permission dialogs, Google Calendar content, Health Connect, SmartRing alarm appearing under its package.

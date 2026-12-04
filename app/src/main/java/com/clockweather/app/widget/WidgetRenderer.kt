@@ -15,6 +15,7 @@ import com.clockweather.core.clock.FlipMath
 import com.clockweather.core.clock.WorldClock
 import com.clockweather.core.hebrew.HebrewDateFormat
 import com.clockweather.core.hebrew.Holidays
+import com.clockweather.core.music.MusicBanner
 import com.clockweather.core.sun.SunTimes
 import com.clockweather.core.weather.TempFormat
 import com.clockweather.core.weather.WeatherOutlook
@@ -35,6 +36,8 @@ import kotlin.math.sin
  */
 object WidgetRenderer {
     private const val MAX_PIXELS = 1_600_000
+    /** Width of one banner button's tap zone; widget_clock.xml uses the same 40 dp. */
+    private const val MUSIC_BUTTON_DP = 40f
 
     fun render(ctx: Context, widthPx: Int, heightPx: Int, density: Float, st: RenderState): Bitmap {
         var w = widthPx.coerceAtLeast(2); var h = heightPx.coerceAtLeast(2); var d = density
@@ -57,7 +60,7 @@ object WidgetRenderer {
         fun dp(v: Float) = v * d
 
         fun paintAll() {
-            val plan = WidgetLayout.plan(wDp.toInt(), hDp.toInt(), st.settings, st.kind)
+            val plan = WidgetLayout.plan(wDp.toInt(), hDp.toInt(), st.settings, st.kind, MusicBanner.lines(st.music) != null)
             if (s.backgroundAlphaPct > 0) {
                 p.style = Paint.Style.FILL; p.color = withAlpha(pal.panel, s.backgroundAlphaPct)
                 c.drawRoundRect(RectF(0f, 0f, c.width.toFloat(), c.height.toFloat()), dp(s.cornerRadiusDp.toFloat()), dp(s.cornerRadiusDp.toFloat()), p)
@@ -72,6 +75,7 @@ object WidgetRenderer {
                     Section.WEATHER_PANEL -> drawWeatherPanel(r)
                     Section.ALARM_CHIP -> drawAlarm(r)
                     Section.AGENDA_BANNER -> drawAgenda(r)
+                    Section.MUSIC_BANNER -> drawMusic(r)
                     Section.WORLD_CLOCKS -> drawWorld(r)
                     Section.FOOTER -> drawFooter(r)
                     Section.STRIP -> drawStrip(r)
@@ -289,6 +293,56 @@ object WidgetRenderer {
             val more = Agenda.moreCount(today)
             if (more > 0) text += "   +$more"
             fitText(text, RectF(box.left + dp(10f), box.top, box.right - dp(10f), box.bottom), pal.panelText, 12f, shadow = false)
+        }
+
+        /**
+         * The now-playing banner: a pill in the same style as the agenda banner. Text on the start side (song, and "next" when
+         * known), buttons on the end side (play/pause, next). The click zones in widget_clock.xml sit on the same spots
+         * (40 dp per button from the end edge), so keep the numbers here and there in step.
+         */
+        fun drawMusic(r: RectF) {
+            val l = MusicBanner.lines(st.music) ?: return
+            val box = RectF(r.left + dp(6f), r.top + dp(2f), r.right - dp(6f), r.bottom - dp(2f))
+            pill(box)
+            val zone = dp(MUSIC_BUTTON_DP)
+            val buttons = if (l.canNext) 2 else 1
+            val btnW = zone * buttons
+            val textBox = if (rtl) RectF(box.left + btnW, box.top, box.right - dp(10f), box.bottom) else RectF(box.left + dp(10f), box.top, box.right - btnW, box.bottom)
+            val align = startAlign()
+            val nowText = (if (l.radio) (if (st.hebrew) "רדיו · " else "Radio · ") else "") + l.now
+            if (l.next != null) {
+                val half = textBox.height() / 2f
+                fitText(nowText, RectF(textBox.left, textBox.top, textBox.right, textBox.top + half), pal.panelText, 10.5f, bold = true, align = align, shadow = false)
+                fitText((if (st.hebrew) "הבא: " else "Next: ") + l.next, RectF(textBox.left, textBox.top + half, textBox.right, textBox.bottom), pal.panelText, 9f, align = align, shadow = false)
+            } else fitText(nowText, textBox, pal.panelText, 11f, bold = true, align = align, shadow = false)
+            // Buttons live at the end edge; with RTL they mirror to the left edge (and the order flips: next, then play).
+            val first = if (rtl) box.left else box.right - btnW
+            val playBox = if (rtl) RectF(first + (if (l.canNext) zone else 0f), box.top, first + (if (l.canNext) zone else 0f) + zone, box.bottom) else RectF(first, box.top, first + zone, box.bottom)
+            drawPlayPause(playBox, l.playing)
+            if (l.canNext) {
+                val nb = if (rtl) RectF(first, box.top, first + zone, box.bottom) else RectF(first + zone, box.top, first + 2 * zone, box.bottom)
+                drawNextGlyph(nb)
+            }
+        }
+
+        private fun drawPlayPause(z: RectF, playing: Boolean) {
+            p.reset(); p.isAntiAlias = true; p.color = pal.panelText; p.style = Paint.Style.FILL
+            val s2 = dp(7f); val cx = z.centerX(); val cy = z.centerY()
+            if (playing) { // pause = two bars
+                c.drawRoundRect(RectF(cx - s2 * 0.75f, cy - s2, cx - s2 * 0.15f, cy + s2), dp(1f), dp(1f), p)
+                c.drawRoundRect(RectF(cx + s2 * 0.15f, cy - s2, cx + s2 * 0.75f, cy + s2), dp(1f), dp(1f), p)
+            } else { // play = triangle (always points right: media icons are not mirrored)
+                val path = android.graphics.Path().apply { moveTo(cx - s2 * 0.6f, cy - s2); lineTo(cx + s2, cy); lineTo(cx - s2 * 0.6f, cy + s2); close() }
+                c.drawPath(path, p)
+            }
+        }
+
+        private fun drawNextGlyph(z: RectF) {
+            p.reset(); p.isAntiAlias = true; p.color = pal.panelText; p.style = Paint.Style.FILL
+            val s2 = dp(6f); val cx = z.centerX(); val cy = z.centerY()
+            val path = android.graphics.Path().apply { moveTo(cx - s2, cy - s2); lineTo(cx + s2 * 0.6f, cy); lineTo(cx - s2, cy + s2); close() }
+            c.drawPath(path, p)
+            c.drawRoundRect(RectF(cx + s2 * 0.7f, cy - s2, cx + s2 * 1.1f, cy + s2), dp(1f), dp(1f), p)
         }
 
         /** Tall agenda widget: the day's events as rows, ongoing first. */

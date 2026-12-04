@@ -13,7 +13,12 @@ import com.clockweather.app.MainActivity
 import com.clockweather.app.R
 import com.clockweather.app.data.SettingsStore
 import com.clockweather.app.data.WeatherWorker
+import com.clockweather.app.music.MusicActionReceiver
+import com.clockweather.app.music.MusicWatcher
 import com.clockweather.core.clock.FlipMath
+import com.clockweather.core.music.MusicBanner
+import com.clockweather.core.widget.Section
+import com.clockweather.core.widget.WidgetLayout
 import com.clockweather.core.clock.WorldClock
 import com.clockweather.core.widget.ClockStyle
 import com.clockweather.core.widget.WidgetKind
@@ -116,9 +121,29 @@ open class ClockWidgetProvider : AppWidgetProvider() {
                 rv.setImageViewBitmap(R.id.widget_image, bmp)
                 rv.setOnClickPendingIntent(R.id.tap_clock, open(context, if (kind == WidgetKind.WEATHER) "weather" else "settings", id * 2))
                 rv.setOnClickPendingIntent(R.id.tap_weather, open(context, "weather", id * 2 + 1))
+                wireMusic(context, rv, st, wDp, hDp)
                 manager.updateAppWidget(id, rv)
             }
         }
+
+        /** Show the banner's tap zones only when the renderer drew the banner (same plan call, same inputs). */
+        private fun wireMusic(context: Context, rv: RemoteViews, st: RenderState, wDp: Int, hDp: Int) {
+            val lines = MusicBanner.lines(st.music)
+            val shown = lines != null && Section.MUSIC_BANNER in WidgetLayout.plan(wDp, hDp, st.settings, st.kind, true)
+            val rtl = st.hebrew
+            rv.setViewVisibility(R.id.music_row_ltr, if (shown && !rtl) android.view.View.VISIBLE else android.view.View.GONE)
+            rv.setViewVisibility(R.id.music_row_rtl, if (shown && rtl) android.view.View.VISIBLE else android.view.View.GONE)
+            if (!shown || lines == null) return
+            val (open, play, next) = if (rtl) Triple(R.id.music_open_rtl, R.id.music_play_rtl, R.id.music_next_rtl) else Triple(R.id.music_open_ltr, R.id.music_play_ltr, R.id.music_next_ltr)
+            val launch = context.packageManager.getLaunchIntentForPackage(MusicBanner.OS_MUSIC_PACKAGE)
+            if (launch != null) rv.setOnClickPendingIntent(open, PendingIntent.getActivity(context, 9001, launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
+            rv.setOnClickPendingIntent(play, musicAction(context, MusicWatcher.ACTION_PLAY_PAUSE, 9002))
+            rv.setViewVisibility(next, if (lines.canNext) android.view.View.VISIBLE else android.view.View.GONE)
+            if (lines.canNext) rv.setOnClickPendingIntent(next, musicAction(context, MusicWatcher.ACTION_NEXT, 9003))
+        }
+
+        private fun musicAction(context: Context, action: String, code: Int): PendingIntent =
+            PendingIntent.getBroadcast(context, code, Intent(context, MusicActionReceiver::class.java).setAction(action), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
 
         private fun sizeDp(o: Bundle, context: Context): Pair<Int, Int> {
             val portrait = context.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT

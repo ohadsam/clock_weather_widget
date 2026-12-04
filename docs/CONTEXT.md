@@ -3,7 +3,10 @@
 ## Product
 Widget-first native Android app. The home-screen widget is the product: a big, beautiful, resizable, **transparent** widget (reference: an HTC-Sense-style flip clock over the wallpaper with a dark weather panel below; direction only, not a copy). Shows: flip / digital / analog / minimal clock, weather (current, max/min, "rain expected / sunny"), Gregorian + Hebrew date with holidays, next alarm (from a chosen alarm app, e.g. SmartRing), a rotating banner of today's Google Calendar events, up to 3 extra time zones, sunrise/sunset, optional steps. The app = live preview + settings + weather drill-down (hourly temp / rain / humidity, up to 4 places). Tapping widget regions opens the matching screen.
 
-## Status (2026-11-19, version 0.1.0 - foundation)
+## Status (2026-12-04, version 0.2.0 - music banner)
+- 0.2.0: music banner for OS Music (`music/MusicWatcher.kt` reads the media session through Notification Access; pure rules in `core/.../music/MusicBanner.kt`; `Section.MUSIC_BANNER` is always the bottom row; settings `showMusic`). Needs a phone to prove: access grant, real session metadata, queue-based "next", button taps.
+
+## Status of the foundation (2026-11-19, version 0.1.0)
 - `:core` complete for batch 1-2 and green (`gradle :core:test`). `:app` written but never compiled (needs CI). Widget art is placeholder until ChatGPT rounds arrive (`docs/PENDING_CHATGPT_PROMPTS.md`).
 - Next: `docs/PLAN.md`.
 
@@ -36,6 +39,9 @@ Widget-first native Android app. The home-screen widget is the product: a big, b
 | `app/src/main/java/com/clockweather/app/data/SettingsStore.kt` | Settings persistence |
 | `app/src/main/java/com/clockweather/app/data/WeatherRepository.kt` | Forecast fetch + cache + place search |
 | `app/src/main/java/com/clockweather/app/data/WeatherWorker.kt` | 30-minute weather refresh (WorkManager) |
+| `app/src/main/java/com/clockweather/app/music/MusicWatcher.kt` | Follows OS Music's media session; holds "now playing"; sends play/pause/next |
+| `app/src/main/java/com/clockweather/app/music/MusicListenerService.kt` | Empty notification listener: only so Android can grant Notification access |
+| `app/src/main/java/com/clockweather/app/music/MusicActionReceiver.kt` | Receives the banner's button taps (not exported) |
 | `app/src/main/java/com/clockweather/app/ui/Components.kt` | Shared Compose components |
 | `app/src/main/java/com/clockweather/app/ui/HomeScreen.kt` | Home: live preview + shortcuts |
 | `app/src/main/java/com/clockweather/app/ui/SettingsScreen.kt` | Settings sections |
@@ -49,6 +55,8 @@ Widget-first native Android app. The home-screen widget is the product: a big, b
 | `app/src/main/java/com/clockweather/app/widget/WidgetRenderer.kt` | Draws the widget bitmap (all styles and sections) |
 | `app/src/test/java/com/clockweather/app/WidgetRendererTest.kt` | Robolectric renderer tests |
 | `core/src/main/kotlin/com/clockweather/core/agenda/Agenda.kt` | Today's events, rotation, banner text |
+| `core/src/main/kotlin/com/clockweather/core/music/MusicBanner.kt` | Pure rules of the music banner: text cleaning, radio, next, visibility |
+| `core/src/test/kotlin/com/clockweather/core/music/MusicBannerTest.kt` | Tests of those rules |
 | `core/src/main/kotlin/com/clockweather/core/alarm/AlarmIndicator.kt` | Next-alarm filtering and label |
 | `core/src/main/kotlin/com/clockweather/core/clock/FlipMath.kt` | Flip-card animation math |
 | `core/src/main/kotlin/com/clockweather/core/clock/WorldClock.kt` | Extra time-zone clocks, flip digits |

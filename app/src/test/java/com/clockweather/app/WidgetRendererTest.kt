@@ -92,4 +92,21 @@ class WidgetRendererTest {
         val bmp = WidgetRenderer.render(ctx, 600, 400, 2f, state(ClockStyle.DIGITAL, false).let { it.copy(settings = it.settings.copy(showWeather = false)) })
         assertEquals("top-left corner must stay transparent", 0, bmp.getPixel(1, 1) ushr 24)
     }
+
+    @Test fun musicBannerDrawsOnlyWhenMusicIsActiveAndNeverBreaksSmallWidgets() {
+        val song = com.clockweather.core.music.MusicNow("Yerushalayim shel zahav", "Shuli", nextTitle = "Hallelujah", playing = true)
+        val radio = com.clockweather.core.music.MusicNow("Kan Gimel", radio = true, playing = true)
+        for (hebrew in listOf(true, false)) {
+            val base = state(ClockStyle.FLIP, hebrew)
+            val quiet = WidgetRenderer.render(ctx, 660, 680, 2f, base)
+            val withSong = WidgetRenderer.render(ctx, 660, 680, 2f, base.copy(music = song))
+            val withRadio = WidgetRenderer.render(ctx, 660, 680, 2f, base.copy(music = radio))
+            val hidden = WidgetRenderer.render(ctx, 660, 680, 2f, base.copy(music = song, settings = base.settings.copy(showMusic = false)))
+            assertTrue(opaquePixels(withSong) > opaquePixels(quiet), "the banner adds a pill")
+            assertTrue(opaquePixels(withRadio) > opaquePixels(quiet))
+            assertEquals(opaquePixels(quiet), opaquePixels(hidden), "the hide switch removes the banner")
+            // A tiny widget keeps the clock and must not crash with music on.
+            assertTrue(opaquePixels(WidgetRenderer.render(ctx, 220, 140, 2f, base.copy(music = song))) > 0)
+        }
+    }
 }

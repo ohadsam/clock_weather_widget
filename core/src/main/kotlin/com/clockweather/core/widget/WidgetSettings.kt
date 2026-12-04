@@ -37,6 +37,8 @@ data class WidgetSettings(
     val showHolidays: Boolean = true,
     val showAlarm: Boolean = true,
     val showAgenda: Boolean = true,
+    /** The small now-playing banner for the owner's music app; shown only while that app is active. */
+    val showMusic: Boolean = true,
     val showWorldClocks: Boolean = true,
     val showSteps: Boolean = false,
     val showSunTimes: Boolean = true,

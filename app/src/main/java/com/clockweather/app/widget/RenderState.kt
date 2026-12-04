@@ -19,6 +19,8 @@ data class RenderState(
     val nextAlarm: NextAlarm?,
     val agenda: List<AgendaEvent>,
     val steps: Int? = null,
+    /** What the music app is playing (null = banner not planned). */
+    val music: com.clockweather.core.music.MusicNow? = null,
     /** Flip animation: digits shown before the change and progress 0..1 (null = static). */
     val flipFrom: IntArray? = null,
     val flipProgress: Float = 1f,

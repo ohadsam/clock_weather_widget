@@ -94,6 +94,8 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onBack
             Text(stringResource(R.string.show_hint), style = MaterialTheme.typography.bodySmall)
         }
 
+        MusicSection(s, onChange)
+
         PlacesSection(s, onChange)
 
         SectionCard(stringResource(R.string.sec_clocks), stringResource(R.string.sec_clocks_sum, s.worldClocks.size)) {
@@ -230,3 +232,28 @@ private fun CalendarSection(s: WidgetSettings, onChange: (WidgetSettings) -> Uni
         }
     }
 }
+
+/** The music banner: a hide switch and the one-time "Notification access" permission (needed to see what OS Music plays). */
+@Composable
+private fun MusicSection(s: WidgetSettings, onChange: (WidgetSettings) -> Unit) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    var granted by remember { mutableStateOf(musicAccessGranted(ctx)) }
+    androidx.compose.runtime.DisposableEffect(ctx) { // re-check when the person comes back from the system screen
+        val owner = ctx as? androidx.lifecycle.LifecycleOwner
+        val obs = androidx.lifecycle.LifecycleEventObserver { _, e -> if (e == androidx.lifecycle.Lifecycle.Event.ON_RESUME) granted = musicAccessGranted(ctx) }
+        owner?.lifecycle?.addObserver(obs)
+        onDispose { owner?.lifecycle?.removeObserver(obs) }
+    }
+    SectionCard(stringResource(R.string.sec_music), stringResource(R.string.sec_music_sum)) {
+        SwitchRow(stringResource(R.string.show_music), s.showMusic) { onChange(s.copy(showMusic = it)) }
+        Text(stringResource(R.string.music_hint), style = MaterialTheme.typography.bodySmall)
+        Text(stringResource(if (granted) R.string.music_access_on else R.string.music_access_off), style = MaterialTheme.typography.bodyMedium)
+        if (!granted) OutlinedButton(
+            onClick = { ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        ) { Text(stringResource(R.string.music_grant)) }
+    }
+}
+
+private fun musicAccessGranted(ctx: android.content.Context): Boolean =
+    androidx.core.app.NotificationManagerCompat.getEnabledListenerPackages(ctx).contains(ctx.packageName)

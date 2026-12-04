@@ -31,6 +31,7 @@ object Snapshot {
         return RenderState(
             settings = s, kind = kind, now = now, zone = zone, hebrew = isHebrew(ctx, s.language), forecast = forecast,
             nextAlarm = if (shaped.showAlarm) AlarmSource.next(ctx) else null, agenda = agenda,
+            music = if (shaped.showMusic) com.clockweather.app.music.MusicWatcher.now() else null,
             flipFrom = flipFrom, flipProgress = progress,
         )
     }

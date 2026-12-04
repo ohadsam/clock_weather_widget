@@ -18,6 +18,10 @@ In the launcher's widget picker you will find: **Full dashboard**, **Clock**, **
 - **Calendar (Google)**: allow read-only access to the device calendar (Google Calendar syncs into it), choose calendars, how often the banner switches between events.
 - **Weather and dates**: Fahrenheit, rain threshold, Hebrew date changes at sunset, holidays as in Israel or abroad.
 
+## Music banner
+While OS Music plays, a small bar appears at the bottom of the widget: the song, the next song and the play/pause and skip buttons (a radio station shows its name only). Tap the name to open the player.
+One-time setup: Settings -> Music banner -> open the access settings and allow ClockWise "Notification access". It does not read your notifications. To hide the bar, turn off "Show the music banner".
+
 ## Weather details
 Tap the weather area of the widget (or "Weather details"): current conditions, max/min, rain outlook, sunrise/sunset and an hour-by-hour list (temperature, rain chance, humidity) for three days.
 

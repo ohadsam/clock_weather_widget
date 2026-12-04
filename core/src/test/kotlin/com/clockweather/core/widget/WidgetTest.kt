@@ -17,7 +17,7 @@ class WidgetTest {
         val medium = WidgetLayout.plan(260, 150, full)
         assertTrue(Section.WEATHER_PANEL in medium)
         val large = WidgetLayout.plan(320, 360, full)
-        assertTrue(large.sections.containsAll(Section.values().filter { it != Section.STRIP }))
+        assertTrue(large.sections.containsAll(Section.values().filter { it != Section.STRIP && it != Section.MUSIC_BANNER }))
         assertTrue(large.clockHeightDp >= 360 * 0.42f)
         assertEquals(Section.CLOCK, large.sections.first())
     }
@@ -87,5 +87,36 @@ class WidgetTest {
             assertTrue(Palettes.contrast(p.accent, p.panel) >= 3.0, "${p.id} accent on panel")
         }
         assertEquals(Palettes.ALL.size, Palettes.ALL.map { it.id }.toSet().size)
+    }
+}
+
+class MusicSectionTest {
+    private val s = WidgetSettings()
+
+    @Test fun bannerAppearsOnlyWhileMusicIsActive() {
+        assertFalse(Section.MUSIC_BANNER in WidgetLayout.plan(320, 360, s))
+        assertTrue(Section.MUSIC_BANNER in WidgetLayout.plan(320, 360, s, musicActive = true))
+    }
+
+    @Test fun hideSettingRemovesTheBanner() {
+        assertFalse(Section.MUSIC_BANNER in WidgetLayout.plan(320, 360, s.copy(showMusic = false), musicActive = true))
+    }
+
+    @Test fun smallWidgetsKeepTheClockInsteadOfTheBanner() {
+        assertEquals(listOf(Section.CLOCK), WidgetLayout.plan(110, 70, s, musicActive = true).sections)
+    }
+
+    @Test fun agendaWidgetCanShowItButClockOnlyWidgetCannot() {
+        assertTrue(Section.MUSIC_BANNER in WidgetLayout.plan(300, 200, s, WidgetKind.AGENDA, musicActive = true))
+        assertFalse(Section.MUSIC_BANNER in WidgetLayout.plan(300, 300, s, WidgetKind.CLOCK, musicActive = true))
+    }
+
+    @Test fun clockKeepsItsShareWithTheBanner() {
+        val p = WidgetLayout.plan(320, 260, s, musicActive = true)
+        assertTrue(p.clockHeightDp >= 260 * 0.42f)
+    }
+
+    @Test fun oldSavedSettingsDefaultToShowingIt() {
+        assertTrue(WidgetSettings.decode("{\"version\":1}").showMusic)
     }
 }
