@@ -44,6 +44,8 @@ fun BackupSection(s: WidgetSettings, onChange: (WidgetSettings) -> Unit) {
     }
     SectionCard(stringResource(R.string.sec_backup), stringResource(R.string.sec_backup_sum)) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.migrate_hint), style = MaterialTheme.typography.bodySmall)
+            Button(onClick = { if (!migrateSend(ctx, LookCode.encodeBackup(s))) result = R.string.code_invalid }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.migrate_send)) }
             Text(stringResource(R.string.backup_hint), style = MaterialTheme.typography.bodySmall)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = { share(ctx, LookCode.encodeLook(s)) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.share_look)) }
@@ -69,3 +71,15 @@ private fun share(ctx: Context, text: String) {
     val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
     ctx.startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 }
+
+/** "Move to a new phone": the backup goes to a private cache file and the share sheet offers Bluetooth, Quick Share, WhatsApp... Nothing is sent unless the person picks a target. */
+private fun migrateSend(ctx: Context, text: String): Boolean = try {
+    val dir = java.io.File(ctx.cacheDir, "share").apply { mkdirs() }
+    val file = java.io.File(dir, "ClockWise-backup.txt").apply { writeText(text, Charsets.UTF_8) }
+    val uri = androidx.core.content.FileProvider.getUriForFile(ctx, "${ctx.packageName}.fileprovider", file)
+    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_STREAM, uri)
+        .putExtra(Intent.EXTRA_SUBJECT, ctx.getString(R.string.migrate_subject)).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    send.clipData = android.content.ClipData.newRawUri("ClockWise-backup.txt", uri)
+    ctx.startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    true
+} catch (_: Exception) { false }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0
+- "Move to a new phone" (Settings -> Backup and sharing): writes the full backup (`CWB1:` text) to a private cache file and opens the share sheet (Bluetooth, Quick Share, WhatsApp, Drive); on the new phone "Load backup from file" restores it. Nothing is sent unless the person picks a target; no new permission.
+- Wording: the music app is now called SoundLikeIt (package unchanged).
+
 ## 0.5.1
 - OS Music is optional: when it is not installed, Settings -> Music banner says so and hides the "Notification access" button; the widget never shows the banner and nothing fails (taps fall back to the clock). Test `noMusicAppMeansNoBannerAndNoFailure`.
 

@@ -41,6 +41,7 @@ Settings > What to show: "Festive look on holidays" and "Automatic day and night
 
 ## Backup and sharing
 Settings > Backup and sharing: send your look as a short code, back up all settings as text, and paste a code to apply it.
+Moving to a new phone: Settings > Backup and sharing > "Move to a new phone", choose Bluetooth / Quick Share / WhatsApp. On the new phone install ClockWise and tap "Load backup from file".
 
 ## Stopwatch and countdown
 Two dashboard cards. Start either one and it also appears as a row in the widget (minutes, updated every minute); the dashboard shows live seconds. The countdown rings a notification when it ends (allow notifications when asked).

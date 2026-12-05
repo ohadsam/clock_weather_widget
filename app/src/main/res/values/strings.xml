@@ -151,7 +151,8 @@
 • תחזית לפי שעות עם גרפים מונפשים: טמפרטורה, משקעים, לחות
 • כמה מקומות במקביל
 • צאת הכוכבים והדלקת נרות
-• מסך הרשאות</string>
+• מסך הרשאות
+• העברה לטלפון חדש: שולחים את הגיבוי בבלוטות או ב-Quick Share</string>
     <string name="steps_unsupported">אין במכשיר הזה חיישן צעדים.</string>
     <string name="perm_steps">פעילות גופנית (צעדים)</string>
     <string name="perm_steps_why">לספירת הצעדים היום, מחיישן הצעדים של הטלפון. לא נשלח לשום מקום.</string>
@@ -319,21 +320,24 @@
     <string name="shortcut_settings">הגדרות</string>
     <string name="shortcut_settings_long">פתח את ההגדרות</string>
     <string name="channel_candle">הדלקת נרות</string>
+    <string name="migrate_hint">להעביר לטלפון חדש: לוחצים כאן ובוחרים בלוטות או Quick Share או וואטסאפ. בטלפון החדש מתקינים את ClockWise ולוחצים "טען גיבוי מקובץ". שום דבר לא נשלח בלי שבחרת לאן.</string>
+    <string name="migrate_send">📲 העבר לטלפון חדש</string>
+    <string name="migrate_subject">גיבוי ClockWise</string>
     <string name="backup_save_file">שמור גיבוי לקובץ</string>
     <string name="backup_load_file">טען גיבוי מקובץ</string>
     <string name="backup_file_saved">הגיבוי נשמר לקובץ</string>
     <string name="today_nothing">אין מה להציג להיום כרגע</string>
 
-    <!-- Music banner (OS Music) -->
+    <!-- Music banner (SoundLikeIt) -->
     <string name="music_open">פתח את נגן המוזיקה</string>
     <string name="music_play_pause">נגן או עצור</string>
     <string name="music_next">השיר הבא</string>
     <string name="sec_music">באנר מוזיקה</string>
     <string name="sec_music_sum">השיר או הרדיו שמתנגנים באפליקציית המוזיקה</string>
     <string name="show_music">הצג באנר מוזיקה</string>
-    <string name="music_hint">כשאפליקציית OS Music מנגנת, מופיע בווידג\'ט פס קטן עם השיר הנוכחי, השיר הבא וכפתורי נגן, עצור ודלג. בשידור רדיו מוצג שם התחנה בלבד. כבו את המתג כדי להסתיר את הפס.</string>
-    <string name="music_access_off">כדי שהפס יופיע צריך לאשר לאפליקציה \"גישה להתראות\". היא לא קוראת התראות, רק רואה מה מתנגן ב-OS Music.</string>
+    <string name="music_hint">כשאפליקציית SoundLikeIt מנגנת, מופיע בווידג\'ט פס קטן עם השיר הנוכחי, השיר הבא וכפתורי נגן, עצור ודלג. בשידור רדיו מוצג שם התחנה בלבד. כבו את המתג כדי להסתיר את הפס.</string>
+    <string name="music_access_off">כדי שהפס יופיע צריך לאשר לאפליקציה \"גישה להתראות\". היא לא קוראת התראות, רק רואה מה מתנגן ב-SoundLikeIt.</string>
     <string name="music_access_on">הגישה אושרה. הפס יופיע כשהמוזיקה מנגנת.</string>
-    <string name="music_not_installed">אפליקציית OS Music לא מותקנת בטלפון הזה, ולכן אין פס מוזיקה. הכול ממשיך לעבוד כרגיל; אם תתקינו אותה, הפס יופיע כאן.</string>
+    <string name="music_not_installed">אפליקציית SoundLikeIt לא מותקנת בטלפון הזה, ולכן אין פס מוזיקה. הכול ממשיך לעבוד כרגיל; אם תתקינו אותה, הפס יופיע כאן.</string>
     <string name="music_grant">פתח את הגדרות הגישה</string>
 </resources>
