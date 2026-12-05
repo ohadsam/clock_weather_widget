@@ -98,7 +98,9 @@ class WidgetRendererTest {
         val song = com.clockweather.core.music.MusicNow("Yerushalayim shel zahav", "Shuli", nextTitle = "Hallelujah", playing = true)
         val radio = com.clockweather.core.music.MusicNow("Kan Gimel", radio = true, playing = true)
         for (hebrew in listOf(true, false)) {
-            val base = state(ClockStyle.FLIP, hebrew)
+            // A lean widget (clock only + music) so the banner has room: with every default section on, the planner rightly drops the banner first.
+            val full = state(ClockStyle.FLIP, hebrew)
+            val base = full.copy(settings = full.settings.copy(showWeather = false, showGregorianDate = false, showHebrewDate = false, showHolidays = false, showAlarm = false, showAgenda = false, showWorldClocks = false, showSunTimes = false, showSteps = false, showTimers = false))
             val quiet = WidgetRenderer.render(ctx, 660, 680, 2f, base)
             val withSong = WidgetRenderer.render(ctx, 660, 680, 2f, base.copy(music = song, settings = base.settings.copy(musicRowActive = true)))
             val withRadio = WidgetRenderer.render(ctx, 660, 680, 2f, base.copy(music = radio, settings = base.settings.copy(musicRowActive = true)))
