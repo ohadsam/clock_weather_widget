@@ -37,6 +37,9 @@ object MusicWatcher {
         override fun onSessionDestroyed() { setController(null) }
     }
 
+    /** Is OS Music on this phone? It is optional: when it is not, the banner simply never appears and nothing here fails. */
+    fun installed(ctx: Context): Boolean = runCatching { ctx.packageManager.getPackageInfo(MusicBanner.OS_MUSIC_PACKAGE, 0) }.isSuccess
+
     /** What the widget shows right now (null = the music app is not active or access is not granted). */
     fun now(): MusicNow? = current
 

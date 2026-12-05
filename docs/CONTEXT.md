@@ -3,7 +3,8 @@
 ## Product
 Widget-first native Android app. The home-screen widget is the product: a big, beautiful, resizable, **transparent** widget (reference: an HTC-Sense-style flip clock over the wallpaper with a dark weather panel below; direction only, not a copy). Shows: flip / digital / analog / minimal clock, weather (current, max/min, "rain expected / sunny"), Gregorian + Hebrew date with holidays, next alarm (from a chosen alarm app, e.g. SmartRing), a rotating banner of today's Google Calendar events, up to 3 extra time zones, sunrise/sunset, optional steps. The app = live preview + settings + weather drill-down (hourly temp / rain / humidity, up to 4 places). Tapping widget regions opens the matching screen.
 
-## Status (2026-12-04, version 0.5.0)
+## Status (2026-12-05, version 0.5.1)
+- 0.5.1: OS Music is optional - `MusicWatcher.installed()` lets Settings say it is not installed (no permission button); every other path was already null-safe (no session, no launch intent).
 - 0.5.0 adds the music banner for OS Music: `music/MusicWatcher.kt` (media session via Notification Access), pure rules in `core/.../music/MusicBanner.kt`, `Section.MUSIC_BANNER` (always the bottom row), `showMusic` + derived `musicRowActive`. Needs a phone: access grant, real OS Music session metadata (title, duration, queue for "next"), button taps.
 
 ## Earlier status (2026-11-21, version 0.3.0)

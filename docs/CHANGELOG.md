@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.1
+- OS Music is optional: when it is not installed, Settings -> Music banner says so and hides the "Notification access" button; the widget never shows the banner and nothing fails (taps fall back to the clock). Test `noMusicAppMeansNoBannerAndNoFailure`.
+
 ## 0.5.0
 - Music banner: while the owner's music app (OS Music) is playing, the widget shows a small pill in the widget's own style: current song, next song, and play/pause + skip buttons. A radio broadcast shows the station only (no next, no skip). Tapping the name opens the player.
 - Settings -> Music banner: a switch to hide it, and a button to the system "Notification access" screen (the one permission Android requires to see another app's media session; no notification is read or stored).

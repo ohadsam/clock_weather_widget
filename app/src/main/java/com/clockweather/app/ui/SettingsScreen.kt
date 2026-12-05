@@ -309,15 +309,20 @@ private fun CalendarSection(s: WidgetSettings, onChange: (WidgetSettings) -> Uni
 private fun MusicSection(s: WidgetSettings, onChange: (WidgetSettings) -> Unit) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
     var granted by remember { mutableStateOf(musicAccessGranted(ctx)) }
+    var installed by remember { mutableStateOf(com.clockweather.app.music.MusicWatcher.installed(ctx)) }
     androidx.compose.runtime.DisposableEffect(ctx) { // re-check when the person comes back from the system screen
         val owner = ctx as? androidx.lifecycle.LifecycleOwner
-        val obs = androidx.lifecycle.LifecycleEventObserver { _, e -> if (e == androidx.lifecycle.Lifecycle.Event.ON_RESUME) granted = musicAccessGranted(ctx) }
+        val obs = androidx.lifecycle.LifecycleEventObserver { _, e -> if (e == androidx.lifecycle.Lifecycle.Event.ON_RESUME) { granted = musicAccessGranted(ctx); installed = com.clockweather.app.music.MusicWatcher.installed(ctx) } }
         owner?.lifecycle?.addObserver(obs)
         onDispose { owner?.lifecycle?.removeObserver(obs) }
     }
     SectionCard(stringResource(R.string.sec_music), stringResource(R.string.sec_music_sum)) {
         SwitchRow(stringResource(R.string.show_music), s.showMusic) { onChange(s.copy(showMusic = it)) }
         Text(stringResource(R.string.music_hint), style = MaterialTheme.typography.bodySmall)
+        if (!installed) { // the music app is optional: without it there is nothing to show and nothing to allow
+            Text(stringResource(R.string.music_not_installed), style = MaterialTheme.typography.bodyMedium)
+            return@SectionCard
+        }
         Text(stringResource(if (granted) R.string.music_access_on else R.string.music_access_off), style = MaterialTheme.typography.bodyMedium)
         if (!granted) OutlinedButton(
             onClick = { ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) },

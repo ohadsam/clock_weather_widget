@@ -334,5 +334,6 @@
     <string name="music_hint">While OS Music is playing, the widget shows a small bar with the current song, the next song and play, pause and skip buttons. For a radio broadcast it shows the station only. Turn the switch off to hide the bar.</string>
     <string name="music_access_off">For the bar to appear, allow \"Notification access\" for this app. It does not read your notifications; it only sees what OS Music is playing.</string>
     <string name="music_access_on">Access is allowed. The bar appears while music plays.</string>
+    <string name="music_not_installed">OS Music is not installed on this phone, so there is no music bar. Everything else works as usual; if you install it, the bar will appear here.</string>
     <string name="music_grant">Open access settings</string>
 </resources>
