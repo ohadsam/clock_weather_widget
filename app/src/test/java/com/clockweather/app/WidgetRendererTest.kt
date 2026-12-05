@@ -13,6 +13,7 @@ import com.clockweather.core.widget.PlaceSetting
 import com.clockweather.core.widget.WidgetKind
 import com.clockweather.core.widget.WidgetSettings
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -102,8 +103,9 @@ class WidgetRendererTest {
             val withSong = WidgetRenderer.render(ctx, 660, 680, 2f, base.copy(music = song, settings = base.settings.copy(musicRowActive = true)))
             val withRadio = WidgetRenderer.render(ctx, 660, 680, 2f, base.copy(music = radio, settings = base.settings.copy(musicRowActive = true)))
             val hidden = WidgetRenderer.render(ctx, 660, 680, 2f, base.copy(music = song, settings = base.settings.copy(showMusic = false, musicRowActive = true)))
-            assertTrue("the banner adds a pill", opaquePixels(withSong) > opaquePixels(quiet))
-            assertTrue(opaquePixels(withRadio) > opaquePixels(quiet))
+            // The banner takes a bottom row and the clock above it scales down, so the opaque-pixel count can go either way: what must hold is that the picture changes.
+            assertFalse("the banner changes the widget", withSong.sameAs(quiet))
+            assertFalse("a radio banner changes the widget", withRadio.sameAs(quiet))
             assertEquals("the hide switch removes the banner", opaquePixels(quiet), opaquePixels(hidden))
             // A tiny widget keeps the clock and must not crash with music on.
             assertTrue(opaquePixels(WidgetRenderer.render(ctx, 220, 140, 2f, base.copy(music = song, settings = base.settings.copy(musicRowActive = true)))) > 0)
