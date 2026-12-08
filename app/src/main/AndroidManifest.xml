@@ -37,17 +37,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ClockWeather">
 
-        <!-- Lets the user grant "Notification access" so the widget can show what the music app plays. It reads no notifications. -->
-        <service
-            android:name=".music.MusicListenerService"
-            android:exported="true"
-            android:label="@string/app_name"
-            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
-            <intent-filter>
-                <action android:name="android.service.notification.NotificationListenerService" />
-            </intent-filter>
-        </service>
-
         <receiver android:name=".music.MusicActionReceiver" android:exported="false" />
 
         <activity

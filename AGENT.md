@@ -1,5 +1,8 @@
 # AGENT.md - memory for the next session
 
+## 0.6.1 install fix (2026-12-08)
+- Owner could not install: Play Protect "App blocked to protect the device". Cause = `NotificationListenerService` declared for the music banner (0.5.0). Removed it; test guard added. NOT verified on a phone (only the owner can confirm the install). Music banner needs a permission-free source (SoundLikeIt would have to publish its state: broadcast or read-only provider) - open.
+
 ## Music banner (0.5.0, 2026-12-04, built from the OS Music session)
 - Done: pure rules + tests in core, `MUSIC_BANNER` section (bottom row), renderer pill, tap zones in `widget_clock.xml` (two rows, LTR/RTL), `MusicWatcher` + listener service + receiver, settings section, docs.
 - Radio = media-session duration <= 0 (no length). OPEN, phone only: Notification Access grant flow, real OS Music metadata and queue ("next" needs OS Music to publish its queue; Media3 does by default), tap zones on a real launcher, a brief "radio" flash while a song is still loading (duration not known yet).

@@ -304,32 +304,12 @@ private fun CalendarSection(s: WidgetSettings, onChange: (WidgetSettings) -> Uni
     }
 }
 
-/** The music banner: a hide switch and the one-time "Notification access" permission (needed to see what OS Music plays). */
+/** The music banner: a hide switch. There is no live music source in this build (no "Notification access": Play Protect blocks apps that declare it). */
 @Composable
 private fun MusicSection(s: WidgetSettings, onChange: (WidgetSettings) -> Unit) {
-    val ctx = androidx.compose.ui.platform.LocalContext.current
-    var granted by remember { mutableStateOf(musicAccessGranted(ctx)) }
-    var installed by remember { mutableStateOf(com.clockweather.app.music.MusicWatcher.installed(ctx)) }
-    androidx.compose.runtime.DisposableEffect(ctx) { // re-check when the person comes back from the system screen
-        val owner = ctx as? androidx.lifecycle.LifecycleOwner
-        val obs = androidx.lifecycle.LifecycleEventObserver { _, e -> if (e == androidx.lifecycle.Lifecycle.Event.ON_RESUME) { granted = musicAccessGranted(ctx); installed = com.clockweather.app.music.MusicWatcher.installed(ctx) } }
-        owner?.lifecycle?.addObserver(obs)
-        onDispose { owner?.lifecycle?.removeObserver(obs) }
-    }
     SectionCard(stringResource(R.string.sec_music), stringResource(R.string.sec_music_sum)) {
         SwitchRow(stringResource(R.string.show_music), s.showMusic) { onChange(s.copy(showMusic = it)) }
         Text(stringResource(R.string.music_hint), style = MaterialTheme.typography.bodySmall)
-        if (!installed) { // the music app is optional: without it there is nothing to show and nothing to allow
-            Text(stringResource(R.string.music_not_installed), style = MaterialTheme.typography.bodyMedium)
-            return@SectionCard
-        }
-        Text(stringResource(if (granted) R.string.music_access_on else R.string.music_access_off), style = MaterialTheme.typography.bodyMedium)
-        if (!granted) OutlinedButton(
-            onClick = { ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) },
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-        ) { Text(stringResource(R.string.music_grant)) }
+        Text(stringResource(R.string.music_paused), style = MaterialTheme.typography.bodyMedium)
     }
 }
-
-private fun musicAccessGranted(ctx: android.content.Context): Boolean =
-    androidx.core.app.NotificationManagerCompat.getEnabledListenerPackages(ctx).contains(ctx.packageName)

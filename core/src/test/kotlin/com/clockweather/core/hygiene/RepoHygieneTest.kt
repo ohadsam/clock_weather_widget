@@ -58,6 +58,15 @@ class RepoHygieneTest {
         for (p in File(root, "docs/prompts").listFiles()!!.filter { it.extension == "md" }) assertTrue(pending.contains(p.name), "${p.name} not registered in PENDING_CHATGPT_PROMPTS.md")
     }
 
+    /** Play Protect (fraud protection) refuses to install a side-loaded app that declares any of these: the phone shows "App blocked to protect the device". */
+    @Test fun phoneManifestDeclaresNothingPlayProtectBlocksForSideloadedApps() {
+        val manifest = read("app/src/main/AndroidManifest.xml").replace(Regex("<!--.*?-->", RegexOption.DOT_MATCHES_ALL), "")
+        val blocked = listOf("BIND_NOTIFICATION_LISTENER_SERVICE", "NotificationListenerService", "BIND_ACCESSIBILITY_SERVICE", "AccessibilityService",
+            "RECEIVE_SMS", "READ_SMS", "SEND_SMS", "RECEIVE_MMS", "BIND_DEVICE_ADMIN", "SYSTEM_ALERT_WINDOW")
+        val found = blocked.filter { manifest.contains(it) }
+        assertTrue(found.isEmpty(), "AndroidManifest.xml declares $found: Google Play Protect blocks the install of side-loaded apps that do (see docs/DATA_AND_PRIVACY.md)")
+    }
+
     @Test fun signingKeyIsCommittedForInPlaceUpdates() {
         assertTrue(File(root, "app/sideload.jks").isFile)
     }

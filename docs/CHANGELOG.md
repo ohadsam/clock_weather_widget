@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.1
+- FIX: Google Play Protect blocked the install ("App blocked to protect the device ... sensitive personal information"). Cause: the 0.5.0 music banner declared a Notification-access service. It is removed (no `NotificationListenerService` in the APK); the music banner has no live source for now and Settings says so. A `RepoHygieneTest` guard fails the build if the manifest ever declares a notification listener, accessibility service or SMS permission again.
+
 ## 0.6.0
 - "Move to a new phone" (Settings -> Backup and sharing): writes the full backup (`CWB1:` text) to a private cache file and opens the share sheet (Bluetooth, Quick Share, WhatsApp, Drive); on the new phone "Load backup from file" restores it. Nothing is sent unless the person picks a target; no new permission.
 - Wording: the music app is now called SoundLikeIt (package unchanged).

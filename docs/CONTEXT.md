@@ -4,6 +4,7 @@
 Widget-first native Android app. The home-screen widget is the product: a big, beautiful, resizable, **transparent** widget (reference: an HTC-Sense-style flip clock over the wallpaper with a dark weather panel below; direction only, not a copy). Shows: flip / digital / analog / minimal clock, weather (current, max/min, "rain expected / sunny"), Gregorian + Hebrew date with holidays, next alarm (from a chosen alarm app, e.g. SmartRing), a rotating banner of today's Google Calendar events, up to 3 extra time zones, sunrise/sunset, optional steps. The app = live preview + settings + weather drill-down (hourly temp / rain / humidity, up to 4 places). Tapping widget regions opens the matching screen.
 
 ## Status (2026-12-05, version 0.6.0)
+- 0.6.1 (2026-12-08): INSTALL FIX. Play Protect blocked the 0.5.x/0.6.0 APK ("App blocked to protect the device") because it declared a `NotificationListenerService` (music banner). Removed; the banner has no live source until SoundLikeIt publishes its own state. `RepoHygieneTest.phoneManifestDeclaresNothingPlayProtectBlocksForSideloadedApps` guards it. Needs the owner to confirm the install on the phone.
 - 0.6.0: "Move to a new phone" button in `BackupSection.kt` (backup file via FileProvider `cache/share` + share sheet; restore = existing load-from-file). Real two-phone hand-off is only provable on devices.
 - 0.5.1: OS Music is optional - `MusicWatcher.installed()` lets Settings say it is not installed (no permission button); every other path was already null-safe (no session, no launch intent).
 - 0.5.0 adds the music banner for OS Music: `music/MusicWatcher.kt` (media session via Notification Access), pure rules in `core/.../music/MusicBanner.kt`, `Section.MUSIC_BANNER` (always the bottom row), `showMusic` + derived `musicRowActive`. Needs a phone: access grant, real OS Music session metadata (title, duration, queue for "next"), button taps.
@@ -35,8 +36,7 @@ Widget-first native Android app. The home-screen widget is the product: a big, b
 |---|---|
 | `app/src/androidTest/java/com/clockweather/app/ScreenshotJourneyTest.kt` | Emulator test: walks the main screens and saves screenshots |
 | `app/src/androidTest/java/com/clockweather/app/HomeScreenTest.kt` | Emulator smoke test |
-| `app/src/main/java/com/clockweather/app/music/MusicWatcher.kt` | Follows OS Music's media session; holds "now playing"; sends play/pause/next |
-| `app/src/main/java/com/clockweather/app/music/MusicListenerService.kt` | Empty notification listener, only so Android can grant Notification access |
+| `app/src/main/java/com/clockweather/app/music/MusicWatcher.kt` | The music banner's source: none in this build (Notification access removed in 0.6.1, Play Protect); button taps open the music app |
 | `app/src/main/java/com/clockweather/app/music/MusicActionReceiver.kt` | Receives the banner's button taps (not exported) |
 | `core/src/main/kotlin/com/clockweather/core/music/MusicBanner.kt` | Pure rules of the music banner: text cleaning, radio, next, visibility |
 | `core/src/test/kotlin/com/clockweather/core/music/MusicBannerTest.kt` | Tests of those rules |

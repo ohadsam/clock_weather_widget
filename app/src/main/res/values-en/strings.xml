@@ -335,9 +335,6 @@
     <string name="sec_music">Music banner</string>
     <string name="sec_music_sum">The song or radio playing in the music app</string>
     <string name="show_music">Show the music banner</string>
-    <string name="music_hint">While SoundLikeIt is playing, the widget shows a small bar with the current song, the next song and play, pause and skip buttons. For a radio broadcast it shows the station only. Turn the switch off to hide the bar.</string>
-    <string name="music_access_off">For the bar to appear, allow \"Notification access\" for this app. It does not read your notifications; it only sees what SoundLikeIt is playing.</string>
-    <string name="music_access_on">Access is allowed. The bar appears while music plays.</string>
-    <string name="music_not_installed">SoundLikeIt is not installed on this phone, so there is no music bar. Everything else works as usual; if you install it, the bar will appear here.</string>
-    <string name="music_grant">Open access settings</string>
+    <string name="music_hint">When the widget has a source for the music that is playing, it shows a small bar with the song, the next song and play, pause and skip buttons.</string>
+    <string name="music_paused">The bar is off in this version: Google Play Protect blocks apps that ask for \"Notification access\", so that permission was removed. Music keeps working normally in its own app. Later SoundLikeIt will send the information itself, with no permission.</string>
 </resources>
