@@ -47,8 +47,8 @@ Moving to a new phone: Settings > Backup and sharing > "Move to a new phone", ch
 Two dashboard cards. Start either one and it also appears as a row in the widget (minutes, updated every minute); the dashboard shows live seconds. The countdown rings a notification when it ends (allow notifications when asked).
 
 ## Music banner
-While OS Music plays, a small bar appears at the bottom of the widget: the song, the next song, and the play/pause and skip buttons (a radio station shows its name only). Tap the name to open the player.
-Since version 0.6.1 the bar is off: it needed Android's "Notification access", and Google Play Protect then refuses to install the app. Music keeps working in its own app; the bar returns when SoundLikeIt can send its state without a permission.
+While SoundLikeIt plays, a small bar appears at the bottom of the widget: the song, the next song, and the play/pause and skip buttons (a radio station shows its name only). Tap the name to open the player.
+Allow it once in Settings -> Permissions -> "Now playing (SoundLikeIt)" (needs SoundLikeIt 0.65.0 or newer). ClockWise never asks for Android's "Notification access" (Google Play Protect blocks apps that do). The "Show the music bar" switch hides it.
 
 ## Rain alert and quiet hours
 Settings > What to show: turn on the rain alert to get one notification shortly before rain starts at your active place. Quiet hours switch off animations and alerts at night.

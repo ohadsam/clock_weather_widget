@@ -25,7 +25,7 @@ Scope: **W** = affects the home-screen widget, **D** = the in-app dashboard, **S
 | `showHolidays` | `Boolean` | `true` | Date line: today's holiday with its badge. |
 | `showAlarm` | `Boolean` | `true` | Next-alarm chip. |
 | `showAgenda` | `Boolean` | `true` | Today's calendar events banner. |
-| `showMusic` | `Boolean` | `true` | Music banner switch. No live source in 0.6.1 (the Notification-access source was removed, Play Protect), so the bar never appears for now. |
+| `showMusic` | `Boolean` | `true` | Music banner switch. The bar needs SoundLikeIt 0.65.0+ and the "Now playing" permission (Settings -> Permissions); without them it never appears. |
 | `showWorldClocks` | `Boolean` | `true` | Extra time-zone row. |
 | `showSteps` | `Boolean` | `false` | Steps today in the footer (also starts `StepWorker`). |
 | `showSunTimes` | `Boolean` | `true` | Sunrise/sunset in the footer. |

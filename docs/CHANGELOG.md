@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0
+- The music bar is back, without "Notification access": SoundLikeIt 0.65.0 publishes its media-session token through a read-only provider guarded by its own permission `READ_NOW_PLAYING`; `MusicWatcher` builds a `MediaController` (song, next song, play state, play/pause/next); `MusicStateReceiver` (sender must hold the permission) redraws the widget on playback changes; Settings -> Permissions has a "Now playing" row (shown only when SoundLikeIt is installed).
+- Docs: `docs/MUSIC_INTEGRATION.md`, DATA_AND_PRIVACY permission table, USER_GUIDE, SETTINGS_REFERENCE.
+- Not verified on a real phone: the permission prompt, token validity after SoundLikeIt restarts, redraw timing.
+
 ## 0.6.1
 - FIX: Google Play Protect blocked the install ("App blocked to protect the device ... sensitive personal information"). Cause: the 0.5.0 music banner declared a Notification-access service. It is removed (no `NotificationListenerService` in the APK); the music banner has no live source for now and Settings says so. A `RepoHygieneTest` guard fails the build if the manifest ever declares a notification listener, accessibility service or SMS permission again.
 

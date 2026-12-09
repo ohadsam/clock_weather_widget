@@ -143,7 +143,7 @@
     <string name="perm_open_settings">Open settings</string>
     <string name="sec_whats_new">What\'s new</string>
     <string name="sec_whats_new_sum">Version %1$s</string>
-    <string name="whats_new_body">• "Today and next" card: holiday, weather, alarm, events, timers and sunset in one list
+    <string name="whats_new_body">• The music bar is back, without "Notification access": allow "Now playing" once in Permissions (needs SoundLikeIt 0.65+)\n• "Today and next" card: holiday, weather, alarm, events, timers and sunset in one list
 • Wear OS tiles: Hebrew date, weather, timers and events
 • Interval timer, candle-lighting and Shabbat-ended notifications, air quality
 • App-icon shortcuts, backup to a file, sharing on WhatsApp and by e-mail
@@ -299,6 +299,8 @@
     <string name="shabbat_mode">Shabbat and Yom Tov mode</string>
     <string name="shabbat_mode_hint">From candle lighting until Shabbat or the holiday ends: no animations and no rain alerts.</string>
     <string name="health_lateness">Last %1$d updates: median %2$d s after the minute started, worst %3$d s.</string>
+    <string name="perm_music">Now playing (SoundLikeIt)</string>
+    <string name="perm_music_why">To show the song playing in the music app as a bar in the widget, and for its play/next buttons. No Notification access. You can hide the bar in settings.</string>
     <string name="perm_special">Special Events (direct read)</string>
     <string name="perm_special_why">To read the upcoming events straight from the Special Events app, without exporting to the calendar. Names are hidden if you turned on hide details there.</string>
     <string name="channel_havdalah">Shabbat ended</string>
@@ -335,6 +337,5 @@
     <string name="sec_music">Music banner</string>
     <string name="sec_music_sum">The song or radio playing in the music app</string>
     <string name="show_music">Show the music banner</string>
-    <string name="music_hint">When the widget has a source for the music that is playing, it shows a small bar with the song, the next song and play, pause and skip buttons.</string>
-    <string name="music_paused">The bar is off in this version: Google Play Protect blocks apps that ask for \"Notification access\", so that permission was removed. Music keeps working normally in its own app. Later SoundLikeIt will send the information itself, with no permission.</string>
+    <string name="music_hint">When SoundLikeIt plays a song (and you allowed \"Now playing\" in Permissions), the widget shows a small bar with the song, the next song and play, pause and skip buttons.</string>
 </resources>

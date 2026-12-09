@@ -304,12 +304,11 @@ private fun CalendarSection(s: WidgetSettings, onChange: (WidgetSettings) -> Uni
     }
 }
 
-/** The music banner: a hide switch. There is no live music source in this build (no "Notification access": Play Protect blocks apps that declare it). */
+/** The music banner: a hide switch. The song comes from SoundLikeIt through its own permission (Settings -> Permissions), never "Notification access" (Play Protect blocks it). */
 @Composable
 private fun MusicSection(s: WidgetSettings, onChange: (WidgetSettings) -> Unit) {
     SectionCard(stringResource(R.string.sec_music), stringResource(R.string.sec_music_sum)) {
         SwitchRow(stringResource(R.string.show_music), s.showMusic) { onChange(s.copy(showMusic = it)) }
         Text(stringResource(R.string.music_hint), style = MaterialTheme.typography.bodySmall)
-        Text(stringResource(R.string.music_paused), style = MaterialTheme.typography.bodyMedium)
     }
 }

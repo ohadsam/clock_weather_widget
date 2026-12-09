@@ -85,3 +85,6 @@ Self-repair: `WeatherWorker` (every 30 min) also re-arms the minute tick and the
 - The APK is signed with the committed sideload key, not for the Play Store.
 - `:app` cannot be compiled in the cloud sandbox (no Android SDK); CI is the only compile/lint/test gate for it.
 - Everything visual or timing-related still needs a real phone (see `AGENT.md` "Not verifiable here").
+
+## Music banner
+Pure rules in `core/.../music/MusicBanner.kt`. Source: `app/.../music/MusicWatcher.kt` builds a `MediaController` from the media-session token that SoundLikeIt hands out through a permission-guarded provider (`READ_NOW_PLAYING`); `MusicStateReceiver` redraws on its poke. No notification listener (Play Protect). Contract: `docs/MUSIC_INTEGRATION.md`.

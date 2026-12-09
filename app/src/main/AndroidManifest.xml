@@ -16,6 +16,8 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Optional: read the upcoming events of the Special Events app (its own read-only provider; the user grants it). -->
     <uses-permission android:name="com.ohadsam.specialevents.permission.READ_UPCOMING" />
+    <!-- Optional: what SoundLikeIt plays (its own read-only provider hands out the media-session token; the user grants it). No Notification access. -->
+    <uses-permission android:name="com.ohadsam.osmusic.permission.READ_NOW_PLAYING" />
     <!-- Re-arms the minute tick after a reboot (exact alarms do not survive a restart). -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- In-app update: lets this app hand its own newer APK (same signing key) to the system installer as an update. -->
@@ -38,6 +40,10 @@
         android:theme="@style/Theme.ClockWeather">
 
         <receiver android:name=".music.MusicActionReceiver" android:exported="false" />
+        <!-- SoundLikeIt's "playback changed" poke: exported, but the sender must hold its permission. -->
+        <receiver android:name=".music.MusicStateReceiver" android:exported="true" android:permission="com.ohadsam.osmusic.permission.READ_NOW_PLAYING">
+            <intent-filter><action android:name="com.ohadsam.osmusic.action.STATE_CHANGED" /></intent-filter>
+        </receiver>
 
         <activity
             android:name=".MainActivity"
