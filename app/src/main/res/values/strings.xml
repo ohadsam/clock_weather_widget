@@ -300,7 +300,7 @@
     <string name="shabbat_mode_hint">מהדלקת נרות עד צאת השבת או החג: בלי אנימציות ובלי התראות גשם.</string>
     <string name="health_lateness">%1$d העדכונים האחרונים: חציוני %2$d שנ\' אחרי תחילת הדקה, מקסימום %3$d שנ\'.</string>
     <string name="perm_music">מה מתנגן (SoundLikeIt)</string>
-    <string name="perm_music_why">להצגת השיר שמתנגן באפליקציית המוזיקה בפס בווידג'ט, ולכפתורי הניגון. בלי גישה להתראות. אפשר לכבות את הפס בהגדרות.</string>
+    <string name="perm_music_why">להצגת השיר שמתנגן באפליקציית המוזיקה בפס בווידג\'ט, ולכפתורי הניגון. בלי גישה להתראות. אפשר לכבות את הפס בהגדרות.</string>
     <string name="perm_special">אירועים מיוחדים (קריאה ישירה)</string>
     <string name="perm_special_why">לקריאת האירועים הקרובים ישירות מהאפליקציה "אירועים מיוחדים", בלי ייצוא ליומן. השמות מוסתרים אם הפעלת שם הסתרת פרטים.</string>
     <string name="channel_havdalah">התראת צאת שבת</string>
