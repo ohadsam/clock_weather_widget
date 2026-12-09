@@ -30,6 +30,15 @@ object Agenda {
             .take(20).toList()
     }
 
+    /** Tomorrow's first event (a timed one wins over an all-day one), or null. For the evening "what is tomorrow" row. */
+    fun tomorrowFirst(all: List<AgendaEvent>, now: Instant, zone: ZoneId): AgendaEvent? {
+        val d = now.atZone(zone).toLocalDate().plusDays(1)
+        val from = d.atStartOfDay(zone).toInstant().toEpochMilli(); val to = d.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
+        return all.filter { it.startMs in from until to }
+            .map { it.copy(title = Untrusted.clean(it.title, 80)) }.filter { it.title.isNotEmpty() }
+            .sortedWith(compareBy<AgendaEvent> { it.allDay }.thenBy { it.startMs }).firstOrNull()
+    }
+
     /** The banner rotates through [events]: the same event for [rotateSeconds], then the next (deterministic from the clock). */
     fun current(events: List<AgendaEvent>, now: Instant, rotateSeconds: Int): AgendaEvent? {
         if (events.isEmpty()) return null

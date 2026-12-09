@@ -31,6 +31,12 @@ object CalendarSource {
         return out
     }
 
+    /** All instances of tomorrow (local day), for the evening "tomorrow" row. */
+    fun tomorrow(ctx: Context, calendarIds: List<Long>, now: Instant, zone: ZoneId): List<AgendaEvent> {
+        val d = now.atZone(zone).toLocalDate().plusDays(1)
+        return range(ctx, calendarIds, d.atStartOfDay(zone).toInstant().toEpochMilli(), d.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli(), zone, 20)
+    }
+
     /** Instances from now to the end of the local day; [calendarIds] empty = every visible calendar. */
     fun today(ctx: Context, calendarIds: List<Long>, now: Instant, zone: ZoneId): List<AgendaEvent> {
         val start = now.toEpochMilli()

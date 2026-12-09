@@ -1,8 +1,16 @@
 # Changelog
 
+## 0.10.0
+- Pocket watch beside the digital clock replaces the golden-hour card on the clock (golden hour stays on the sun card).
+- Today card: "Read my day aloud"; from 18:00 the first event of tomorrow.
+- Parked vehicles: "Navigate to the car" and an opt-in reminder after N hours (`parkedReminderHours`).
+- Weekly automatic backup to Downloads (`weeklyBackup`, Android 10+).
+- Still not built: seasonal ornaments, themes gallery, hourly strip, Wear tile, steps goal ring, radio logo art, music tap-to-open.
+- Not verified on a real phone: text-to-speech, the geo link, reminders, the backup file, the pocket watch beside the clock.
+
 ## 0.9.1
 - Text on the wallpaper (date line, alarm, timers, world clocks, sun times): choose its colour and an optional soft plate behind it (`textColor`, `textPlatePct`).
-- Golden-hour card beside the digital clock (`goldenClock`).
+- A small gold analog pocket watch beside the big digital clock (`goldenClock`; the owner meant the pocket watch, not golden hour).
 - Not verified on a real phone: looks and sizes.
 
 ## 0.9.0

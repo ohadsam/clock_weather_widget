@@ -51,7 +51,7 @@ private fun AppRoot(start: String) {
     var detail by remember { mutableStateOf(startTile) }
     var weatherPlace by remember { mutableStateOf<String?>(null) }
 
-    androidx.compose.runtime.LaunchedEffect(Unit) { com.clockweather.app.data.UpdateCheckWorker.schedule(ctx, settings.autoUpdateCheck) }
+    androidx.compose.runtime.LaunchedEffect(Unit) { com.clockweather.app.data.UpdateCheckWorker.schedule(ctx, settings.autoUpdateCheck); com.clockweather.app.data.WeeklyBackupWorker.schedule(ctx, settings.weeklyBackup) }
 
     fun update(new: WidgetSettings) {
         val s = new.sanitized()
@@ -60,6 +60,7 @@ private fun AppRoot(start: String) {
         SettingsStore.save(ctx, s)
         Snapshot.invalidateAgenda()
         ClockWidgetProvider.updateAll(ctx)
+        if (s.weeklyBackup != old.weeklyBackup) com.clockweather.app.data.WeeklyBackupWorker.schedule(ctx, s.weeklyBackup)
         if (s.autoUpdateCheck != old.autoUpdateCheck) com.clockweather.app.data.UpdateCheckWorker.schedule(ctx, s.autoUpdateCheck)
         if (s.places != old.places || s.worldPlaces != old.worldPlaces || s.activePlaceId != old.activePlaceId) WeatherWorker.refreshNow(ctx)
     }

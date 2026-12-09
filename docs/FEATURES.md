@@ -64,7 +64,8 @@ Five widget types (picker entries): classic (everything), clock only, weather, a
 - Jewish events (`JewishEvents`): the date line of the widget also shows the next Rosh Chodesh / fast / holiday when it is within `jewishEventsDays`; the `jewish` card lists the next six.
 - Weather warnings (`WeatherWarnings`, `WeatherWarningAlerts`): heat, strong wind, high UV on the weather card and as an opt-in notification once a day.
 - Golden and blue hour (`GoldenHour`) on the sun card. Calm night (`calmAtNight`): no animations after sunset. Per-widget number font, places count and tomorrow line.
-- Readable text on light wallpapers (`textColor`, `textPlatePct`) and a golden-hour card beside the digital clock (`goldenClock`, `GoldenHour.next`).
+- Readable text on light wallpapers (`textColor`, `textPlatePct`) and a small pocket watch beside the digital clock (`goldenClock`).
+- Today card: "Read my day aloud" (phone text-to-speech) and, from 18:00, tomorrow's first calendar event. Parked card: navigate button (`geo:` link) and an opt-in "parked N hours" reminder. Weekly backup to Downloads (`WeeklyBackupWorker`).
 - Rain alert (`RainAlert`, `RainAlerts`): one notification when rain is about to start at the active place; opt-in; muted in quiet hours.
 - Notifications need the Android 13+ permission; without it timers still work visually.
 

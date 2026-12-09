@@ -24,6 +24,7 @@ class WeatherWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params
         WearSync.push(applicationContext, force = true)
         RainAlerts.check(applicationContext, settings)
         WeatherWarningAlerts.check(applicationContext, settings)
+        ParkingReminder.check(applicationContext, settings)
         // Heartbeat: every refresh also repairs the minute-tick chain and the calendar watcher if either was lost.
         if (ClockWidgetProvider.hasWidgets(applicationContext)) {
             TickScheduler.scheduleNext(applicationContext)

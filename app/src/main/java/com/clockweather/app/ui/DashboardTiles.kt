@@ -69,7 +69,11 @@ internal fun DashCard(
 internal fun TodayTile(st: RenderState, index: Int, animate: Boolean) {
     val ctx = LocalContext.current
     val s = st.settings
-    val rows = remember(st.now.epochSecond / 30, s) {
+    val tomorrowFirst = remember(st.now.epochSecond / 600, s.agendaCalendarIds) {
+        if (!s.showAgenda || st.now.atZone(st.zone).hour < 18 || !com.clockweather.app.data.CalendarSource.granted(ctx)) null
+        else com.clockweather.core.agenda.Agenda.tomorrowFirst(com.clockweather.app.data.CalendarSource.tomorrow(ctx, s.agendaCalendarIds, st.now, st.zone), st.now, st.zone)
+    }
+    val rows = remember(st.now.epochSecond / 30, s, tomorrowFirst) {
         val place = s.places.firstOrNull { it.id == s.activePlaceId }
         val day = st.forecast?.today(st.now)
         val cur = st.forecast?.current
@@ -86,10 +90,15 @@ internal fun TodayTile(st: RenderState, index: Int, animate: Boolean) {
                 if (s.showSpecialEvents) com.clockweather.app.data.SpecialEventsSource.upcoming(ctx, st.now, st.zone, 14) else emptyList(),
                 com.clockweather.core.timers.TimerList.widgetLines(com.clockweather.app.data.TimerStore.items(ctx), st.now.toEpochMilli(), st.hebrew, 2),
                 alarm, weather,
+                tomorrowFirst,
             ),
         )
     }
-    DashCard(index, animate, DashTitles.of(com.clockweather.core.dashboard.DashTile.TODAY, st.hebrew), null) {
+    val speaker = rememberSpeaker(st.hebrew)
+    DashCard(index, animate, DashTitles.of(com.clockweather.core.dashboard.DashTile.TODAY, st.hebrew), null,
+        if (rows.isNotEmpty()) stringResource(R.string.read_my_day) else null,
+        if (rows.isNotEmpty()) { { speaker(com.clockweather.app.widget.Speech.describe(st) + ". " + rows.joinToString(". ") { it.text }) } } else null,
+    ) {
         if (rows.isEmpty()) Text(stringResource(R.string.today_nothing), style = MaterialTheme.typography.bodyMedium)
         rows.forEach { r ->
             Row(Modifier.fillMaxWidth().heightIn(min = 36.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -316,6 +325,32 @@ internal fun ParkingTile(st: RenderState, index: Int, animate: Boolean, onPermis
             else -> items.forEach { v ->
                 Text(com.clockweather.core.parking.ParkedVehicles.title(v) + com.clockweather.core.parking.ParkedVehicles.age(v, st.now.toEpochMilli(), st.hebrew).let { if (it.isEmpty()) "" else " · $it" }, style = MaterialTheme.typography.titleSmall)
                 Text(com.clockweather.core.parking.ParkedVehicles.where(v, st.hebrew), style = MaterialTheme.typography.bodyMedium)
+                com.clockweather.core.parking.ParkedReminder.geoUri(v)?.let { uri ->
+                    OutlinedButton(onClick = { runCatching { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(uri)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.navigate_to_car)) }
+                }
+            }
+        }
+    }
+}
+
+/** Reads a sentence aloud with the phone's own text-to-speech (nothing leaves the device); one engine per card, shut down when it leaves the screen. */
+@Composable
+internal fun rememberSpeaker(hebrew: Boolean): (String) -> Unit {
+    val ctx = LocalContext.current
+    val tts = remember { arrayOfNulls<android.speech.tts.TextToSpeech>(1) }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { tts[0]?.shutdown(); tts[0] = null } }
+    return { text ->
+        val speak = { e: android.speech.tts.TextToSpeech -> e.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "day") }
+        val ready = tts[0]
+        if (ready != null) speak(ready)
+        else {
+            var engine: android.speech.tts.TextToSpeech? = null
+            engine = android.speech.tts.TextToSpeech(ctx.applicationContext) { status ->
+                val e = engine
+                if (status == android.speech.tts.TextToSpeech.SUCCESS && e != null) {
+                    e.language = if (hebrew) java.util.Locale("he") else java.util.Locale.ENGLISH
+                    tts[0] = e; speak(e)
+                }
             }
         }
     }

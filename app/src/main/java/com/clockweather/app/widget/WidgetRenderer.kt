@@ -125,57 +125,20 @@ object WidgetRenderer {
                 ClockStyle.FLIP -> drawFlip(r)
                 ClockStyle.DIGITAL -> {
                     val tf = numberTypeface(Typeface.create("sans-serif-thin", Typeface.NORMAL))
-                    val light = if (s.goldenClock && r.width() >= r.height() * 1.7f) goldenLight() else null
-                    if (light == null) drawBigText(r, timeText(), tf)
+                    if (!(s.goldenClock && r.width() >= r.height() * 1.6f)) drawBigText(r, timeText(), tf)
                     else {
-                        val cardW = r.width() * 0.34f
-                        val card = if (rtl) RectF(r.left, r.top, r.left + cardW, r.bottom) else RectF(r.right - cardW, r.top, r.right, r.bottom)
-                        val time = if (rtl) RectF(card.right, r.top, r.right, r.bottom) else RectF(r.left, r.top, card.left, r.bottom)
+                        // a small gold pocket watch (hands live, lid open) beside the big digital time, at the end side
+                        val side = minOf(r.height(), r.width() * 0.36f)
+                        val watch = if (rtl) RectF(r.left, r.centerY() - side / 2f, r.left + side, r.centerY() + side / 2f) else RectF(r.right - side, r.centerY() - side / 2f, r.right, r.centerY() + side / 2f)
+                        val time = if (rtl) RectF(watch.right, r.top, r.right, r.bottom) else RectF(r.left, r.top, watch.left, r.bottom)
                         drawBigText(time, timeText(), tf)
-                        drawGoldenCard(card, light)
+                        drawPocketWatch(watch, forceOpen = true)
                     }
                 }
                 ClockStyle.MINIMAL -> drawBigText(RectF(r.left, r.top, r.right, r.top + r.height() * 0.7f), timeText(), numberTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL)))
                 ClockStyle.ANALOG -> drawAnalog(r)
                 ClockStyle.POCKET -> drawPocketWatch(r)
             }
-        }
-
-        /** Golden-hour windows for today at the active place (forecast sun times, else computed offline), or null without a place. */
-        fun goldenLight(): com.clockweather.core.sun.GoldenHour.Light? {
-            val day = st.forecast?.today(st.now)
-            val calc = s.places.firstOrNull { it.id == s.activePlaceId }?.let { SunTimes.compute(local.toLocalDate(), it.lat, it.lon, st.zone) }
-            val rise = day?.sunrise?.toLocalTime() ?: calc?.sunrise ?: return null
-            val set = day?.sunset?.toLocalTime() ?: calc?.sunset ?: return null
-            return com.clockweather.core.sun.GoldenHour.of(rise, set)
-        }
-
-        /** A warm gold card beside the digital time: the current or next golden hour, its window, and how long to go / left. */
-        fun drawGoldenCard(r: RectF, light: com.clockweather.core.sun.GoldenHour.Light) {
-            val nx = com.clockweather.core.sun.GoldenHour.next(light, local.toLocalTime())
-            val inset = RectF(r.left + dp(6f), r.top + dp(6f), r.right - dp(6f), r.bottom - dp(6f))
-            val rad = dp(16f)
-            p.reset(); p.isAntiAlias = true
-            p.shader = android.graphics.LinearGradient(inset.left, inset.top, inset.right, inset.bottom, intArrayOf(0xF2FFE08A.toInt(), 0xF2F2A93B.toInt(), 0xF2C96A12.toInt()), floatArrayOf(0f, 0.55f, 1f), android.graphics.Shader.TileMode.CLAMP)
-            p.setShadowLayer(dp(6f), 0f, dp(2f), 0x55000000)
-            c.drawRoundRect(inset, rad, rad, p)
-            p.reset(); p.isAntiAlias = true; p.style = Paint.Style.STROKE; p.strokeWidth = dp(1.2f); p.color = 0xAAFFF4CC.toInt()
-            c.drawRoundRect(inset, rad, rad, p)
-            val fmt = DateTimeFormatter.ofPattern(if (use24) "HH:mm" else "h:mm", Locale.ENGLISH)
-            val ink = 0xFF3B2300.toInt()
-            val pad = dp(8f)
-            val box = RectF(inset.left + pad, inset.top + dp(4f), inset.right - pad, inset.bottom - dp(4f))
-            val third = box.height() / 3f
-            fitText("☀ " + (if (st.hebrew) "שעת זהב" else "Golden hour"), RectF(box.left, box.top, box.right, box.top + third), ink, 11f, bold = true, shadow = false)
-            fitText(fmt.format(nx.window.from) + "–" + fmt.format(nx.window.to), RectF(box.left, box.top + third, box.right, box.top + 2 * third), ink, 15f, bold = true, shadow = false, tf = numberTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL)))
-            val h = nx.minutes / 60; val m = nx.minutes % 60
-            val span = if (h > 0) "$h:${"%02d".format(m)}" else (if (st.hebrew) "$m דק׳" else "$m min")
-            val status = when {
-                nx.active -> if (st.hebrew) "עכשיו · עוד $span" else "now · $span left"
-                nx.tomorrow -> if (st.hebrew) "מחר בבוקר" else "tomorrow morning"
-                else -> if (st.hebrew) "בעוד $span" else "in $span"
-            }
-            fitText(status, RectF(box.left, box.top + 2 * third, box.right, box.bottom), 0xFF5A3500.toInt(), 10.5f, shadow = false)
         }
 
         fun timeText(): String {
@@ -301,7 +264,8 @@ object WidgetRenderer {
          * canvas, hands are separate images rotated here). Geometry fractions come from the generated PocketWatchGeometry.
          * The lid opens on the hinge by squashing the lower part of pw_case towards the hinge line (lidOpen 0 -> 1).
          */
-        fun drawPocketWatch(r: RectF) {
+        fun drawPocketWatch(r: RectF, forceOpen: Boolean = false) {
+            val lid = if (forceOpen) 1f else st.lidOpen
             val metal = PocketMetal.byId(s.pocketMetal).suffix
             val face = ArtCache.get(ctx, "pw_open_" + dialName() + metal) ?: ArtCache.get(ctx, "pw_open_" + dialName())
             val case = ArtCache.get(ctx, "pw_case" + metal) ?: ArtCache.get(ctx, "pw_case")
@@ -317,7 +281,7 @@ object WidgetRenderer {
             val dcx = dst.left + g.DIAL_CX * w; val dcy = dst.top + g.DIAL_CY * h; val dr = g.DIAL_R * w
             val minute = local.minute + local.second / 60f
             val hour = (local.hour % 12) + minute / 60f
-            if (st.lidOpen >= 0.5f) {
+            if (lid >= 0.5f) {
                 drawHand("pw_hand_hour", g.HOUR_PIVOT_X, g.HOUR_PIVOT_Y, dcx, dcy, hour * 30f, dr * 0.58f)
                 drawHand("pw_hand_minute", g.MINUTE_PIVOT_X, g.MINUTE_PIVOT_Y, dcx, dcy, minute * 6f, dr * 0.86f)
             }
@@ -332,7 +296,7 @@ object WidgetRenderer {
                 c.save(); c.clipRect(r); c.drawBitmap(chain, null, cdst, p); c.restore()
             }
             // the lid: lower part of the case squashed towards the hinge
-            val open = st.lidOpen.coerceIn(0f, 1f)
+            val open = lid.coerceIn(0f, 1f)
             val squash = Math.cos(open * Math.PI / 2.0).toFloat() // 1 closed -> 0 open
             if (squash > 0.02f) {
                 c.save(); c.clipRect(dst.left, hingeY, dst.right, dst.bottom)

@@ -28,6 +28,7 @@ object TodaySummary {
         val sunset: LocalTime?, val candleLighting: LocalTime?,
         val events: List<AgendaEvent>, val special: List<SpecialEvents.Item>, val timerLines: List<String>,
         val alarmText: String?, val weatherLine: String?,
+        val tomorrowFirst: AgendaEvent? = null,
     )
 
     fun rows(f: Facts): List<Row> {
@@ -49,6 +50,12 @@ object TodaySummary {
         val nowMs = f.now.toEpochMilli()
         Agenda.forToday(f.events, f.now, f.zone).filter { it.endMs > nowMs || it.allDay }.take(3).forEach { e ->
             out += if (e.allDay) Row("📌", e.title) else Row("🕒", tf.format(Instant.ofEpochMilli(e.startMs).atZone(f.zone)) + " " + e.title)
+        }
+
+        // from 18:00 the day is nearly done: the first thing tomorrow
+        f.tomorrowFirst?.takeIf { local.hour >= 18 }?.let { e ->
+            val what = if (e.allDay) e.title else tf.format(Instant.ofEpochMilli(e.startMs).atZone(f.zone)) + " " + e.title
+            out += Row("🗓", (if (f.hebrew) "מחר: " else "Tomorrow: ") + what)
         }
 
         f.timerLines.take(2).forEach { out += Row("⏳", it.removePrefix("⏳ ").removePrefix("⏱ ").trim()) }

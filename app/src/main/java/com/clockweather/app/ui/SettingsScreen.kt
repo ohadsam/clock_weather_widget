@@ -133,6 +133,12 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onBack
                 if (on && !com.clockweather.app.data.Notifier.canPost(ctx)) rainPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
             }
             Text(stringResource(R.string.weather_warnings_hint), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.parked_reminder), style = MaterialTheme.typography.titleSmall)
+            ChipRow(listOf(0, 1, 2, 4, 8, 12).map { it to (if (it == 0) stringResource(R.string.off) else "$it " + stringResource(R.string.hours_short)) }, { it == s.parkedReminderHours }, { h ->
+                onChange(s.copy(parkedReminderHours = h))
+                if (h > 0 && !com.clockweather.app.data.Notifier.canPost(ctx)) rainPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+            })
+            Text(stringResource(R.string.parked_reminder_hint), style = MaterialTheme.typography.bodySmall)
             SwitchRow(stringResource(R.string.rain_alert), s.rainAlert) { on ->
                 onChange(s.copy(rainAlert = on))
                 if (on && !com.clockweather.app.data.Notifier.canPost(ctx)) rainPermission.launch(Manifest.permission.POST_NOTIFICATIONS)

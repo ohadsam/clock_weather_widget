@@ -64,7 +64,9 @@ Scope: **W** = affects the home-screen widget, **D** = the in-app dashboard, **S
 | `calmAtNight` | `Boolean` | `false` | No widget animations between sunset and sunrise. |
 | `textColor` | `String` | `auto` | Colour of loose text on the wallpaper: `auto` (theme), `light`, `dark`, `gold`. |
 | `textPlatePct` | `Int` | `0` | Opacity of a soft plate behind that text (0 = none). |
-| `goldenClock` | `Boolean` | `false` | Digital clock: golden-hour card beside the time (wide widgets). |
+| `goldenClock` | `Boolean` | `false` | Digital clock: a small analog pocket watch beside the time (wide widgets). |
+| `weeklyBackup` | `Boolean` | `false` | Write ClockWise-backup.txt to Downloads once a week (Android 10+, no permission). |
+| `parkedReminderHours` | `Int` | `0` | Notify once when a FindMyCar vehicle has been parked this many hours; 0 = off. |
 | `rainAlert` | `Boolean` | `false` | Notify when rain is about to start at the active place (opt-in; needs the notification permission). |
 | `quietHoursEnabled` | `Boolean` | `false` | Quiet hours: no animations and no alerts between these hours. |
 | `quietFromHour` | `Int` | `23` |Quiet hours start (hour of day). |

@@ -40,6 +40,7 @@ No analytics, no ads, no accounts, no crash reporting. The phone's own geocoder 
 | `airq` | last air-quality JSON of the active place (only when switched on) |
 | `wear_sync` | the last state sent to the watch (to send only changes) |
 | `rain_alert` | when the last rain notification was shown |
+| `parking_reminder` | per parking, the start time we already reminded about |
 | `weather_warning` | the day the last weather-warning notification was shown |
 | `candle_alert` | the date of the last "candle lighting" notification |
 | `havdalah_alert` | the date of the last "Shabbat ended" notification |

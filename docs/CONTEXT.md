@@ -84,6 +84,11 @@ Widget-first native Android app. The home-screen widget is the product: a big, b
 | `core/src/main/kotlin/com/clockweather/core/hebrew/HebrewDate.kt` | Hebrew calendar arithmetic (fixed-day algorithm), HebrewDate |
 | `core/src/main/kotlin/com/clockweather/core/hebrew/DateCardText.kt` | Date card lines (weekday/date, Hebrew date, holiday or portion) for the Wear tile; pure |
 | `core/src/main/kotlin/com/clockweather/core/hebrew/HebrewDateFormat.kt` | Hebrew date text + roll at sunset |
+| `core/src/main/kotlin/com/clockweather/core/parking/ParkedReminder.kt` | "Parked for N hours" rule and the `geo:` link for navigation |
+| `core/src/test/kotlin/com/clockweather/core/parking/ParkedReminderTest.kt` | Tests of that rule |
+| `core/src/test/kotlin/com/clockweather/core/agenda/AgendaTomorrowTest.kt` | Tests of tomorrow's first event |
+| `app/src/main/java/com/clockweather/app/data/ParkingReminder.kt` | Parked-too-long notification check |
+| `app/src/main/java/com/clockweather/app/data/WeeklyBackupWorker.kt` | Weekly backup file into Downloads (opt-in) |
 | `core/src/main/kotlin/com/clockweather/core/hebrew/JewishEvents.kt` | The next Jewish special days (Rosh Chodesh, fasts, holidays) with "in N days" text |
 | `core/src/test/kotlin/com/clockweather/core/hebrew/JewishEventsTest.kt` | Tests of that list |
 | `core/src/main/kotlin/com/clockweather/core/sun/GoldenHour.kt` | Golden and blue hour windows from sunrise/sunset |

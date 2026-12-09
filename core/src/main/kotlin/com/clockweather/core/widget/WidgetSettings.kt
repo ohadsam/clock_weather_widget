@@ -131,10 +131,14 @@ data class WidgetSettings(
     val weatherWarnings: Boolean = false,
     /** After sunset the widget stops animating (a quiet night look; the dim palette is [autoDayNight]). */
     val calmAtNight: Boolean = false,
+    /** Write a backup file to Downloads once a week (no storage permission: Android 10+ only). */
+    val weeklyBackup: Boolean = false,
+    /** Notify once when a vehicle (from FindMyCar) has been parked this many hours; 0 = off. */
+    val parkedReminderHours: Int = 0,
     /** Text that sits straight on the wallpaper (date, alarm, sun times...): colour auto (palette) / light / dark / gold, and an optional soft plate behind it (0 = none). */
     val textColor: String = "auto",
     val textPlatePct: Int = 0,
-    /** With the digital clock: a golden-hour card beside the time (next golden window and how long to it). */
+    /** With the digital clock: a small analog pocket watch beside the time. */
     val goldenClock: Boolean = false,
 ) {
     fun sanitized(): WidgetSettings {
@@ -180,6 +184,7 @@ data class WidgetSettings(
             jewishEventsDays = jewishEventsDays.coerceIn(1, 14),
             textColor = if (textColor in TEXT_COLORS) textColor else "auto",
             textPlatePct = textPlatePct.coerceIn(0, 100),
+            parkedReminderHours = parkedReminderHours.coerceIn(0, 48),
             numberFont = NumberFont.byId(numberFont).id,
             ignoredAlarmPackages = ignoredAlarmPackages.map { p -> p.take(200).filter { it.isLetterOrDigit() || it == '.' || it == '_' } }.filter { it.isNotEmpty() }.distinct().take(10),
         )

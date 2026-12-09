@@ -46,6 +46,10 @@ fun BackupSection(s: WidgetSettings, onChange: (WidgetSettings) -> Unit) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.migrate_hint), style = MaterialTheme.typography.bodySmall)
             Button(onClick = { if (!migrateSend(ctx, LookCode.encodeBackup(s))) result = R.string.code_invalid }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.migrate_send)) }
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+                SwitchRow(stringResource(R.string.weekly_backup), s.weeklyBackup) { onChange(s.copy(weeklyBackup = it)) }
+                Text(stringResource(R.string.weekly_backup_hint), style = MaterialTheme.typography.bodySmall)
+            }
             Text(stringResource(R.string.backup_hint), style = MaterialTheme.typography.bodySmall)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = { share(ctx, LookCode.encodeLook(s)) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.share_look)) }

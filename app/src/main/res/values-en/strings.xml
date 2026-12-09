@@ -389,6 +389,15 @@
     <string name="tc_gold">Gold</string>
     <string name="text_plate">Soft plate behind the text</string>
     <string name="text_plate_hint">Makes those lines readable on a light wallpaper. 0 = no plate.</string>
-    <string name="golden_clock">Golden-hour card beside the digital clock</string>
-    <string name="golden_clock_hint">With the digital clock in a wide widget: the current or next golden hour and how long to go.</string>
+    <string name="golden_clock">Small gold pocket watch beside the digital clock</string>
+    <string name="golden_clock_hint">With the digital clock in a wide widget: a small analog pocket watch beside the numbers (metal chosen in the pocket-watch settings).</string>
+    <string name="read_my_day">Read my day aloud</string>
+    <string name="navigate_to_car">Navigate to the car</string>
+    <string name="weekly_backup">Automatic weekly backup to Downloads</string>
+    <string name="weekly_backup_hint">A file ClockWise-backup.txt is written once a week. No permissions, nothing is sent anywhere.</string>
+    <string name="parked_reminder">Reminder: "the car has been parked for..."</string>
+    <string name="parked_reminder_hint">One notification per parking, from the FindMyCar app. Needs the notifications and parking permissions.</string>
+    <string name="parking_reminder_title">%1$s has been parked for a long time</string>
+    <string name="hours_short">h</string>
+    <string name="off">Off</string>
 </resources>

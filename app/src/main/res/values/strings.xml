@@ -389,6 +389,15 @@
     <string name="tc_gold">זהב</string>
     <string name="text_plate">רקע חצי שקוף מאחורי הטקסט</string>
     <string name="text_plate_hint">מאפשר לקרוא את השורות גם על רקע בהיר. 0 = בלי רקע.</string>
-    <string name="golden_clock">כרטיס שעת זהב ליד השעון הדיגיטלי</string>
-    <string name="golden_clock_hint">בסגנון שעון דיגיטלי, בווידג\'ט רחב: שעת הזהב הקרובה (או הנוכחית) וכמה זמן נשאר.</string>
+    <string name="golden_clock">שעון כיס זהוב קטן ליד השעון הדיגיטלי</string>
+    <string name="golden_clock_hint">בסגנון שעון דיגיטלי, בווידג\'ט רחב: שעון כיס אנלוגי קטן ליד המספרים (המתכת נבחרת בהגדרות שעון הכיס).</string>
+    <string name="read_my_day">הקרא לי את היום</string>
+    <string name="navigate_to_car">נווט לרכב</string>
+    <string name="weekly_backup">גיבוי שבועי אוטומטי לתיקיית ההורדות</string>
+    <string name="weekly_backup_hint">קובץ ClockWise-backup.txt נכתב פעם בשבוע. בלי הרשאות ובלי שליחה לשום מקום.</string>
+    <string name="parked_reminder">תזכורת "הרכב חונה כבר..."</string>
+    <string name="parked_reminder_hint">התראה אחת לכל חנייה, מהאפליקציה FindMyCar. דורשת אישור התראות והרשאת חניות.</string>
+    <string name="parking_reminder_title">%1$s חונה כבר זמן רב</string>
+    <string name="hours_short">ש\'</string>
+    <string name="off">כבוי</string>
 </resources>
