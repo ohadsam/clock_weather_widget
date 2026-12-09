@@ -24,6 +24,9 @@ Tap the weather area of the widget (or "Weather details"): current conditions, m
 ## Several places, hourly charts
 With two or more places, Home lists them all; tap one to open its forecast. In the forecast, swipe between places, pick a day, and switch the chart between temperature, rain and humidity.
 
+## Jewish events, warnings, golden hour
+The date line also shows the next Rosh Chodesh, fast or holiday when it is within a few days (Settings -> Weather and dates); the "Jewish events" card on Home lists the next six. The weather card warns about heat, strong wind and high UV, and Settings can send one notification a day. The sun card shows golden and blue hour; with the digital clock, "Golden-hour card" puts the next golden hour beside the time. If the date, alarm or sun-times lines are hard to read on a light wallpaper, choose a text colour and a soft plate behind the text (Settings -> Look).
+
 ## Nightfall and candle lighting
 The line under the weather shows sunrise, sunset and nightfall; on a Friday or the eve of a holiday it also shows candle lighting (18 minutes before sunset). Switch it off in Settings.
 

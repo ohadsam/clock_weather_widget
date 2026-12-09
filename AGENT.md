@@ -1,5 +1,11 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.9.0/0.9.1 (2026-12-09, by reading + CI green)
+- Done: Jewish events (date line + card), weather warnings (+ opt-in daily notification), golden/blue hour, golden-hour card beside the digital clock, calm night, per-widget number font/places/tomorrow, text colour + plate. Core tests + CI green; store updated.
+- Reviews: architecture (logic in :core, tests) nothing; QA: polar-day sun times and a wide-widget golden card are only checked by reading; UI/RTL: card sits at the end side, text plate default off (owner may want a default); security: no new permission, notification opt-in; performance: one extra measure per loose line.
+- NOT built yet from the suggestion list: seasonal ornaments (needs ChatGPT art), themes gallery, hourly strip, parked-car navigation + reminder, weekly backup, Wear tile, "read my day", steps goal ring, evening calendar preview.
+- Needs a phone: all looks, notification, calm night timing.
+
 ## 0.6.1 install fix (2026-12-08)
 - Owner could not install: Play Protect "App blocked to protect the device". Cause = `NotificationListenerService` declared for the music banner (0.5.0). Removed it; test guard added. NOT verified on a phone (only the owner can confirm the install). Music banner needs a permission-free source (SoundLikeIt would have to publish its state: broadcast or read-only provider) - open.
 
