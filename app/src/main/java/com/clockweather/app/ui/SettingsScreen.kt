@@ -119,6 +119,14 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onBack
             SwitchRow(stringResource(R.string.show_special_events), s.showSpecialEvents) { onChange(s.copy(showSpecialEvents = it)) }
             if (s.showSpecialEvents) SliderRow(stringResource(R.string.special_events_days), s.specialEventsDays, 1..30, "${s.specialEventsDays}") { onChange(s.copy(specialEventsDays = it)) }
             Text(stringResource(R.string.special_events_hint), style = MaterialTheme.typography.bodySmall)
+            SwitchRow(stringResource(R.string.show_jewish_events), s.showJewishEvents) { onChange(s.copy(showJewishEvents = it)) }
+            if (s.showJewishEvents) SliderRow(stringResource(R.string.jewish_events_days), s.jewishEventsDays, 1..14, "${s.jewishEventsDays}") { onChange(s.copy(jewishEventsDays = it)) }
+            Text(stringResource(R.string.jewish_events_hint), style = MaterialTheme.typography.bodySmall)
+            SwitchRow(stringResource(R.string.weather_warnings), s.weatherWarnings) { on ->
+                onChange(s.copy(weatherWarnings = on))
+                if (on && !com.clockweather.app.data.Notifier.canPost(ctx)) rainPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+            Text(stringResource(R.string.weather_warnings_hint), style = MaterialTheme.typography.bodySmall)
             SwitchRow(stringResource(R.string.rain_alert), s.rainAlert) { on ->
                 onChange(s.copy(rainAlert = on))
                 if (on && !com.clockweather.app.data.Notifier.canPost(ctx)) rainPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
@@ -193,6 +201,8 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onBack
 
         SectionCard(stringResource(R.string.sec_weather_opts), stringResource(R.string.sec_weather_opts_sum)) {
             SwitchRow(stringResource(R.string.fahrenheit), s.fahrenheit) { onChange(s.copy(fahrenheit = it)) }
+            SwitchRow(stringResource(R.string.calm_at_night), s.calmAtNight) { onChange(s.copy(calmAtNight = it)) }
+            Text(stringResource(R.string.calm_at_night_hint), style = MaterialTheme.typography.bodySmall)
             SwitchRow(stringResource(R.string.show_tomorrow), s.showTomorrow) { onChange(s.copy(showTomorrow = it)) }
             SliderRow(stringResource(R.string.rain_threshold), s.rainLikelyFromPct, 10..90, "${s.rainLikelyFromPct}%") { onChange(s.copy(rainLikelyFromPct = it)) }
             SwitchRow(stringResource(R.string.hebrew_sunset), s.rollHebrewAtSunset) { onChange(s.copy(rollHebrewAtSunset = it)) }

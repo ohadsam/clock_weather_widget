@@ -36,6 +36,7 @@ Five widget types (picker entries): classic (everything), clock only, weather, a
 |---|---|---|---|
 | `widget` | live widget preview (same renderer), size/wallpaper switches, style, presets, "add widget" | `WidgetTile` | - |
 | `today` | **Today and next**: one list of the day's holiday / weekly portion / Omer, weather, alarm, next calendar events, running timers, close special events and the evening's candle-lighting or sunset time (`TodaySummary`, max 9 rows; leads the dashboard with the widget) | `TodayTile` | `TimerItemsTest.todaySummary...` |
+| `jewish` | next Jewish special days (Rosh Chodesh, fasts, holidays) with days to go | `JewishTile` | - |
 | `date` | Gregorian + Hebrew date, holiday | `DateTile` | `DashDetailScreen(DATE)`: upcoming holidays |
 | `weather` | animated icon, now, max/min, rain chance | `WeatherTile` | `WeatherScreen` (pager over places, animated hourly charts: temperature / rain / humidity / UV / wind; feels-like with a comfort word; UV words; rain-radar link) |
 | `places` | every saved place at a glance (when 2+) | `PlacesOverview` | `WeatherScreen` at that place |
@@ -60,6 +61,9 @@ Five widget types (picker entries): classic (everything), clock only, weather, a
 ## 4. Alerts and timers
 - Interval timer: the receiver of each ending segment starts the next one from the exact end time (no drift), re-arms the alarm and posts a short non-insistent notification; after a reboot `CountdownAlarm.restore` continues the chain.
 - Countdown end: one exact `RTC_WAKEUP` alarm per running countdown -> `CountdownReceiver` -> notification channel per (sound x vibration) combination, insistent ring until dismissed or 5 minutes.
+- Jewish events (`JewishEvents`): the date line of the widget also shows the next Rosh Chodesh / fast / holiday when it is within `jewishEventsDays`; the `jewish` card lists the next six.
+- Weather warnings (`WeatherWarnings`, `WeatherWarningAlerts`): heat, strong wind, high UV on the weather card and as an opt-in notification once a day.
+- Golden and blue hour (`GoldenHour`) on the sun card. Calm night (`calmAtNight`): no animations after sunset. Per-widget number font, places count and tomorrow line.
 - Rain alert (`RainAlert`, `RainAlerts`): one notification when rain is about to start at the active place; opt-in; muted in quiet hours.
 - Notifications need the Android 13+ permission; without it timers still work visually.
 

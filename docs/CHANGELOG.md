@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0
+- Jewish events: the widget date line shows the next Rosh Chodesh / fast / holiday (`showJewishEvents`, `jewishEventsDays`); new "Jewish events" dashboard card.
+- Weather warnings for heat, strong wind and high UV on the weather card; opt-in daily notification (`weatherWarnings`).
+- Golden hour and blue hour on the sun card.
+- Calm night (`calmAtNight`); per-widget number font, number of places and tomorrow line.
+- Not built yet from the suggestion list: seasonal ornaments for Hebrew months, themes gallery, hourly strip in the large widget, parked-car navigation and reminder, weekly backup, Wear tile, "read my day", steps goal ring, evening calendar preview.
+- Not verified on a real phone: all of the above (CI proves compile and unit tests only).
+
 ## 0.8.0
 - Weather: up to 3 saved places side by side in the widget panel (`weatherPlaceCount`); a small tomorrow high/low (`showTomorrow`); number fonts (`numberFont`) for clock digits and temperatures.
 - Settings: the live widget preview is pinned at the top (`SettingsPreview`).

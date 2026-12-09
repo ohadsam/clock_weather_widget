@@ -132,6 +132,7 @@ internal fun WeatherTile(st: RenderState, index: Int, animate: Boolean, onOpen: 
                 Text(s.places.firstOrNull { it.id == s.activePlaceId }?.name ?: "", style = MaterialTheme.typography.bodyMedium)
                 f.current?.let { Text(TempFormat.short(it.tempC, s.fahrenheit), style = MaterialTheme.typography.displaySmall) }
                 Text("${TempFormat.short(day.maxC, s.fahrenheit)} / ${TempFormat.short(day.minC, s.fahrenheit)}" + (day.rainChancePct?.let { "   ☂ $it%" } ?: ""), style = MaterialTheme.typography.bodyMedium)
+                com.clockweather.core.weather.WeatherWarnings.of(day, f.hours.filter { it.time.toLocalDate() == day.date }, s.fahrenheit, st.hebrew).forEach { Text("⚠ " + it.text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error) }
                 if (s.showAirQuality) com.clockweather.app.data.AirQualityRepository.cached(LocalContext.current)?.let { r -> com.clockweather.core.weather.AirQuality.line(r, st.hebrew)?.let { Text(it, style = MaterialTheme.typography.bodySmall) } }
             }
           }
@@ -168,6 +169,15 @@ internal fun AgendaTile(st: RenderState, index: Int, animate: Boolean, calendarA
 }
 
 @Composable
+internal fun JewishTile(st: RenderState, index: Int, animate: Boolean) {
+    val events = com.clockweather.core.hebrew.JewishEvents.upcoming(st.now.atZone(st.zone).toLocalDate(), st.settings.inIsrael, 45, 6)
+    DashCard(index, animate, DashTitles.of(com.clockweather.core.dashboard.DashTile.JEWISH, st.hebrew), null) {
+        if (events.isEmpty()) Text(stringResource(R.string.no_jewish_events), style = MaterialTheme.typography.bodyMedium)
+        events.forEach { Text(com.clockweather.core.hebrew.JewishEvents.line(it, st.hebrew), style = MaterialTheme.typography.bodyLarge) }
+    }
+}
+
+@Composable
 internal fun SunTile(st: RenderState, index: Int, animate: Boolean, onOpen: () -> Unit) {
     val s = st.settings
     val place = s.places.firstOrNull { it.id == s.activePlaceId }
@@ -184,6 +194,10 @@ internal fun SunTile(st: RenderState, index: Int, animate: Boolean, onOpen: () -
                 z.nightfall?.let { "🌙 ${fmt.format(it)}" },
             )
             if (extra.isNotEmpty()) Text(extra.joinToString("    "), style = MaterialTheme.typography.bodyLarge)
+            val light = com.clockweather.core.sun.GoldenHour.of(sun.sunrise, sun.sunset)
+            fun w(x: com.clockweather.core.sun.GoldenHour.Window) = "${fmt.format(x.from)}-${fmt.format(x.to)}"
+            Text(stringResource(R.string.golden_hour) + ": " + w(light.morningGolden) + "  ·  " + w(light.eveningGolden), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.blue_hour) + ": " + w(light.morningBlue) + "  ·  " + w(light.eveningBlue), style = MaterialTheme.typography.bodySmall)
         }
     }
 }

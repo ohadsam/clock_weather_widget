@@ -349,7 +349,9 @@ object WidgetRenderer {
                 com.clockweather.core.hebrew.WeeklyPortion.label(local.toLocalDate(), s.inIsrael)?.let { parts += "פרשת $it" }
             val box = RectF(r.left, r.top, r.right, r.bottom)
             val holiday = if (s.showHolidays) Holidays.on(local.toLocalDate(), s.inIsrael).firstOrNull() else null
-            val line = (parts + listOfNotNull(holiday?.name(st.hebrew))).joinToString("  ·  ")
+            // no special day today: a quiet hint about the next one (Rosh Chodesh, a fast, a holiday) when it is close
+            val next = if (holiday == null && s.showJewishEvents) com.clockweather.core.hebrew.JewishEvents.upcoming(local.toLocalDate(), s.inIsrael, s.jewishEventsDays, 1).firstOrNull() else null
+            val line = (parts + listOfNotNull(holiday?.name(st.hebrew), next?.let { com.clockweather.core.hebrew.JewishEvents.line(it, st.hebrew) })).joinToString("  ·  ")
             val badge = holiday?.let { h -> HolidayBadge.drawableKey(h.id)?.let { ArtCache.get(ctx, "hol_$it") } }
             if (badge == null) { fitText(line, box, ink, 12f, bold = false); return }
             // the holiday badge sits at the start of the line; the text fits in the remaining width

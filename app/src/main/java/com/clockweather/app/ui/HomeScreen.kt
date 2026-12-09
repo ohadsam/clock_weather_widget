@@ -88,6 +88,7 @@ fun HomeScreen(
                     DashTile.PLACES -> PlacesOverview(settings, tick) { onOpenWeather(it) }
                     DashTile.ALARM -> AlarmTile(st, i, animate) { onOpenDetail(DashTile.ALARM) }
                     DashTile.AGENDA -> AgendaTile(st, i, animate, CalendarSource.granted(ctx)) { onOpenDetail(DashTile.AGENDA) }
+                    DashTile.JEWISH -> JewishTile(st, i, animate)
                     DashTile.SUN -> SunTile(st, i, animate) { onOpenDetail(DashTile.SUN) }
                     DashTile.STEPS -> StepsTile(st, i, animate, settings.showSteps && StepSource.granted(ctx))
                     DashTile.STOPWATCH -> StopwatchTile(st, i, animate)

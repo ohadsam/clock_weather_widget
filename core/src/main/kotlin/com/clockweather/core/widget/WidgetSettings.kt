@@ -124,6 +124,13 @@ data class WidgetSettings(
     val autoUpdateCheck: Boolean = true,
     /** Alarm apps whose alarm is never shown (for example one that keeps a permanent 00:00 alarm registered). */
     val ignoredAlarmPackages: List<String> = emptyList(),
+    /** Widget date line: the next Jewish special day (Rosh Chodesh, fast, holiday...) when it is at most [jewishEventsDays] days away. */
+    val showJewishEvents: Boolean = true,
+    val jewishEventsDays: Int = 3,
+    /** Notify once a day about heat / strong wind / high UV at the active place (opt-in, needs the notification permission). */
+    val weatherWarnings: Boolean = false,
+    /** After sunset the widget stops animating (a quiet night look; the dim palette is [autoDayNight]). */
+    val calmAtNight: Boolean = false,
 ) {
     fun sanitized(): WidgetSettings {
         val cleanPlaces = places.asSequence()
@@ -165,6 +172,7 @@ data class WidgetSettings(
             dashboardHidden = dashboardHidden.filter { com.clockweather.core.dashboard.DashTile.byId(it) != null }.distinct(),
             agendaRotateSeconds = agendaRotateSeconds.coerceIn(3, 60),
             weatherPlaceCount = weatherPlaceCount.coerceIn(1, MAX_WEATHER_PLACES),
+            jewishEventsDays = jewishEventsDays.coerceIn(1, 14),
             numberFont = NumberFont.byId(numberFont).id,
             ignoredAlarmPackages = ignoredAlarmPackages.map { p -> p.take(200).filter { it.isLetterOrDigit() || it == '.' || it == '_' } }.filter { it.isNotEmpty() }.distinct().take(10),
         )

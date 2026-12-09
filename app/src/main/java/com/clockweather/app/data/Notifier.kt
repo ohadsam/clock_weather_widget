@@ -20,6 +20,7 @@ import com.clockweather.core.timers.TimerItem
 /** The only place that posts notifications (a timer ended, rain about to start). Needs the notification permission on Android 13+; silently does nothing without it. */
 object Notifier {
     const val CH_RAIN = "rain"
+    const val CH_WARNING = "warning"
     const val CH_HAVDALAH = "havdalah"
     const val CH_CANDLE = "candle"
     private val VIBRATION = longArrayOf(0, 500, 300, 500, 300, 800)

@@ -84,6 +84,13 @@ Widget-first native Android app. The home-screen widget is the product: a big, b
 | `core/src/main/kotlin/com/clockweather/core/hebrew/HebrewDate.kt` | Hebrew calendar arithmetic (fixed-day algorithm), HebrewDate |
 | `core/src/main/kotlin/com/clockweather/core/hebrew/DateCardText.kt` | Date card lines (weekday/date, Hebrew date, holiday or portion) for the Wear tile; pure |
 | `core/src/main/kotlin/com/clockweather/core/hebrew/HebrewDateFormat.kt` | Hebrew date text + roll at sunset |
+| `core/src/main/kotlin/com/clockweather/core/hebrew/JewishEvents.kt` | The next Jewish special days (Rosh Chodesh, fasts, holidays) with "in N days" text |
+| `core/src/test/kotlin/com/clockweather/core/hebrew/JewishEventsTest.kt` | Tests of that list |
+| `core/src/main/kotlin/com/clockweather/core/sun/GoldenHour.kt` | Golden and blue hour windows from sunrise/sunset |
+| `core/src/test/kotlin/com/clockweather/core/sun/GoldenHourTest.kt` | Tests of those windows |
+| `core/src/main/kotlin/com/clockweather/core/weather/WeatherWarnings.kt` | Heat / strong wind / high UV warnings for a day |
+| `core/src/test/kotlin/com/clockweather/core/weather/WeatherWarningsTest.kt` | Tests of those warnings |
+| `app/src/main/java/com/clockweather/app/data/WeatherWarningAlerts.kt` | One-a-day weather-warning notification check |
 | `core/src/main/kotlin/com/clockweather/core/hebrew/Holidays.kt` | Jewish holidays/special days for a Gregorian day (Israel/diaspora) |
 | `core/src/main/kotlin/com/clockweather/core/steps/StepMath.kt` | Daily steps from a cumulative counter (reboot-safe) |
 | `core/src/main/kotlin/com/clockweather/core/dashboard/TodaySummary.kt` | The "Today and next" card: rows from the day's facts, pure |

@@ -371,4 +371,15 @@
     <string name="parking_allow_hint">אשר פעם אחת לקרוא את החניות מ-FindMyCar.</string>
     <string name="parking_allow">אפשר קריאת חניות</string>
     <string name="parking_none">אין כרגע רכב חונה.</string>
+    <string name="golden_hour">שעת זהב</string>
+    <string name="blue_hour">שעה כחולה</string>
+    <string name="no_jewish_events">אין אירועים יהודיים בחודש וחצי הקרובים</string>
+    <string name="show_jewish_events">הצג את האירוע היהודי הקרוב בווידג'ט</string>
+    <string name="jewish_events_days">כמה ימים מראש</string>
+    <string name="jewish_events_hint">בשורת התאריך: ראש חודש, צום או חג בימים הקרובים, כשאין אירוע היום.</string>
+    <string name="weather_warnings">התראה על חום, רוח חזקה או UV גבוה</string>
+    <string name="weather_warnings_hint">התראה אחת ביום לכל היותר, במקום הפעיל. דורשת אישור התראות.</string>
+    <string name="channel_warning">אזהרות מזג אוויר</string>
+    <string name="calm_at_night">מצב לילה רגוע: בלי אנימציות אחרי השקיעה</string>
+    <string name="calm_at_night_hint">הווידג\'ט מתעדכן רק פעם בדקה בין השקיעה לזריחה.</string>
 </resources>

@@ -5,6 +5,7 @@ enum class DashTile(val id: String, val he: String, val en: String, val defaultV
     WIDGET("widget", "הווידג'ט", "Widget"),
     TODAY("today", "היום והקרוב", "Today and next"),
     DATE("date", "תאריך וחגים", "Date and holidays"),
+    JEWISH("jewish", "אירועים יהודיים", "Jewish events"),
     WEATHER("weather", "מזג אוויר", "Weather"),
     PLACES("places", "המקומות שלי", "My places"),
     ALARM("alarm", "שעון מעורר", "Alarm"),

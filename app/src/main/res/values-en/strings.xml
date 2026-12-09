@@ -371,4 +371,15 @@
     <string name="parking_allow_hint">Allow reading the parking spots from FindMyCar once.</string>
     <string name="parking_allow">Allow reading parking</string>
     <string name="parking_none">No vehicle is parked right now.</string>
+    <string name="golden_hour">Golden hour</string>
+    <string name="blue_hour">Blue hour</string>
+    <string name="no_jewish_events">No Jewish events in the next six weeks</string>
+    <string name="show_jewish_events">Show the next Jewish event on the widget</string>
+    <string name="jewish_events_days">How many days ahead</string>
+    <string name="jewish_events_hint">On the date line: Rosh Chodesh, a fast or a holiday in the coming days, when there is none today.</string>
+    <string name="weather_warnings">Warn about heat, strong wind or high UV</string>
+    <string name="weather_warnings_hint">At most one notification a day, for the active place. Needs the notifications permission.</string>
+    <string name="channel_warning">Weather warnings</string>
+    <string name="calm_at_night">Calm night: no animations after sunset</string>
+    <string name="calm_at_night_hint">The widget only updates once a minute between sunset and sunrise.</string>
 </resources>

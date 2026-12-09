@@ -58,6 +58,10 @@ Scope: **W** = affects the home-screen widget, **D** = the in-app dashboard, **S
 | `showTimers` | `Boolean` | `true` | Show an active stopwatch / countdown as a row in the widget. |
 | `musicRowActive` | `Boolean` | `false` | DERIVED, never stored: the app sets it while OS Music plays so the layout reserves the banner row. |
 | `timerRowActive` | `Boolean` | `false` | DERIVED, never stored by the user: the app sets it from the timer state so the layout plan reserves the row. |
+| `showJewishEvents` | `Boolean` | `true` | Widget date line: also show the next Jewish special day when none is today. |
+| `jewishEventsDays` | `Int` | `3` | How many days ahead that line looks (1-14). |
+| `weatherWarnings` | `Boolean` | `false` | Notify once a day about heat, strong wind or high UV at the active place (opt-in; needs the notification permission). |
+| `calmAtNight` | `Boolean` | `false` | No widget animations between sunset and sunrise. |
 | `rainAlert` | `Boolean` | `false` | Notify when rain is about to start at the active place (opt-in; needs the notification permission). |
 | `quietHoursEnabled` | `Boolean` | `false` | Quiet hours: no animations and no alerts between these hours. |
 | `quietFromHour` | `Int` | `23` |Quiet hours start (hour of day). |

@@ -63,6 +63,11 @@ private fun WidgetEditor(s: WidgetSettings, id: Int, own: WidgetOverride, hebrew
         ChipRow(ClockStyle.values().map { it to stringResource(styleName(it)) }, { it == eff.clockStyle }, { set(own.copy(clockStyle = it)) })
         Text(stringResource(R.string.palette), style = MaterialTheme.typography.titleSmall)
         ChipRow(Palettes.ALL.map { it.id to (if (hebrew) it.he else it.en) }, { it == eff.paletteId }, { set(own.copy(paletteId = it)) })
+        Text(stringResource(R.string.number_font), style = MaterialTheme.typography.titleSmall)
+        ChipRow(com.clockweather.core.widget.NumberFont.values().map { it to (if (hebrew) it.he else it.en) }, { it.id == eff.numberFont }, { set(own.copy(numberFont = it.id)) })
+        Text(stringResource(R.string.places_parallel), style = MaterialTheme.typography.titleSmall)
+        ChipRow((1..WidgetSettings.MAX_WEATHER_PLACES).map { it to "$it" }, { it == eff.weatherPlaceCount }, { set(own.copy(weatherPlaceCount = it)) })
+        SwitchRow(stringResource(R.string.show_tomorrow), eff.showTomorrow) { set(own.copy(showTomorrow = it)) }
         SliderRow(stringResource(R.string.bg_transparency), 100 - eff.backgroundAlphaPct, 0..100, "${100 - eff.backgroundAlphaPct}%") { set(own.copy(backgroundAlphaPct = 100 - it)) }
         SwitchRow(stringResource(R.string.show_clock), eff.showClock) { set(own.copy(showClock = it)) }
         SwitchRow(stringResource(R.string.show_weather), eff.showWeather) { set(own.copy(showWeather = it)) }

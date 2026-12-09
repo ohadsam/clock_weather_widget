@@ -93,7 +93,10 @@ open class ClockWidgetProvider : AppWidgetProvider() {
         } == true
         // the system "remove animations" switch (animator scale 0) means: no animation here either
         val reduceMotion = android.provider.Settings.Global.getFloat(context.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
-        val calm = settings.calmAnimations || shabbat || reduceMotion || com.clockweather.core.widget.QuietHours.isQuiet(settings.quietHoursEnabled, settings.quietFromHour, settings.quietToHour, now.atZone(zone).toLocalTime())
+        val night = settings.calmAtNight && settings.places.firstOrNull { it.id == settings.activePlaceId }?.let { p ->
+            com.clockweather.core.sun.SunTimes.compute(now.atZone(zone).toLocalDate(), p.lat, p.lon, zone)?.let { t -> val lt = now.atZone(zone).toLocalTime(); lt.isAfter(t.sunset) || lt.isBefore(t.sunrise) }
+        } == true
+        val calm = settings.calmAnimations || shabbat || night || reduceMotion || com.clockweather.core.widget.QuietHours.isQuiet(settings.quietHoursEnabled, settings.quietFromHour, settings.quietToHour, now.atZone(zone).toLocalTime())
         val before = now.minusSeconds(60).atZone(zone)
         val from = WorldClock.digits(before.hour, before.minute, settings.use24h)
         val flipKinds = if (screenOn && !calm) kindsWithStyle(context, manager, settings, ClockStyle.FLIP) else emptySet()

@@ -26,6 +26,9 @@ data class WidgetOverride(
     val showSunTimes: Boolean? = null,
     val showTimers: Boolean? = null,
     val showSettingsButton: Boolean? = null,
+    val numberFont: String? = null,
+    val weatherPlaceCount: Int? = null,
+    val showTomorrow: Boolean? = null,
 ) {
     val isEmpty: Boolean get() = this == WidgetOverride()
 
@@ -48,5 +51,8 @@ data class WidgetOverride(
         showSunTimes = showSunTimes ?: s.showSunTimes,
         showTimers = showTimers ?: s.showTimers,
         showSettingsButton = showSettingsButton ?: s.showSettingsButton,
+        numberFont = numberFont?.let { NumberFont.byId(it).id } ?: s.numberFont,
+        weatherPlaceCount = (weatherPlaceCount ?: s.weatherPlaceCount).coerceIn(1, WidgetSettings.MAX_WEATHER_PLACES),
+        showTomorrow = showTomorrow ?: s.showTomorrow,
     )
 }
