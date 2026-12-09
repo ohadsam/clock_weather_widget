@@ -67,6 +67,7 @@ Five widget types (picker entries): classic (everything), clock only, weather, a
 - Readable text on light wallpapers (`textColor`, `textPlatePct`) and a small pocket watch beside the digital clock (`goldenClock`).
 - Today card: "Read my day aloud" (phone text-to-speech) and, from 18:00, tomorrow's first calendar event. Parked card: navigate button (`geo:` link) and an opt-in "parked N hours" reminder. Weekly backup to Downloads (`WeeklyBackupWorker`).
 - Themes gallery (`Themes`), a six-hour row in large widgets (`showHourly`), a weekly steps ring with a streak (`StepGoal`, `stepsDailyGoal`). Tapping the music banner already opens the SoundLikeIt player.
+- Month ornaments (round 9 art): with festive looks on (`seasonalTheme`), a painted ornament of the Hebrew month sits in the corner when no holiday is on, and the Shabbat candles from Friday 14:00 to Saturday sunset. A radio broadcast shows a round broadcast badge in the music bar.
 - Rain alert (`RainAlert`, `RainAlerts`): one notification when rain is about to start at the active place; opt-in; muted in quiet hours.
 - Notifications need the Android 13+ permission; without it timers still work visually.
 

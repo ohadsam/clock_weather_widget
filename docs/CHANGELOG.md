@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.0
+- Round 9 art integrated: 12 Hebrew-month ornaments, Shabbat candles, radio badge (`MonthOrnaments`); six more badges are in the app for a later per-station choice.
+- Known art issue: radio_badge_4 (violet) and radio_badge_6 (rose) lose colour in keying (magenta-leaning, as with the Purim mask); they are not used yet; regenerate them on a different key colour before a per-station choice.
+- Not verified on a real phone: how the ornaments look in the corner and the radio badge in the music bar.
+
 ## 0.11.0
 - Themes gallery in Settings -> Look (seven ready-made looks).
 - Next six hours row in large wide widgets (`showHourly`): icon, temperature, rain-chance bar.

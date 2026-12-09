@@ -99,7 +99,9 @@ object WidgetRenderer {
         /** On a holiday (festive looks on) a small painted ornament sits in the top corner opposite the gear. */
         fun drawOrnament() {
             val day = com.clockweather.core.widget.Season.effectiveDay(local.toLocalDate(), local.toLocalTime(), st.forecast?.today(st.now)?.sunset?.toLocalTime())
-            val key = com.clockweather.core.widget.Season.ornamentKey(day, s.inIsrael) ?: return
+            val holidayKey = com.clockweather.core.widget.Season.ornamentKey(day, s.inIsrael)
+            // no holiday: Shabbat candles (Friday afternoon to Saturday sunset), else the picture of the Hebrew month
+            val key = holidayKey ?: com.clockweather.core.widget.MonthOrnaments.key(local.toLocalDate(), local.toLocalTime(), st.forecast?.today(st.now)?.sunset?.toLocalTime())
             // Hanukkah has one picture per day (orn_hanukkah_1..8); until they exist the general one is used
             val bmp = ArtCache.get(ctx, "orn_$key") ?: ArtCache.get(ctx, "orn_" + (com.clockweather.core.widget.Season.of(day, s.inIsrael)?.ornament ?: return)) ?: return
             val side = dp(30f)
@@ -510,6 +512,14 @@ object WidgetRenderer {
             val btnW = zone * buttons
             val textBox = if (rtl) RectF(box.left + btnW, box.top, box.right - dp(10f), box.bottom) else RectF(box.left + dp(10f), box.top, box.right - btnW, box.bottom)
             val align = startAlign()
+            val badge = if (l.radio) ArtCache.get(ctx, "radio_badge_default") else null
+            val textBox = if (badge == null) textBox else {
+                val side = minOf(box.height() - dp(6f), dp(24f))
+                val bx = if (rtl) textBox.right - side else textBox.left
+                p.reset(); p.isAntiAlias = true; p.isFilterBitmap = true
+                c.drawBitmap(badge, null, RectF(bx, box.centerY() - side / 2f, bx + side, box.centerY() + side / 2f), p)
+                if (rtl) RectF(textBox.left, textBox.top, textBox.right - side - dp(6f), textBox.bottom) else RectF(textBox.left + side + dp(6f), textBox.top, textBox.right, textBox.bottom)
+            }
             val nowText = (if (l.radio) (if (st.hebrew) "רדיו · " else "Radio · ") else "") + l.now
             if (l.next != null) {
                 val half = textBox.height() / 2f
