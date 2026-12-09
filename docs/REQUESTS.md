@@ -99,5 +99,6 @@ Status: DONE (verified as noted) · CODE (written, needs CI/phone proof) · ART 
 | R86 | (owner, 2026-12-09) Suggest more improvements and upgrades | DONE: `docs/IDEAS.md` |
 | R87 | (owner, 2026-12-09) Automatic update check | DONE 0.8.0 (`UpdateCheckWorker`, Home banner) |
 | R88 | (owner, 2026-12-09) Download the owner's other apps from inside the app | DONE 0.8.0 ("Our apps", `AppInstaller`) |
+| R91 | (owner, 2026-12-09) Golden-hour card beside the digital clock; readable text under the weather banner on light backgrounds (plate and colour) | CODE 0.9.1 (`goldenClock`, `textColor`, `textPlatePct`); phone check pending |
 | R90 | (owner, 2026-12-09) Open all the suggested improvements in order, and show Jewish events such as Rosh Chodesh | PARTLY 0.9.0: Jewish events, weather warnings, golden/blue hour, calm night, per-widget fonts/places; the rest of the list is open (see CHANGELOG) |
 | R89 | (owner, 2026-12-09) Link to FindMyCar with download, and show each vehicle's active parking with its address | CODE 0.8.0 (`ParkingTile`) + FindMyCar provider (separate repo); phone check pending |

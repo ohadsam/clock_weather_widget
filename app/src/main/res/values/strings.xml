@@ -382,4 +382,13 @@
     <string name="channel_warning">אזהרות מזג אוויר</string>
     <string name="calm_at_night">מצב לילה רגוע: בלי אנימציות אחרי השקיעה</string>
     <string name="calm_at_night_hint">הווידג\'ט מתעדכן רק פעם בדקה בין השקיעה לזריחה.</string>
+    <string name="text_color">צבע הטקסט על הרקע (תאריך, התראה, זריחה...)</string>
+    <string name="tc_auto">לפי הערכה</string>
+    <string name="tc_light">בהיר</string>
+    <string name="tc_dark">כהה</string>
+    <string name="tc_gold">זהב</string>
+    <string name="text_plate">רקע חצי שקוף מאחורי הטקסט</string>
+    <string name="text_plate_hint">מאפשר לקרוא את השורות גם על רקע בהיר. 0 = בלי רקע.</string>
+    <string name="golden_clock">כרטיס שעת זהב ליד השעון הדיגיטלי</string>
+    <string name="golden_clock_hint">בסגנון שעון דיגיטלי, בווידג\'ט רחב: שעת הזהב הקרובה (או הנוכחית) וכמה זמן נשאר.</string>
 </resources>

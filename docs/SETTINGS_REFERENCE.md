@@ -62,6 +62,9 @@ Scope: **W** = affects the home-screen widget, **D** = the in-app dashboard, **S
 | `jewishEventsDays` | `Int` | `3` | How many days ahead that line looks (1-14). |
 | `weatherWarnings` | `Boolean` | `false` | Notify once a day about heat, strong wind or high UV at the active place (opt-in; needs the notification permission). |
 | `calmAtNight` | `Boolean` | `false` | No widget animations between sunset and sunrise. |
+| `textColor` | `String` | `auto` | Colour of loose text on the wallpaper: `auto` (theme), `light`, `dark`, `gold`. |
+| `textPlatePct` | `Int` | `0` | Opacity of a soft plate behind that text (0 = none). |
+| `goldenClock` | `Boolean` | `false` | Digital clock: golden-hour card beside the time (wide widgets). |
 | `rainAlert` | `Boolean` | `false` | Notify when rain is about to start at the active place (opt-in; needs the notification permission). |
 | `quietHoursEnabled` | `Boolean` | `false` | Quiet hours: no animations and no alerts between these hours. |
 | `quietFromHour` | `Int` | `23` |Quiet hours start (hour of day). |

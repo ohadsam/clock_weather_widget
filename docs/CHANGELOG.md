@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.1
+- Text on the wallpaper (date line, alarm, timers, world clocks, sun times): choose its colour and an optional soft plate behind it (`textColor`, `textPlatePct`).
+- Golden-hour card beside the digital clock (`goldenClock`).
+- Not verified on a real phone: looks and sizes.
+
 ## 0.9.0
 - Jewish events: the widget date line shows the next Rosh Chodesh / fast / holiday (`showJewishEvents`, `jewishEventsDays`); new "Jewish events" dashboard card.
 - Weather warnings for heat, strong wind and high UV on the weather card; opt-in daily notification (`weatherWarnings`).

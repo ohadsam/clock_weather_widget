@@ -382,4 +382,13 @@
     <string name="channel_warning">Weather warnings</string>
     <string name="calm_at_night">Calm night: no animations after sunset</string>
     <string name="calm_at_night_hint">The widget only updates once a minute between sunset and sunrise.</string>
+    <string name="text_color">Colour of text on the wallpaper (date, alarm, sun times...)</string>
+    <string name="tc_auto">Theme</string>
+    <string name="tc_light">Light</string>
+    <string name="tc_dark">Dark</string>
+    <string name="tc_gold">Gold</string>
+    <string name="text_plate">Soft plate behind the text</string>
+    <string name="text_plate_hint">Makes those lines readable on a light wallpaper. 0 = no plate.</string>
+    <string name="golden_clock">Golden-hour card beside the digital clock</string>
+    <string name="golden_clock_hint">With the digital clock in a wide widget: the current or next golden hour and how long to go.</string>
 </resources>

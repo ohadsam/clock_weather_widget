@@ -131,6 +131,11 @@ data class WidgetSettings(
     val weatherWarnings: Boolean = false,
     /** After sunset the widget stops animating (a quiet night look; the dim palette is [autoDayNight]). */
     val calmAtNight: Boolean = false,
+    /** Text that sits straight on the wallpaper (date, alarm, sun times...): colour auto (palette) / light / dark / gold, and an optional soft plate behind it (0 = none). */
+    val textColor: String = "auto",
+    val textPlatePct: Int = 0,
+    /** With the digital clock: a golden-hour card beside the time (next golden window and how long to it). */
+    val goldenClock: Boolean = false,
 ) {
     fun sanitized(): WidgetSettings {
         val cleanPlaces = places.asSequence()
@@ -173,6 +178,8 @@ data class WidgetSettings(
             agendaRotateSeconds = agendaRotateSeconds.coerceIn(3, 60),
             weatherPlaceCount = weatherPlaceCount.coerceIn(1, MAX_WEATHER_PLACES),
             jewishEventsDays = jewishEventsDays.coerceIn(1, 14),
+            textColor = if (textColor in TEXT_COLORS) textColor else "auto",
+            textPlatePct = textPlatePct.coerceIn(0, 100),
             numberFont = NumberFont.byId(numberFont).id,
             ignoredAlarmPackages = ignoredAlarmPackages.map { p -> p.take(200).filter { it.isLetterOrDigit() || it == '.' || it == '_' } }.filter { it.isNotEmpty() }.distinct().take(10),
         )
@@ -187,6 +194,7 @@ data class WidgetSettings(
         const val VERSION = 1
         const val MAX_PLACES = 4
         const val MAX_WORLD_CLOCKS = 3
+        val TEXT_COLORS = listOf("auto", "light", "dark", "gold")
         const val MAX_WEATHER_PLACES = 3
         const val MAX_WORLD_PLACES = 10
         const val MAX_WIDGETS = 30

@@ -86,6 +86,12 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onBack
             Text(stringResource(R.string.palette), style = MaterialTheme.typography.titleSmall)
             ChipRow(Palettes.ALL.map { it.id to (if (hebrew) it.he else it.en) }, { it == s.paletteId }, { onChange(s.copy(paletteId = it)) })
             SliderRow(stringResource(R.string.bg_transparency), 100 - s.backgroundAlphaPct, 0..100, "${100 - s.backgroundAlphaPct}%") { onChange(s.copy(backgroundAlphaPct = 100 - it)) }
+            Text(stringResource(R.string.text_color), style = MaterialTheme.typography.titleSmall)
+            ChipRow(WidgetSettings.TEXT_COLORS.map { it to stringResource(when (it) { "light" -> R.string.tc_light; "dark" -> R.string.tc_dark; "gold" -> R.string.tc_gold; else -> R.string.tc_auto }) }, { it == s.textColor }, { onChange(s.copy(textColor = it)) })
+            SliderRow(stringResource(R.string.text_plate), s.textPlatePct, 0..100, "${s.textPlatePct}%") { onChange(s.copy(textPlatePct = it)) }
+            Text(stringResource(R.string.text_plate_hint), style = MaterialTheme.typography.bodySmall)
+            SwitchRow(stringResource(R.string.golden_clock), s.goldenClock) { onChange(s.copy(goldenClock = it)) }
+            Text(stringResource(R.string.golden_clock_hint), style = MaterialTheme.typography.bodySmall)
             SliderRow(stringResource(R.string.panel_opacity), s.panelAlphaPct, 0..100, "${s.panelAlphaPct}%") { onChange(s.copy(panelAlphaPct = it)) }
             SliderRow(stringResource(R.string.corner_radius), s.cornerRadiusDp, 0..36, "${s.cornerRadiusDp} dp") { onChange(s.copy(cornerRadiusDp = it)) }
             SliderRow(stringResource(R.string.clock_size), s.scalePct, 50..150, "${s.scalePct}%") { onChange(s.copy(scalePct = it)) }
