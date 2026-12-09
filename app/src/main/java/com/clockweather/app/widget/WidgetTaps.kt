@@ -18,7 +18,8 @@ object WidgetTaps {
             TapTarget.WEATHER -> s.weatherAppPackage.takeIf { it.isNotEmpty() }
                 ?.let { pkg -> ctx.packageManager.getLaunchIntentForPackage(pkg)?.let { activity(ctx, it, code) } }
                 ?: ClockWidgetProvider.open(ctx, "weather", code)
-            TapTarget.ALARM -> SourceApps.alarmPending(ctx) ?: ClockWidgetProvider.open(ctx, "detail:alarm", code)
+            // through our own screen: it can try the owner app, the system list and the known clock apps, and fall back to the in-app alarm card
+            TapTarget.ALARM -> ClockWidgetProvider.open(ctx, "openalarm", code)
             TapTarget.WORLD, TapTarget.TIMERS -> ClockWidgetProvider.open(ctx, "home", code)
             TapTarget.MUSIC -> ctx.packageManager.getLaunchIntentForPackage(com.clockweather.core.music.MusicBanner.OS_MUSIC_PACKAGE)?.let { activity(ctx, it, code) } ?: ClockWidgetProvider.open(ctx, "home", code)
             TapTarget.SUN_STEPS -> ClockWidgetProvider.open(ctx, "detail:sun", code)

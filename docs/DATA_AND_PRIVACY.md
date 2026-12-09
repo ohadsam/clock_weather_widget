@@ -14,6 +14,7 @@ The promise: **everything stays on the device**; the network is used only for th
 | `POST_NOTIFICATIONS` (Android 13+) | countdown finished, rain alert | those two notifications | no notifications |
 | `ACTIVITY_RECOGNITION` | steps from the phone's step counter | steps | no steps |
 | `READ_UPCOMING` (custom permission of the Special Events app) | read the upcoming events straight from its read-only provider (titles, types, dates) | birthdays/memorials in the widget without the calendar export | the calendar export route is used instead |
+| `READ_PARKING` (custom permission of the FindMyCar app) | read which vehicles are parked and their address through FindMyCar's read-only provider | the "Parked vehicles" card | the card says how to allow it, nothing is read |
 | `REQUEST_INSTALL_PACKAGES` | install an app update from inside the app | in-app update | install the APK by hand |
 The Settings -> Permissions screen lists each one with its state and an Allow / Open settings button.
 
@@ -55,3 +56,6 @@ Cache directories: `cache/updates` (a downloaded APK, replaced on the next downl
 
 ## 5. Untrusted input
 Calendar titles/locations, place names, pasted codes and the update manifest are treated as untrusted: length-clamped, control and bidi characters stripped (`Untrusted.clean`), JSON parsed defensively with size caps, and everything stored passes `WidgetSettings.sanitized()` or a list `clean()`.
+
+## Automatic update check and downloading our other apps (0.8.0)
+Once a day (switch: Settings -> Updates) ClockWise asks `github.com` for the release manifest and compares one version number; nothing is downloaded or installed without a tap. "Our apps" downloads an APK from the owner's own GitHub releases (host allow-list `github.com` / `*.githubusercontent.com`, SHA-256 checked when the release publishes one, package name and signing key checked) and hands it to Android's installer, which asks for confirmation.

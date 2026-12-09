@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.0
+- Weather: up to 3 saved places side by side in the widget panel (`weatherPlaceCount`); a small tomorrow high/low (`showTomorrow`); number fonts (`numberFont`) for clock digits and temperatures.
+- Settings: the live widget preview is pinned at the top (`SettingsPreview`).
+- Alarm: the widget's alarm tap goes through our own `openalarm` screen (owner app, system list, known clock apps, in-app card); Settings shows the alarm the system reports and its owner app, with "Ignore alarms from this app" (`ignoredAlarmPackages`) for a phantom 00:00 alarm.
+- Updates: daily check (`UpdateCheckWorker`) with a Home banner and one quiet notification (`autoUpdateCheck`).
+- "Our apps": download and install PresentSimple, SoundLikeIt and FindMyCar from inside the app (`AppInstaller`).
+- Parked vehicles card from FindMyCar (permission `READ_PARKING`), each vehicle with its address; offers the download when FindMyCar is missing.
+- Not verified on a real phone: all of the above (CI proves compile and unit tests only).
+
 ## 0.7.0
 - The music bar is back, without "Notification access": SoundLikeIt 0.65.0 publishes its media-session token through a read-only provider guarded by its own permission `READ_NOW_PLAYING`; `MusicWatcher` builds a `MediaController` (song, next song, play state, play/pause/next); `MusicStateReceiver` (sender must hold the permission) redraws the widget on playback changes; Settings -> Permissions has a "Now playing" row (shown only when SoundLikeIt is installed).
 - Docs: `docs/MUSIC_INTEGRATION.md`, DATA_AND_PRIVACY permission table, USER_GUIDE, SETTINGS_REFERENCE.

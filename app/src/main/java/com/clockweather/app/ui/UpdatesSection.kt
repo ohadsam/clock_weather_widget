@@ -5,6 +5,7 @@ import android.net.Uri
 import android.provider.Settings
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -41,7 +42,7 @@ private sealed interface UpdateUi {
 
 /** Settings section: check for updates, download + verify + install from inside the app, and share the app. */
 @Composable
-fun UpdatesSection(hebrew: Boolean) {
+fun UpdatesSection(hebrew: Boolean, settings: com.clockweather.core.widget.WidgetSettings, onChange: (com.clockweather.core.widget.WidgetSettings) -> Unit) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     var state by remember { mutableStateOf<UpdateUi>(UpdateUi.Idle) }
@@ -50,6 +51,7 @@ fun UpdatesSection(hebrew: Boolean) {
 
     SectionCard(stringResource(R.string.sec_updates), stringResource(R.string.sec_updates_sum, version)) {
         Text(stringResource(R.string.updates_hint), style = MaterialTheme.typography.bodySmall)
+        SwitchRow(stringResource(R.string.auto_update_check), settings.autoUpdateCheck) { onChange(settings.copy(autoUpdateCheck = it)) }
         if (lastInstall?.startsWith("failed") == true) Text(stringResource(R.string.update_last_failed), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
         when (val s = state) {
             UpdateUi.Idle, UpdateUi.UpToDate, is UpdateUi.Problem -> {
@@ -97,5 +99,15 @@ fun UpdatesSection(hebrew: Boolean) {
         OutlinedButton(onClick = { AppSharer.shareEmail(ctx, hebrew, ctx.getString(R.string.share_email_subject)) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.share_email)) }
         OutlinedButton(onClick = { AppSharer.shareLink(ctx, hebrew) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.share_link)) }
         OutlinedButton(onClick = { AppSharer.shareApk(ctx) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.share_apk)) }
+    }
+}
+
+/** Home screen: a quiet line when the daily check found a newer ClockWise; tap opens Settings, where the update is downloaded and installed. */
+@Composable
+fun UpdateBanner(onOpenSettings: () -> Unit) {
+    val ctx = LocalContext.current
+    val pending = remember { Updater.pendingVersion(ctx) } ?: return
+    androidx.compose.material3.Card(onClick = onOpenSettings, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+        Text(stringResource(R.string.update_banner, pending), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(12.dp))
     }
 }

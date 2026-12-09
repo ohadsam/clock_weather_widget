@@ -9,6 +9,8 @@ A big, beautiful, resizable, transparent Android home-screen widget plus a dashb
 | `docs/ARCHITECTURE.md` | how it is built: modules, data flows, rendering, background processes, security |
 | `docs/FEATURES.md` | every feature with its code, settings and tests |
 | `docs/SETTINGS_REFERENCE.md` | every setting, default and meaning |
+| `docs/FINDMYCAR_INTEGRATION.md` | how the parked-vehicles card gets the parking spots from FindMyCar |
+| `docs/IDEAS.md` | suggested improvements and upgrades (design and features), not yet requested |
 | `docs/MUSIC_INTEGRATION.md` | how the music bar gets the song from SoundLikeIt (permission-guarded media-session token) |
 | `docs/SPECIAL_EVENTS_INTEGRATION.md` | how birthdays and special events come from the Special Events app |
 | `docs/DATA_AND_PRIVACY.md` | permissions, network hosts, stored data |

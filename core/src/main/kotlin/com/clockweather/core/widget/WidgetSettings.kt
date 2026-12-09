@@ -114,6 +114,16 @@ data class WidgetSettings(
     val dashboardHidden: List<String> = emptyList(),
     val agendaRotateSeconds: Int = 8,
     val agendaIncludeAllDay: Boolean = true,
+    /** How many saved places the widget's weather panel shows side by side (1..3; the active place first, then the next saved ones). */
+    val weatherPlaceCount: Int = 1,
+    /** A small "tomorrow" line (high/low) in the weather panel. */
+    val showTomorrow: Boolean = false,
+    /** [NumberFont.id]: typeface of the clock digits and temperatures. */
+    val numberFont: String = "default",
+    /** Check for a new ClockWise version once a day and say so (notification when allowed, banner in the app). */
+    val autoUpdateCheck: Boolean = true,
+    /** Alarm apps whose alarm is never shown (for example one that keeps a permanent 00:00 alarm registered). */
+    val ignoredAlarmPackages: List<String> = emptyList(),
 ) {
     fun sanitized(): WidgetSettings {
         val cleanPlaces = places.asSequence()
@@ -154,6 +164,9 @@ data class WidgetSettings(
             dashboardOrder = dashboardOrder.filter { com.clockweather.core.dashboard.DashTile.byId(it) != null }.distinct(),
             dashboardHidden = dashboardHidden.filter { com.clockweather.core.dashboard.DashTile.byId(it) != null }.distinct(),
             agendaRotateSeconds = agendaRotateSeconds.coerceIn(3, 60),
+            weatherPlaceCount = weatherPlaceCount.coerceIn(1, MAX_WEATHER_PLACES),
+            numberFont = NumberFont.byId(numberFont).id,
+            ignoredAlarmPackages = ignoredAlarmPackages.map { p -> p.take(200).filter { it.isLetterOrDigit() || it == '.' || it == '_' } }.filter { it.isNotEmpty() }.distinct().take(10),
         )
     }
 
@@ -166,6 +179,7 @@ data class WidgetSettings(
         const val VERSION = 1
         const val MAX_PLACES = 4
         const val MAX_WORLD_CLOCKS = 3
+        const val MAX_WEATHER_PLACES = 3
         const val MAX_WORLD_PLACES = 10
         const val MAX_WIDGETS = 30
         const val MAX_JSON_BYTES = 64 * 1024

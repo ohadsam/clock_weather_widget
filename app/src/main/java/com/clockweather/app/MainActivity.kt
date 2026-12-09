@@ -34,7 +34,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val start = intent.getStringExtra(EXTRA_SCREEN) ?: "home"
-        setContent { ClockWeatherTheme { AppRoot(start) } }
+        // the widget's alarm row: hand over to the alarm app; no screen of ours unless nothing on the phone can show alarms
+        if (start == "openalarm" && com.clockweather.app.data.SourceApps.openAlarmApp(this)) { finish(); return }
+        setContent { ClockWeatherTheme { AppRoot(if (start == "openalarm") "detail:alarm" else start) } }
     }
 
     companion object { const val EXTRA_SCREEN = "screen" }
@@ -49,6 +51,8 @@ private fun AppRoot(start: String) {
     var detail by remember { mutableStateOf(startTile) }
     var weatherPlace by remember { mutableStateOf<String?>(null) }
 
+    androidx.compose.runtime.LaunchedEffect(Unit) { com.clockweather.app.data.UpdateCheckWorker.schedule(ctx, settings.autoUpdateCheck) }
+
     fun update(new: WidgetSettings) {
         val s = new.sanitized()
         val old = settings
@@ -56,6 +60,7 @@ private fun AppRoot(start: String) {
         SettingsStore.save(ctx, s)
         Snapshot.invalidateAgenda()
         ClockWidgetProvider.updateAll(ctx)
+        if (s.autoUpdateCheck != old.autoUpdateCheck) com.clockweather.app.data.UpdateCheckWorker.schedule(ctx, s.autoUpdateCheck)
         if (s.places != old.places || s.worldPlaces != old.worldPlaces || s.activePlaceId != old.activePlaceId) WeatherWorker.refreshNow(ctx)
     }
 

@@ -59,3 +59,31 @@ object ShareText {
         if (hebrew) "ClockWise – ווידג׳ט שעון ומזג אוויר יפהפה: כרטיסים מתהפכים, שעון כיס זהב, תאריך עברי וחגים, שעון מעורר ויומן.\nהורדה והתקנה: $url"
         else "ClockWise – a beautiful clock and weather widget: flip cards, a golden pocket watch, Hebrew date and holidays, alarm and calendar.\nDownload and install: $url"
 }
+
+/** The owner's other apps that can be downloaded from inside ClockWise (the same files the store "OS APPs & Downs" links to). */
+data class OurApp(val id: String, val pkg: String, val he: String, val en: String, val hint: String, val apkUrl: String, val shaUrl: String?, val pageUrl: String)
+
+object OurApps {
+    val ALL: List<OurApp> = listOf(
+        OurApp("special-events", "com.ohadsam.specialevents", "PresentSimple – אירועים מיוחדים", "PresentSimple – special events",
+            "Birthdays, anniversaries, memorials",
+            "https://github.com/ohadsam/special_events/releases/download/latest/SpecialEvents.apk",
+            "https://github.com/ohadsam/special_events/releases/download/latest/SpecialEvents.apk.sha256",
+            "https://github.com/ohadsam/special_events/releases/tag/latest"),
+        OurApp("find-my-car", "com.ohadsam.findmycar", "FindMyCar – איפה החניתי", "FindMyCar – where I parked",
+            "Parking spots of your vehicles",
+            "https://github.com/ohadsam/find_my_car/releases/latest/download/FindMyCar.apk",
+            null,
+            "https://github.com/ohadsam/find_my_car/releases/latest"),
+        OurApp("os-music", "com.ohadsam.osmusic", "SoundLikeIt – שירים ורדיו", "SoundLikeIt – songs and radio",
+            "Radio, YouTube songs, library",
+            "https://github.com/ohadsam/os_music/releases/latest/download/os-music.apk",
+            "https://github.com/ohadsam/os_music/releases/latest/download/os-music.apk.sha256",
+            "https://github.com/ohadsam/os_music/releases/latest"),
+    )
+
+    fun byId(id: String): OurApp? = ALL.firstOrNull { it.id == id }
+
+    /** The first 64-hex word of a `.sha256` file (`<hash>  <name>`), lower-cased; null when the file is not one. */
+    fun parseSha(body: String): String? = body.trim().split(Regex("\\s+")).firstOrNull()?.takeIf { Regex("^[0-9a-fA-F]{64}$").matches(it) }?.lowercase()
+}

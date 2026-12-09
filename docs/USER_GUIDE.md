@@ -85,3 +85,12 @@ Settings > Updates: check, download, install. Share the app as a link or as the 
 
 ## Privacy
 Only two requests leave the phone: weather and city search (Open-Meteo, rounded coordinates). Location, calendar and alarm are read only if you allow it and never sent anywhere. The Hebrew calendar and holidays are computed on the phone.
+
+## Several places, tomorrow, number fonts (0.8.0)
+Settings -> Places: with 2+ saved places, choose how many show side by side in the widget (up to 3). Settings -> Weather options: "Tomorrow's weather (small)". Settings -> Look: "Number font". The widget preview stays at the top of Settings, so every change is visible at once (tap Hide to collapse it).
+
+## Alarm
+Settings -> Alarm shows the alarm the system reports right now and which app owns it. If a phantom alarm (for example 00:00) is shown, tap "Ignore alarms from this app". Tapping the alarm in the widget opens that alarm app.
+
+## Updates and our other apps
+ClockWise checks once a day for a newer version (switch in Settings -> Updates) and shows a line on the home screen. "Our apps" downloads PresentSimple, SoundLikeIt and FindMyCar; the "Parked vehicles" card shows where each vehicle is parked, with the address, once FindMyCar is installed and allowed.

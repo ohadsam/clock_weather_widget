@@ -55,7 +55,7 @@ fun BedsideScreen(settings: WidgetSettings, onBack: () -> Unit) {
     val zone = ZoneId.systemDefault()
     val local = now.atZone(zone)
     val loc = if (hebrew) Locale("he") else Locale.ENGLISH
-    val alarm = AlarmSource.next(ctx)?.takeIf { AlarmIndicator.visible(it, now, 0, settings.alarmPackage) }
+    val alarm = AlarmSource.next(ctx, settings.ignoredAlarmPackages)?.takeIf { AlarmIndicator.visible(it, now, 0, settings.alarmPackage) }
     val dim = Color(0xFF8A8A8A)
     Column(
         Modifier.fillMaxSize().background(Color.Black).clickable(onClickLabel = stringResource(R.string.bedside_exit)) { onBack() },

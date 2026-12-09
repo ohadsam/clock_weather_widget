@@ -36,10 +36,15 @@ object Snapshot {
         val s = SettingsStore.load(ctx).forWidget(widgetId)
         val zone = ZoneId.systemDefault()
         val forecast = s.activePlaceId?.let { WeatherRepository.cached(ctx, it) }
+        // up to 3 saved places side by side: the active one, then the next saved ones in their list order
+        val extraWeather = if (s.weatherPlaceCount > 1 && forecast != null) {
+            val ordered = s.places.filter { it.id != s.activePlaceId }
+            ordered.take(s.weatherPlaceCount - 1).map { PlaceWeather(it.name, WeatherRepository.cached(ctx, it.id)) }
+        } else emptyList()
         // the in-app dashboard always has the data, whatever the widget is set to hide
         val shaped = if (forDashboard) s.copy(showAgenda = true, showAlarm = true, showSteps = true) else kind.shape(s)
         val agenda = if (shaped.showAgenda) agenda(ctx, s.agendaCalendarIds, now, zone) else emptyList()
-        val alarm = if (shaped.showAlarm) AlarmSource.next(ctx) else null
+        val alarm = if (shaped.showAlarm) AlarmSource.next(ctx, s.ignoredAlarmPackages) else null
         val steps = if (shaped.showSteps) StepSource.today(ctx) else null
         // Smart content: drop what is empty or irrelevant right now (the layout then gives the space to the rest)
         val effective = if (s.autoContent && !forDashboard) AutoContent.apply(s, Facts(now, zone, agenda, alarm, forecast, steps, s.places.size, s.worldClocks.size)) else s
@@ -57,7 +62,7 @@ object Snapshot {
         val withTimers = effective.copy(timerRowActive = lines.isNotEmpty(), musicRowActive = com.clockweather.core.music.MusicBanner.lines(music) != null, paletteId = Appearance.paletteId(effective, seasonDay, night))
         return RenderState(
             timerLines = lines,
-            settings = withTimers, kind = kind, now = now, zone = zone, hebrew = isHebrew(ctx, s.language), forecast = forecast,
+            settings = withTimers, kind = kind, now = now, zone = zone, hebrew = isHebrew(ctx, s.language), forecast = forecast, extraWeather = extraWeather,
             nextAlarm = alarm, agenda = agenda, steps = steps, music = music,
             flipFrom = flipFrom, flipProgress = progress, animMs = animMs, lidOpen = lidOpen,
         )

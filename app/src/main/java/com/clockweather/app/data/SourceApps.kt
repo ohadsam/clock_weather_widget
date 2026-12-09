@@ -21,7 +21,9 @@ object SourceApps {
     fun openAlarmApp(ctx: Context): Boolean {
         val show = (ctx.getSystemService(Context.ALARM_SERVICE) as? AlarmManager)?.nextAlarmClock?.showIntent
         if (show != null && runCatching { show.send(); true }.getOrDefault(false)) return true
-        return start(ctx, Intent(AlarmClock.ACTION_SHOW_ALARMS))
+        if (start(ctx, Intent(AlarmClock.ACTION_SHOW_ALARMS))) return true
+        // last resort: the launcher of a known clock app that is installed
+        return AlarmSource.KNOWN_PACKAGES.any { pkg -> ctx.packageManager.getLaunchIntentForPackage(pkg)?.let { start(ctx, it) } == true }
     }
 
     /** What the widget fires for the alarm row: the owning alarm app's own "show" intent when known, else the system alarm list. */

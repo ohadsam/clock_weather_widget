@@ -91,3 +91,12 @@ Status: DONE (verified as noted) · CODE (written, needs CI/phone proof) · ART 
 | R78 | (owner, 2026-11-22) A grouped in-app widget of everything coming up | DONE: dashboard card `today` ("Today and next", `TodaySummary` tested). Leads the dashboard with the widget card; can be hidden or moved in Settings -> Dashboard |
 | R79 | (owner, 2026-12-04) A small banner in the widget while OS Music plays: current + next song, play/pause/skip, in ClockWise's own design, radio too, with an option to hide it | CODE 0.5.0: music banner (see CHANGELOG); Notification Access once; radio = station only; phone-only proof pending |
 | R80 | (owner, 2026-12-05) A "migrate to a new phone" ability (Bluetooth or similar) that carries everything learned/saved | DONE 0.6.0: "Move to a new phone" button (backup file + share sheet); restore via "Load backup from file". Needs two real phones to prove the hand-off. |
+| R81 | (owner, 2026-12-09) Up to 3 places side by side in the widget weather | DONE 0.8.0 (`weatherPlaceCount`); phone check pending |
+| R82 | (owner, 2026-12-09) Alarm shows 00:00 with no alarm set, and the alarm tap does nothing | CODE 0.8.0: `openalarm` trampoline, "what the system reports" row, ignore-an-app; the phantom's owner app is visible in Settings now; phone check pending |
+| R83 | (owner, 2026-12-09) Settings has no preview of the widget | DONE 0.8.0 (`SettingsPreview` pinned) |
+| R84 | (owner, 2026-12-09) Small tomorrow forecast in the weather view | DONE 0.8.0 (`showTomorrow`) |
+| R85 | (owner, 2026-12-09) More number fonts | DONE 0.8.0 (`numberFont`, 10 system families) |
+| R86 | (owner, 2026-12-09) Suggest more improvements and upgrades | DONE: `docs/IDEAS.md` |
+| R87 | (owner, 2026-12-09) Automatic update check | DONE 0.8.0 (`UpdateCheckWorker`, Home banner) |
+| R88 | (owner, 2026-12-09) Download the owner's other apps from inside the app | DONE 0.8.0 ("Our apps", `AppInstaller`) |
+| R89 | (owner, 2026-12-09) Link to FindMyCar with download, and show each vehicle's active parking with its address | CODE 0.8.0 (`ParkingTile`) + FindMyCar provider (separate repo); phone check pending |

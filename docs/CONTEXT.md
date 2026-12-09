@@ -4,6 +4,7 @@
 Widget-first native Android app. The home-screen widget is the product: a big, beautiful, resizable, **transparent** widget (reference: an HTC-Sense-style flip clock over the wallpaper with a dark weather panel below; direction only, not a copy). Shows: flip / digital / analog / minimal clock, weather (current, max/min, "rain expected / sunny"), Gregorian + Hebrew date with holidays, next alarm (from a chosen alarm app, e.g. SmartRing), a rotating banner of today's Google Calendar events, up to 3 extra time zones, sunrise/sunset, optional steps. The app = live preview + settings + weather drill-down (hourly temp / rain / humidity, up to 4 places). Tapping widget regions opens the matching screen.
 
 ## Status (2026-12-05, version 0.6.0)
+- 0.8.0 (2026-12-09): up to 3 places side by side in the widget weather panel, small tomorrow forecast, number fonts, widget preview pinned in Settings, alarm fixes (tap opens the alarm app through `openalarm`; "what the system reports" row + ignore an app), daily update check + Home banner, "Our apps" download section, and the "Parked vehicles" card from FindMyCar (`docs/FINDMYCAR_INTEGRATION.md`). Needs a phone check.
 - 0.7.0 (2026-12-09): the music banner is back WITHOUT Notification access: SoundLikeIt 0.65.0 hands its media-session token through a permission-guarded provider; `MusicWatcher` builds a `MediaController`; `MusicStateReceiver` redraws on its poke; Settings -> Permissions has the "Now playing" row. Contract: `docs/MUSIC_INTEGRATION.md`. Needs a phone check (permission prompt, token after service restart).
 - 0.6.1 (2026-12-08): INSTALL FIX. Play Protect blocked the 0.5.x/0.6.0 APK ("App blocked to protect the device") because it declared a `NotificationListenerService` (music banner). Removed; the banner has no live source until SoundLikeIt publishes its own state. `RepoHygieneTest.phoneManifestDeclaresNothingPlayProtectBlocksForSideloadedApps` guards it. Needs the owner to confirm the install on the phone.
 - 0.6.0: "Move to a new phone" button in `BackupSection.kt` (backup file via FileProvider `cache/share` + share sheet; restore = existing load-from-file). Real two-phone hand-off is only provable on devices.
@@ -35,6 +36,17 @@ Widget-first native Android app. The home-screen widget is the product: a big, b
 ## File map (every .kt file must be listed - enforced by RepoHygieneTest)
 | File | Purpose |
 |---|---|
+| `core/src/main/kotlin/com/clockweather/core/widget/NumberFont.kt` | Number typefaces (system families) for clock digits and temperatures |
+| `core/src/test/kotlin/com/clockweather/core/widget/NumberFontTest.kt` | Tests: font ids, settings repair, old settings still load |
+| `core/src/main/kotlin/com/clockweather/core/weather/TomorrowText.kt` | The small "tomorrow high/low" text |
+| `core/src/test/kotlin/com/clockweather/core/weather/TomorrowTextTest.kt` | Tests of that text |
+| `core/src/main/kotlin/com/clockweather/core/parking/ParkedVehicles.kt` | Safe parsing + wording of the parked-vehicles list from FindMyCar |
+| `core/src/test/kotlin/com/clockweather/core/parking/ParkedVehiclesTest.kt` | Tests of that parsing |
+| `app/src/main/java/com/clockweather/app/data/FindMyCarSource.kt` | Reads the parked vehicles through FindMyCar's permission-guarded provider |
+| `app/src/main/java/com/clockweather/app/data/AppInstaller.kt` | Download + verify + install of the owner's other apps (PresentSimple, SoundLikeIt, FindMyCar) |
+| `app/src/main/java/com/clockweather/app/data/UpdateCheckWorker.kt` | Daily "is there a newer ClockWise" check |
+| `app/src/main/java/com/clockweather/app/ui/OurAppsSection.kt` | Settings section "Our apps": status, download/install, open |
+| `app/src/main/java/com/clockweather/app/ui/SettingsPreview.kt` | Live widget preview pinned at the top of Settings |
 | `app/src/androidTest/java/com/clockweather/app/ScreenshotJourneyTest.kt` | Emulator test: walks the main screens and saves screenshots |
 | `app/src/androidTest/java/com/clockweather/app/HomeScreenTest.kt` | Emulator smoke test |
 | `app/src/main/java/com/clockweather/app/music/MusicWatcher.kt` | The music banner's source: SoundLikeIt's media-session token via its provider (permission `READ_NOW_PLAYING`), no Notification access; button taps drive the session or open the app |

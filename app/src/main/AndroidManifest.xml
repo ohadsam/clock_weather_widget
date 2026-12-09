@@ -18,6 +18,8 @@
     <uses-permission android:name="com.ohadsam.specialevents.permission.READ_UPCOMING" />
     <!-- Optional: what SoundLikeIt plays (its own read-only provider hands out the media-session token; the user grants it). No Notification access. -->
     <uses-permission android:name="com.ohadsam.osmusic.permission.READ_NOW_PLAYING" />
+    <!-- Optional: where each vehicle is parked (the FindMyCar app's own read-only provider; the user grants it). -->
+    <uses-permission android:name="com.ohadsam.findmycar.permission.READ_PARKING" />
     <!-- Re-arms the minute tick after a reboot (exact alarms do not survive a restart). -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- In-app update: lets this app hand its own newer APK (same signing key) to the system installer as an update. -->
@@ -29,6 +31,7 @@
         <package android:name="com.sec.android.daemonapp" />
         <package android:name="com.ohadsam.specialevents" />
         <package android:name="com.ohadsam.osmusic" />
+        <package android:name="com.ohadsam.findmycar" />
     </queries>
 
     <application

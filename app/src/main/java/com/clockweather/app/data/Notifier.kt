@@ -33,10 +33,10 @@ object Notifier {
     )
 
     @SuppressLint("MissingPermission")
-    fun post(ctx: Context, channel: String, id: Int, title: String, text: String, screen: String = "home", channelName: Int = R.string.channel_rain) {
+    fun post(ctx: Context, channel: String, id: Int, title: String, text: String, screen: String = "home", channelName: Int = R.string.channel_rain, importance: Int = NotificationManager.IMPORTANCE_HIGH) {
         if (!canPost(ctx)) return
         val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        nm.createNotificationChannel(NotificationChannel(channel, ctx.getString(channelName), NotificationManager.IMPORTANCE_HIGH))
+        nm.createNotificationChannel(NotificationChannel(channel, ctx.getString(channelName), importance))
         nm.notify(id, Notification.Builder(ctx, channel).setSmallIcon(android.R.drawable.ic_dialog_info).setContentTitle(title).setContentText(text).setContentIntent(open(ctx, id, screen)).setAutoCancel(true).build())
     }
 

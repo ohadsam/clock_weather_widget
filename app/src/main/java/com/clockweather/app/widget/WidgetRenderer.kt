@@ -110,14 +110,18 @@ object WidgetRenderer {
             c.drawText("\u2699", if (rtl) dp(8f) else c.width - dp(8f), dp(17f), p)
         }
 
+        // ---------- number font (clock digits and temperatures) ----------
+        val numberFont = com.clockweather.core.widget.NumberFont.byId(s.numberFont)
+        fun numberTypeface(default: Typeface): Typeface = numberFont.family?.let { Typeface.create(it, if (numberFont.bold) Typeface.BOLD else Typeface.NORMAL) } ?: default
+
         // ---------- clock ----------
         fun digits() = WorldClock.digits(local.hour, local.minute, use24)
 
         fun drawClock(r: RectF) {
             when (s.clockStyle) {
                 ClockStyle.FLIP -> drawFlip(r)
-                ClockStyle.DIGITAL -> drawBigText(r, timeText(), Typeface.create("sans-serif-thin", Typeface.NORMAL))
-                ClockStyle.MINIMAL -> drawBigText(RectF(r.left, r.top, r.right, r.top + r.height() * 0.7f), timeText(), Typeface.create("sans-serif-light", Typeface.NORMAL))
+                ClockStyle.DIGITAL -> drawBigText(r, timeText(), numberTypeface(Typeface.create("sans-serif-thin", Typeface.NORMAL)))
+                ClockStyle.MINIMAL -> drawBigText(RectF(r.left, r.top, r.right, r.top + r.height() * 0.7f), timeText(), numberTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL)))
                 ClockStyle.ANALOG -> drawAnalog(r)
                 ClockStyle.POCKET -> drawPocketWatch(r)
             }
@@ -190,7 +194,7 @@ object WidgetRenderer {
             else LinearGradient(0f, cy, 0f, box.bottom, 0x00000000, withAlpha(0xFF000000.toInt(), 12), Shader.TileMode.CLAMP)
             c.drawRoundRect(box, rad, rad, p)
             p.shader = null
-            p.typeface = Typeface.create("sans-serif-light", Typeface.NORMAL)
+            p.typeface = numberTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL))
             p.color = pal.digit; p.textAlign = Paint.Align.CENTER
             p.textSize = box.height() * 0.74f
             while (p.measureText(text) > box.width() * 0.9f && p.textSize > dp(8f)) p.textSize *= 0.95f
@@ -310,9 +314,9 @@ object WidgetRenderer {
         }
 
         // ---------- text helpers ----------
-        fun fitText(text: String, box: RectF, color: Int, sizeDp: Float, bold: Boolean = false, align: Paint.Align = Paint.Align.CENTER, shadow: Boolean = true) {
+        fun fitText(text: String, box: RectF, color: Int, sizeDp: Float, bold: Boolean = false, align: Paint.Align = Paint.Align.CENTER, shadow: Boolean = true, tf: Typeface? = null) {
             p.reset(); p.isAntiAlias = true; p.color = color
-            p.typeface = Typeface.create("sans-serif", if (bold) Typeface.BOLD else Typeface.NORMAL)
+            p.typeface = tf ?: Typeface.create("sans-serif", if (bold) Typeface.BOLD else Typeface.NORMAL)
             p.textSize = dp(sizeDp)
             if (shadow) p.setShadowLayer(dp(2f), 0f, dp(1f), 0x66000000)
             while (p.measureText(text) > box.width() && p.textSize > dp(8f)) p.textSize *= 0.94f
@@ -361,9 +365,43 @@ object WidgetRenderer {
             fitText(line, textBox, ink, 12f, bold = false, align = startAlign())
         }
 
+        /** Two or three saved places side by side: name, small illustration, temperature, high/low (and a short tomorrow line). */
+        fun drawWeatherCells(box: RectF) {
+            val primaryName = s.places.firstOrNull { it.id == s.activePlaceId }?.name ?: ""
+            val cells = listOf(PlaceWeather(primaryName, st.forecast)) + st.extraWeather
+            val cw = box.width() / cells.size
+            val numTf = numberTypeface(Typeface.create("sans-serif", Typeface.BOLD))
+            cells.forEachIndexed { i, cell ->
+                val cb = RectF(box.left + i * cw, box.top, box.left + (i + 1) * cw, box.bottom)
+                if (i > 0) { p.reset(); p.color = withAlpha(pal.panelText, 30); c.drawRect(cb.left, box.top + dp(8f), cb.left + dp(1f), box.bottom - dp(8f), p) }
+                val inner = RectF(cb.left + dp(5f), cb.top + dp(3f), cb.right - dp(5f), cb.bottom - dp(3f))
+                val day = cell.forecast?.today(st.now)
+                val rowH = inner.height() / (if (s.showTomorrow) 4f else 3f)
+                fitText(cell.name, RectF(inner.left, inner.top, inner.right, inner.top + rowH), pal.panelText, 12f, bold = true, shadow = false)
+                if (day == null) { fitText("–", RectF(inner.left, inner.top + rowH, inner.right, inner.bottom), pal.panelText, 18f, shadow = false); return@forEachIndexed }
+                val cur = cell.forecast?.current
+                val mid = RectF(inner.left, inner.top + rowH, inner.right, inner.top + rowH * 2.1f)
+                val icon = minOf(mid.height(), mid.width() * 0.42f)
+                val iconBox = if (rtl) RectF(mid.right - icon, mid.centerY() - icon / 2f, mid.right, mid.centerY() + icon / 2f) else RectF(mid.left, mid.centerY() - icon / 2f, mid.left + icon, mid.centerY() + icon / 2f)
+                WeatherArt.draw(ctx, c, cur?.sky ?: day.sky, cur?.isDay ?: true, iconBox, -1L)
+                val tBox = if (rtl) RectF(mid.left, mid.top, iconBox.left - dp(2f), mid.bottom) else RectF(iconBox.right + dp(2f), mid.top, mid.right, mid.bottom)
+                fitText(TempFormat.short(cur?.tempC ?: day.maxC, s.fahrenheit), tBox, pal.panelText, 20f, bold = true, align = Paint.Align.CENTER, shadow = false, tf = numTf)
+                fitText("${TempFormat.short(day.maxC, s.fahrenheit)}/${TempFormat.short(day.minC, s.fahrenheit)}", RectF(inner.left, mid.bottom, inner.right, mid.bottom + rowH * 0.9f), withAlpha(pal.panelText, 85), 11f, shadow = false)
+                if (s.showTomorrow) com.clockweather.core.weather.TomorrowText.of(cell.forecast, st.now, s.fahrenheit, st.hebrew, short = true)?.let {
+                    fitText(it, RectF(inner.left, inner.bottom - rowH * 0.95f, inner.right, inner.bottom), withAlpha(pal.panelText, 75), 10.5f, shadow = false)
+                }
+            }
+        }
+
         fun drawWeatherPanel(r: RectF) {
             val f = st.forecast
             val box = RectF(r.left, r.top + dp(2f), r.right, r.bottom - dp(2f))
+            if (st.extraWeather.isNotEmpty() && f != null) {
+                p.reset(); p.isAntiAlias = true; p.color = withAlpha(pal.panel, s.panelAlphaPct)
+                c.drawRoundRect(box, dp(14f), dp(14f), p)
+                drawWeatherCells(box)
+                return
+            }
             p.reset(); p.isAntiAlias = true; p.color = withAlpha(pal.panel, s.panelAlphaPct)
             c.drawRoundRect(box, dp(14f), dp(14f), p)
             val day = f?.today(st.now)
@@ -384,13 +422,14 @@ object WidgetRenderer {
             val nameBox = if (rtl) RectF(textLeft + tempW + dp(4f), box.top + dp(4f), textRight, box.centerY()) else RectF(textLeft, box.top + dp(4f), textRight - tempW - dp(4f), box.centerY())
             val place = s.places.firstOrNull { it.id == s.activePlaceId }?.name ?: ""
             val now = cur?.tempC ?: day.maxC
-            fitText(TempFormat.short(now, s.fahrenheit), tempBox, pal.panelText, 26f, bold = true, align = endAlign(), shadow = false)
+            fitText(TempFormat.short(now, s.fahrenheit), tempBox, pal.panelText, 26f, bold = true, align = endAlign(), shadow = false, tf = numberTypeface(Typeface.create("sans-serif", Typeface.BOLD)))
             fitText(place, nameBox, pal.panelText, 15f, bold = true, align = startAlign(), shadow = false)
             val lowerLeft = if (rtl) RectF(textLeft + tempW + dp(4f), box.centerY(), textRight, box.bottom - dp(3f)) else RectF(textLeft, box.centerY(), textRight - tempW - dp(4f), box.bottom - dp(3f))
             val outlook = WeatherOutlook.of(day, s.rainLikelyFromPct)
             val age = Freshness.ageMinutes(f.fetchedAtEpochSec, st.now.epochSecond)
             val staleNote = if (Freshness.level(age) != Freshness.Level.FRESH && f.fetchedAtEpochSec > 0) " · " + Freshness.label(age, st.hebrew) else ""
-            val line = (if (s.showOutlook) WeatherOutlook.text(outlook, day.rainChancePct, st.hebrew) else (cur?.sky ?: day.sky).label(st.hebrew)) + staleNote
+            val tomorrow = if (s.showTomorrow) com.clockweather.core.weather.TomorrowText.of(f, st.now, s.fahrenheit, st.hebrew) else null
+            val line = (if (s.showOutlook) WeatherOutlook.text(outlook, day.rainChancePct, st.hebrew) else (cur?.sky ?: day.sky).label(st.hebrew)) + staleNote + (tomorrow?.let { "  ·  $it" } ?: "")
             fitText(line, lowerLeft, withAlpha(pal.panelText, 85), 11.5f, align = startAlign(), shadow = false)
             if (s.showHiLo) {
                 val hiLo = RectF(if (rtl) textLeft else textRight - tempW, box.centerY(), if (rtl) textLeft + tempW else textRight, box.bottom - dp(3f))
@@ -492,7 +531,7 @@ object WidgetRenderer {
             val timeBox = if (rtl) RectF(r.right - third, r.top, r.right, r.bottom) else RectF(r.left, r.top, r.left + third, r.bottom)
             val endBox = if (rtl) RectF(r.left, r.top, r.left + third, r.bottom) else RectF(r.right - third, r.top, r.right, r.bottom)
             val mid = RectF(if (rtl) endBox.right else timeBox.right, r.top, if (rtl) timeBox.left else endBox.left, r.bottom)
-            drawBigText(timeBox, timeText(), Typeface.create("sans-serif-light", Typeface.NORMAL))
+            drawBigText(timeBox, timeText(), numberTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL)))
             val dateRows = ArrayList<String>()
             if (s.showGregorianDate) dateRows += DateTimeFormatter.ofPattern(if (st.hebrew) "EEE, d בMMM" else "EEE, d MMM", if (st.hebrew) Locale("he") else Locale.ENGLISH).format(local)
             if (s.showHebrewDate) dateRows += HebrewDateFormat.full(HebrewDateFormat.hebrewDateAt(local.toLocalDate(), local.toLocalTime(), day?.sunset?.toLocalTime(), s.rollHebrewAtSunset), st.hebrew, withYear = false)
@@ -503,7 +542,7 @@ object WidgetRenderer {
                 val iconBox = if (rtl) RectF(endBox.left, icon.top, endBox.left + icon.height(), icon.bottom) else RectF(endBox.right - icon.height(), icon.top, endBox.right, icon.bottom)
                 WeatherArt.draw(ctx, c, cur?.sky ?: day.sky, cur?.isDay ?: true, iconBox, st.animMs)
                 val tBox = if (rtl) RectF(iconBox.right, endBox.top, endBox.right, endBox.bottom) else RectF(endBox.left, endBox.top, iconBox.left, endBox.bottom)
-                fitText(TempFormat.short(cur?.tempC ?: day.maxC, s.fahrenheit), tBox, ink, 20f, bold = true)
+                fitText(TempFormat.short(cur?.tempC ?: day.maxC, s.fahrenheit), tBox, ink, 20f, bold = true, tf = numberFont.family?.let { numberTypeface(Typeface.DEFAULT) })
             }
         }
 

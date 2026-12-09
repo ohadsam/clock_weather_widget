@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -273,5 +274,35 @@ internal fun SpecialEventsTile(st: RenderState, index: Int, animate: Boolean) {
 internal fun BedsideTile(st: RenderState, index: Int, animate: Boolean, onOpen: () -> Unit) {
     DashCard(index, animate, DashTitles.of(com.clockweather.core.dashboard.DashTile.BEDSIDE, st.hebrew), onOpen, stringResource(R.string.open_bedside), onOpen) {
         Text(stringResource(R.string.bedside_hint), style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+@Composable
+internal fun ParkingTile(st: RenderState, index: Int, animate: Boolean, onPermission: () -> Unit) {
+    val ctx = LocalContext.current
+    val installed = com.clockweather.app.data.FindMyCarSource.installed(ctx)
+    val granted = com.clockweather.app.data.FindMyCarSource.granted(ctx)
+    val items = remember(st.now.epochSecond / 60, granted) { com.clockweather.app.data.FindMyCarSource.parked(ctx) }
+    val open = com.clockweather.app.data.FindMyCarSource.launchIntent(ctx)
+    DashCard(
+        index, animate, DashTitles.of(com.clockweather.core.dashboard.DashTile.PARKING, st.hebrew), null,
+        if (installed && open != null) stringResource(R.string.open_findmycar) else null,
+        if (installed && open != null) { { runCatching { ctx.startActivity(open.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } } } else null,
+    ) {
+        when {
+            !installed -> {
+                Text(stringResource(R.string.parking_missing), style = MaterialTheme.typography.bodyMedium)
+                com.clockweather.core.update.OurApps.byId("find-my-car")?.let { OurAppRow(it, st.hebrew, compact = true) }
+            }
+            !granted -> {
+                Text(stringResource(R.string.parking_allow_hint), style = MaterialTheme.typography.bodyMedium)
+                Button(onClick = onPermission, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(R.string.parking_allow)) }
+            }
+            items.isEmpty() -> Text(stringResource(R.string.parking_none), style = MaterialTheme.typography.bodyMedium)
+            else -> items.forEach { v ->
+                Text(com.clockweather.core.parking.ParkedVehicles.title(v) + com.clockweather.core.parking.ParkedVehicles.age(v, st.now.toEpochMilli(), st.hebrew).let { if (it.isEmpty()) "" else " · $it" }, style = MaterialTheme.typography.titleSmall)
+                Text(com.clockweather.core.parking.ParkedVehicles.where(v, st.hebrew), style = MaterialTheme.typography.bodyMedium)
+            }
+        }
     }
 }

@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -66,8 +67,11 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onBack
         if (ok) { StepWorker.schedule(ctx); Thread { StepSource.refresh(ctx); com.clockweather.app.widget.ClockWidgetProvider.updateAll(ctx) }.start() }
     }
     val hebrew = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language.let { it == "he" || it == "iw" }
-    Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
+    Column(Modifier.fillMaxSize()) {
         ScreenHeader(stringResource(R.string.settings), stringResource(R.string.back), onBack)
+        // the widget as it looks with the current options stays in view while the options scroll below it
+        SettingsPreview(s)
+    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
 
         SectionCard(stringResource(R.string.sec_look), stringResource(R.string.sec_look_sum, stringResource(styleName(s.clockStyle)), s.backgroundAlphaPct), startOpen = true) {
             ChipRow(ClockStyle.values().map { it to stringResource(styleName(it)) }, { it == s.clockStyle }, { onChange(s.copy(clockStyle = it)) })
@@ -77,6 +81,8 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onBack
             }
             Text(stringResource(R.string.presets), style = MaterialTheme.typography.titleSmall)
             ChipRow(Preset.values().map { it to (if (hebrew) it.he else it.en) }, { false }, { onChange(it.apply(s)) })
+            Text(stringResource(R.string.number_font), style = MaterialTheme.typography.titleSmall)
+            ChipRow(com.clockweather.core.widget.NumberFont.values().map { it to (if (hebrew) it.he else it.en) }, { it.id == s.numberFont }, { onChange(s.copy(numberFont = it.id)) })
             Text(stringResource(R.string.palette), style = MaterialTheme.typography.titleSmall)
             ChipRow(Palettes.ALL.map { it.id to (if (hebrew) it.he else it.en) }, { it == s.paletteId }, { onChange(s.copy(paletteId = it)) })
             SliderRow(stringResource(R.string.bg_transparency), 100 - s.backgroundAlphaPct, 0..100, "${100 - s.backgroundAlphaPct}%") { onChange(s.copy(backgroundAlphaPct = 100 - it)) }
@@ -165,6 +171,17 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onBack
 
         SectionCard(stringResource(R.string.sec_alarm), stringResource(R.string.sec_alarm_sum, alarmName(s.alarmPackage))) {
             Text(stringResource(R.string.alarm_hint), style = MaterialTheme.typography.bodySmall)
+            val seen = remember(s.ignoredAlarmPackages, s.alarmPackage) { AlarmSource.raw(ctx) }
+            if (seen == null) Text(stringResource(R.string.alarm_none_detected), style = MaterialTheme.typography.bodyMedium)
+            else {
+                val whenText = com.clockweather.core.alarm.AlarmIndicator.label(seen, java.time.Instant.now(), java.time.ZoneId.systemDefault(), s.use24h, hebrew)
+                Text(stringResource(R.string.alarm_detected, whenText, seen.ownerPackage?.let { alarmName(it) } ?: "?"), style = MaterialTheme.typography.bodyMedium)
+                seen.ownerPackage?.let { pkg -> OutlinedButton(onClick = { onChange(s.copy(ignoredAlarmPackages = s.ignoredAlarmPackages + pkg)) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.alarm_ignore_app)) } }
+            }
+            s.ignoredAlarmPackages.forEach { pkg ->
+                OutlinedButton(onClick = { onChange(s.copy(ignoredAlarmPackages = s.ignoredAlarmPackages - pkg)) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.alarm_unignore, alarmName(pkg))) }
+            }
+            OutlinedButton(onClick = { com.clockweather.app.data.SourceApps.openAlarmApp(ctx) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.alarm_open)) }
             ChipRow(
                 listOf("" to stringResource(R.string.alarm_any)) + AlarmSource.KNOWN_PACKAGES.map { it to alarmName(it) },
                 { it == s.alarmPackage }, { onChange(s.copy(alarmPackage = it)) },
@@ -176,6 +193,7 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onBack
 
         SectionCard(stringResource(R.string.sec_weather_opts), stringResource(R.string.sec_weather_opts_sum)) {
             SwitchRow(stringResource(R.string.fahrenheit), s.fahrenheit) { onChange(s.copy(fahrenheit = it)) }
+            SwitchRow(stringResource(R.string.show_tomorrow), s.showTomorrow) { onChange(s.copy(showTomorrow = it)) }
             SliderRow(stringResource(R.string.rain_threshold), s.rainLikelyFromPct, 10..90, "${s.rainLikelyFromPct}%") { onChange(s.copy(rainLikelyFromPct = it)) }
             SwitchRow(stringResource(R.string.hebrew_sunset), s.rollHebrewAtSunset) { onChange(s.copy(rollHebrewAtSunset = it)) }
             SwitchRow(stringResource(R.string.in_israel), s.inIsrael) { onChange(s.copy(inIsrael = it)) }
@@ -186,7 +204,8 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onBack
         WidgetStatusSection()
         BackupSection(s, onChange)
         PermissionsSection()
-        UpdatesSection(hebrew)
+        OurAppsSection(hebrew)
+        UpdatesSection(hebrew, s, onChange)
 
         val version = remember { runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "" }
         SectionCard(stringResource(R.string.sec_privacy), stringResource(R.string.sec_privacy_sum, version)) {
@@ -198,6 +217,7 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onBack
         SectionCard(stringResource(R.string.sec_whats_new), stringResource(R.string.sec_whats_new_sum, version)) {
             Text(stringResource(R.string.whats_new_body), style = MaterialTheme.typography.bodyMedium)
         }
+    }
     }
 }
 
@@ -242,6 +262,11 @@ private fun PlacesSection(s: WidgetSettings, onChange: (WidgetSettings) -> Unit)
                     Icon(Icons.Filled.Close, contentDescription = null)
                 }
             }
+        }
+        if (s.places.size >= 2) {
+            Text(stringResource(R.string.places_parallel), style = MaterialTheme.typography.titleSmall)
+            ChipRow((1..minOf(s.places.size, WidgetSettings.MAX_WEATHER_PLACES)).map { it to it.toString() }, { it == s.weatherPlaceCount.coerceAtMost(s.places.size) }, { onChange(s.copy(weatherPlaceCount = it)) })
+            Text(stringResource(R.string.places_parallel_hint), style = MaterialTheme.typography.bodySmall)
         }
         if (s.places.size < WidgetSettings.MAX_PLACES) {
             OutlinedTextField(query, { query = it }, label = { Text(stringResource(R.string.search_place)) }, singleLine = true, modifier = Modifier.fillMaxWidth())

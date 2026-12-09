@@ -54,6 +54,7 @@ fun HomeScreen(
     val ctx = LocalContext.current
     var tick by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(Unit) { while (true) { delay(15_000); tick = System.currentTimeMillis() } }
+    val parkingPermission = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { tick = System.currentTimeMillis() }
     val st = remember(settings, tick) { Snapshot.build(ctx, forDashboard = true) }
     val animate = !settings.calmAnimations
     val chosen = Dashboard.visibleTiles(settings.dashboardOrder, settings.dashboardHidden)
@@ -76,6 +77,7 @@ fun HomeScreen(
             IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings)) }
         }
         Column(Modifier.padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            UpdateBanner(onSettings)
             val wide = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 720
             val render: @Composable (DashTile, Int) -> Unit = { tile, i ->
                 when (tile) {
@@ -95,6 +97,7 @@ fun HomeScreen(
                     DashTile.WORLD -> WorldTile(st, i, animate)
                     DashTile.WORLD_PLACES -> WorldPlacesTile(st, i, animate, onOpenWeather = { onOpenWeather(it) }, onAdd = onOpenMap)
                     DashTile.MAP -> MapTile(st, i, animate, onOpenMap)
+                    DashTile.PARKING -> ParkingTile(st, i, animate) { parkingPermission.launch(com.clockweather.app.data.FindMyCarSource.PERMISSION) }
                     DashTile.BEDSIDE -> BedsideTile(st, i, animate, onOpenBedside)
                 }
             }

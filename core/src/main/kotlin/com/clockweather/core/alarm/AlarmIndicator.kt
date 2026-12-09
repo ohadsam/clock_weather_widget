@@ -14,6 +14,9 @@ object AlarmIndicator {
     fun matches(alarm: NextAlarm, preferredPackage: String): Boolean =
         preferredPackage.isEmpty() || alarm.ownerPackage == preferredPackage
 
+    /** True when the user chose to ignore alarms of the app that owns [alarm]. */
+    fun ignored(alarm: NextAlarm, ignoredPackages: List<String>): Boolean = alarm.ownerPackage != null && alarm.ownerPackage in ignoredPackages
+
     /** Hidden when the alarm is further away than [withinHours] (0 = always show). */
     fun visible(alarm: NextAlarm?, now: Instant, withinHours: Int, preferredPackage: String): Boolean {
         alarm ?: return false

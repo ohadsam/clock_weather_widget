@@ -16,6 +16,8 @@ data class RenderState(
     val zone: ZoneId,
     val hebrew: Boolean,
     val forecast: Forecast?,
+    /** The next saved places shown beside the active one (weatherPlaceCount > 1); empty = the single-place panel. */
+    val extraWeather: List<PlaceWeather> = emptyList(),
     val nextAlarm: NextAlarm?,
     val agenda: List<AgendaEvent>,
     val steps: Int? = null,
@@ -31,3 +33,6 @@ data class RenderState(
     /** Pocket watch lid: 0 = closed, 1 = fully open (default, the watch shows the time). */
     val lidOpen: Float = 1f,
 )
+
+/** One extra place of the multi-place weather panel. */
+data class PlaceWeather(val name: String, val forecast: Forecast?)

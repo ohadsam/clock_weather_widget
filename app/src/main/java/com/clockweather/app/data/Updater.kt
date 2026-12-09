@@ -99,10 +99,26 @@ object Updater {
         true
     } catch (_: Exception) { false }
 
+    /** The newer version found by the daily check (name), or null when none is waiting (or this build already is that version). */
+    fun pendingVersion(ctx: Context): String? {
+        val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val code = p.getInt("avail_code", 0)
+        return if (code > 0 && UpdateMath.isNewer(installedCode(ctx), code)) p.getString("avail_name", null) else null
+    }
+    fun setPending(ctx: Context, remote: RemoteVersion?) {
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt("avail_code", remote?.versionCode ?: 0).putString("avail_name", remote?.versionName).apply()
+    }
+    /** True once per version: the caller notifies only when this returns true. */
+    fun firstTimeSeen(ctx: Context, remote: RemoteVersion): Boolean {
+        val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (p.getInt("notified_code", 0) >= remote.versionCode) return false
+        p.edit().putInt("notified_code", remote.versionCode).apply(); return true
+    }
+
     fun lastInstallStatus(ctx: Context): String? = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("status", null)
     fun setInstallStatus(ctx: Context, status: String) { ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("status", status).apply() }
 
-    private fun fetchText(url: String, maxBytes: Int): String? {
+    internal fun fetchText(url: String, maxBytes: Int): String? {
         val c = open(url) ?: return null
         return try {
             c.inputStream.use { input ->
@@ -114,7 +130,7 @@ object Updater {
     }
 
     /** GET with manual redirects; every hop must pass UpdateMath.validUrl. Null on any problem. */
-    private fun open(start: String): HttpURLConnection? {
+    internal fun open(start: String): HttpURLConnection? {
         var url = start
         repeat(6) {
             if (!UpdateMath.validUrl(url)) return null

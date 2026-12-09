@@ -48,6 +48,7 @@ Five widget types (picker entries): classic (everything), clock only, weather, a
 | `steps` | today's steps (animated count) | `StepsTile` | - |
 | `world` | world clocks | `WorldTile` | - |
 | `special_events` | birthdays, anniversaries, memorials and other events from the Special Events app (next 60 days) | `SpecialEventsTile`, `SpecialEventsSource` | open the Special Events app |
+| `parking` | where each vehicle is parked now, with the address, from the FindMyCar app (read-only provider, one-time permission); offers to download FindMyCar when it is missing | `ParkingTile`, `FindMyCarSource` | open FindMyCar |
 | `bedside` | bedside clock mode: black screen, big dim time, date, next alarm, screen on at lowest brightness | `BedsideTile`, `BedsideScreen` | full-screen mode, tap to leave |
 | `world_places` | weather + local time for up to 10 places around the world | `WorldPlacesTile` | `WeatherScreen` |
 | `map` | summary + "open map" | `MapTile` | `PlacePickerScreen` |
@@ -73,3 +74,7 @@ Five widget types (picker entries): classic (everything), clock only, weather, a
 
 ## 6. Hebrew / English / RTL
 All strings exist in `values/` (Hebrew, default) and `values-en/` (tests enforce key and placeholder parity). The widget and the dashboard follow `language` (`system`/`he`/`en`). Clock digits stay LTR inside RTL text.
+
+## 0.8.0 additions
+- Weather panel: `weatherPlaceCount` (1..3 places side by side), `showTomorrow`, `numberFont` (`WidgetRenderer.drawWeatherCells`, `numberTypeface`).
+- Settings: pinned live preview (`SettingsPreview`), "Our apps" (`OurAppsSection`, `AppInstaller`), daily update check (`UpdateCheckWorker`, `UpdateBanner`), alarm diagnostics and per-app ignore.
