@@ -128,6 +128,8 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onBack
             SwitchRow(stringResource(R.string.show_special_events), s.showSpecialEvents) { onChange(s.copy(showSpecialEvents = it)) }
             if (s.showSpecialEvents) SliderRow(stringResource(R.string.special_events_days), s.specialEventsDays, 1..30, "${s.specialEventsDays}") { onChange(s.copy(specialEventsDays = it)) }
             Text(stringResource(R.string.special_events_hint), style = MaterialTheme.typography.bodySmall)
+            SwitchRow(stringResource(R.string.show_shabbat_times), s.showShabbatTimes) { onChange(s.copy(showShabbatTimes = it)) }
+            Text(stringResource(R.string.show_shabbat_times_hint), style = MaterialTheme.typography.bodySmall)
             SwitchRow(stringResource(R.string.show_jewish_events), s.showJewishEvents) { onChange(s.copy(showJewishEvents = it)) }
             if (s.showJewishEvents) SliderRow(stringResource(R.string.jewish_events_days), s.jewishEventsDays, 1..14, "${s.jewishEventsDays}") { onChange(s.copy(jewishEventsDays = it)) }
             Text(stringResource(R.string.jewish_events_hint), style = MaterialTheme.typography.bodySmall)
@@ -283,6 +285,8 @@ private fun PlacesSection(s: WidgetSettings, onChange: (WidgetSettings) -> Unit)
     SectionCard(stringResource(R.string.sec_places), stringResource(R.string.sec_places_sum, s.places.size, WidgetSettings.MAX_PLACES), startOpen = s.places.isEmpty()) {
         s.places.forEach { p ->
             Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+                Checkbox(checked = p.id in s.timesPlaceIds, onCheckedChange = { on -> onChange(s.copy(timesPlaceIds = if (on) (s.timesPlaceIds + p.id).distinct().takeLast(3) else s.timesPlaceIds - p.id)) },
+                    modifier = Modifier.semantics { contentDescription = ctx.getString(R.string.times_place_cd, p.name) })
                 RadioButton(selected = p.id == s.activePlaceId, onClick = { onChange(s.copy(activePlaceId = p.id)) })
                 Text(p.name, Modifier.weight(1f).clickable { onChange(s.copy(activePlaceId = p.id)) })
                 IconButton(onClick = { onChange(s.copy(places = s.places.filterNot { it.id == p.id })) }, modifier = Modifier.semantics { contentDescription = ctx.getString(R.string.remove) }) {

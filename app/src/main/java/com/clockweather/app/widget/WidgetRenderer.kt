@@ -89,6 +89,7 @@ object WidgetRenderer {
                     Section.MUSIC_BANNER -> drawMusic(r)
                     Section.STRIP -> drawStrip(r)
                     Section.HOURLY -> drawHourly(r)
+                    Section.TIMES -> drawTimes(r)
                 }
                 y += hh
             }
@@ -613,6 +614,14 @@ object WidgetRenderer {
                     c.drawRoundRect(RectF(box.centerX() - cell * 0.35f, box.bottom - dp(3f), box.centerX() - cell * 0.35f + barW, box.bottom - dp(1f)), dp(1f), dp(1f), p)
                 }
             }
+        }
+
+        /** Shabbat / holiday / fast times, one line per chosen place, stacked inside the row. */
+        fun drawTimes(r: RectF) {
+            val ls = st.timesLines.take(3)
+            if (ls.isEmpty()) return
+            val rowH = r.height() / ls.size
+            ls.forEachIndexed { i, text -> loose(text, RectF(r.left, r.top + i * rowH, r.right, r.top + (i + 1) * rowH), if (ls.size > 1) 10.5f else 11.5f, bold = true) }
         }
 
         fun drawWorld(r: RectF) {

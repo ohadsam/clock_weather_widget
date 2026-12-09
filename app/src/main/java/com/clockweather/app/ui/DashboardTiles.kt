@@ -205,6 +205,8 @@ internal fun SunTile(st: RenderState, index: Int, animate: Boolean, onOpen: () -
                 z.nightfall?.let { "🌙 ${fmt.format(it)}" },
             )
             if (extra.isNotEmpty()) Text(extra.joinToString("    "), style = MaterialTheme.typography.bodyLarge)
+            val times = remember(st.now.epochSecond / 60, s) { com.clockweather.app.data.TimesPlaces.lines(LocalContext.current, s, st.now, st.hebrew) }
+            times.forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }
             val light = com.clockweather.core.sun.GoldenHour.of(sun.sunrise, sun.sunset)
             fun w(x: com.clockweather.core.sun.GoldenHour.Window) = "${fmt.format(x.from)}-${fmt.format(x.to)}"
             Text(stringResource(R.string.golden_hour) + ": " + w(light.morningGolden) + "  ·  " + w(light.eveningGolden), style = MaterialTheme.typography.bodySmall)

@@ -99,6 +99,7 @@ Status: DONE (verified as noted) · CODE (written, needs CI/phone proof) · ART 
 | R86 | (owner, 2026-12-09) Suggest more improvements and upgrades | DONE: `docs/IDEAS.md` |
 | R87 | (owner, 2026-12-09) Automatic update check | DONE 0.8.0 (`UpdateCheckWorker`, Home banner) |
 | R88 | (owner, 2026-12-09) Download the owner's other apps from inside the app | DONE 0.8.0 ("Our apps", `AppInstaller`) |
+| R94 | (owner, 2026-12-09) Shabbat entry/exit and fast start/end times for the current location and for several chosen places; open the Wear OS tile | CODE 0.13.0 (`ShabbatTimes`, `timesPlaceIds`, tile lines); phone/watch check pending |
 | R93 | (owner, 2026-12-09) Continue the list: themes gallery, hourly strip, steps goal ring | CODE 0.11.0; ornaments/radio logos wait for art; Wear tile open |
 | R92 | (owner, 2026-12-09) Continue the list in order; "golden clock" = small analog pocket watch beside the big digital clock | CODE 0.10.0 (`goldenClock` now draws the pocket watch); also read-my-day, tomorrow row, navigate + reminder, weekly backup; rest open |
 | R91 | (owner, 2026-12-09) Pocket watch beside the digital clock (first read as golden hour); readable text under the weather banner on light backgrounds (plate and colour) | CODE 0.9.1 (`goldenClock`, `textColor`, `textPlatePct`); phone check pending |

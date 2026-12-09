@@ -25,6 +25,8 @@ data class RenderState(
     val music: com.clockweather.core.music.MusicNow? = null,
     /** Texts of the active timers and the nearest date countdown (empty = no timer row); built by Snapshot at the render time. */
     val timerLines: List<String> = emptyList(),
+    /** Shabbat / holiday / fast times per chosen place (empty = no times row). */
+    val timesLines: List<String> = emptyList(),
     /** Flip animation: digits shown before the change and progress 0..1 (null = static). */
     val flipFrom: IntArray? = null,
     val flipProgress: Float = 1f,

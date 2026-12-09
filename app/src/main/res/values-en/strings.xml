@@ -406,4 +406,7 @@
     <string name="steps_week_goal">Weekly goal: %1$s</string>
     <string name="steps_streak">🔥 Streak: %1$d days at goal</string>
     <string name="steps_goal">Daily steps goal</string>
+    <string name="show_shabbat_times">Shabbat / holiday entry and exit times and fast times</string>
+    <string name="show_shabbat_times_hint">A row in the widget and the sun card: candle lighting and the end of Shabbat from Wednesday, and for a fast its start and end. In Places, tick the places to show (none ticked: the active place).</string>
+    <string name="times_place_cd">Show Shabbat and fast times for %1$s</string>
 </resources>

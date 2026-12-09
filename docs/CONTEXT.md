@@ -87,6 +87,7 @@ Widget-first native Android app. The home-screen widget is the product: a big, b
 | `core/src/main/kotlin/com/clockweather/core/parking/ParkedReminder.kt` | "Parked for N hours" rule and the `geo:` link for navigation |
 | `core/src/test/kotlin/com/clockweather/core/parking/ParkedReminderTest.kt` | Tests of that rule |
 | `core/src/test/kotlin/com/clockweather/core/agenda/AgendaTomorrowTest.kt` | Tests of tomorrow's first event |
+| `app/src/main/java/com/clockweather/app/data/TimesPlaces.kt` | Shabbat / fast time lines for the chosen places, each in its own zone |
 | `app/src/main/java/com/clockweather/app/data/ParkingReminder.kt` | Parked-too-long notification check |
 | `app/src/main/java/com/clockweather/app/data/WeeklyBackupWorker.kt` | Weekly backup file into Downloads (opt-in) |
 | `core/src/main/kotlin/com/clockweather/core/widget/Themes.kt` | Ready-made looks for the Settings gallery |
@@ -96,6 +97,8 @@ Widget-first native Android app. The home-screen widget is the product: a big, b
 | `app/src/main/java/com/clockweather/app/data/StepsHistory.kt` | Last 30 daily step totals (private prefs) |
 | `core/src/main/kotlin/com/clockweather/core/widget/MonthOrnaments.kt` | Corner ornament when no holiday: Shabbat candles or the Hebrew month |
 | `core/src/test/kotlin/com/clockweather/core/widget/MonthOrnamentsTest.kt` | Tests of that choice |
+| `core/src/main/kotlin/com/clockweather/core/sun/ShabbatTimes.kt` | Candle lighting, end of Shabbat / holiday, fast start and end for a place |
+| `core/src/test/kotlin/com/clockweather/core/sun/ShabbatTimesTest.kt` | Tests of those times |
 | `core/src/main/kotlin/com/clockweather/core/hebrew/JewishEvents.kt` | The next Jewish special days (Rosh Chodesh, fasts, holidays) with "in N days" text |
 | `core/src/test/kotlin/com/clockweather/core/hebrew/JewishEventsTest.kt` | Tests of that list |
 | `core/src/main/kotlin/com/clockweather/core/sun/GoldenHour.kt` | Golden and blue hour windows from sunrise/sunset |

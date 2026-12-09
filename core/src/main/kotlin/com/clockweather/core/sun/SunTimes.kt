@@ -26,6 +26,10 @@ object SunTimes {
     fun eveningAtDepression(date: LocalDate, latitude: Double, longitude: Double, zone: ZoneId, degreesBelowHorizon: Double): LocalTime? =
         event(date, latitude, longitude, zone, rising = false, zenith = 90.0 + degreesBelowHorizon)
 
+    /** Morning moment when the sun is [degreesBelowHorizon] below the horizon (16.1 = alot hashachar, the start of a fast). */
+    fun morningAtDepression(date: LocalDate, latitude: Double, longitude: Double, zone: ZoneId, degreesBelowHorizon: Double): LocalTime? =
+        event(date, latitude, longitude, zone, rising = true, zenith = 90.0 + degreesBelowHorizon)
+
     private fun event(date: LocalDate, lat: Double, lon: Double, zone: ZoneId, rising: Boolean, zenith: Double = 90.833): LocalTime? {
         val noon = date.atTime(12, 0).atZone(zone)
         val offsetHours = noon.offset.totalSeconds / 3600.0

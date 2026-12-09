@@ -44,6 +44,10 @@ data class WidgetSettings(
     val showHiLo: Boolean = true,
     /** Large widgets: a row with the next six hours (icon, temperature, rain chance bar) under the weather panel. */
     val showHourly: Boolean = false,
+    /** Shabbat / holiday candle lighting and end, and fast start and end, as a row of the widget (only while they apply). */
+    val showShabbatTimes: Boolean = true,
+    /** Saved places whose Shabbat / fast times are shown; empty = the active place only. At most 3. */
+    val timesPlaceIds: List<String> = emptyList(),
     val showOutlook: Boolean = true,
     val showGregorianDate: Boolean = true,
     val showHebrewDate: Boolean = true,
@@ -103,6 +107,8 @@ data class WidgetSettings(
     val timerRowActive: Boolean = false,
     /** DERIVED like [timerRowActive]: the app sets it while the music app is playing so the layout plan reserves the banner row. */
     val musicRowActive: Boolean = false,
+    /** DERIVED: set by the app while Shabbat / fast times apply, so the layout plan reserves the row. */
+    val timesRowActive: Boolean = false,
     /** Notify when rain is about to start at the active place (opt-in; needs the notification permission). */
     val rainAlert: Boolean = false,
     /** Quiet hours: no animations and no alerts between these hours. */
@@ -175,6 +181,8 @@ data class WidgetSettings(
             agendaCalendarIds = agendaCalendarIds.take(40),
             timerRowActive = false,
             musicRowActive = false,
+            timesRowActive = false,
+            timesPlaceIds = timesPlaceIds.distinct().filter { id -> places.any { it.id == id } }.take(3),
             specialEventsDays = specialEventsDays.coerceIn(1, 30),
             perWidget = perWidget.filter { (k, v) -> k.toIntOrNull() != null && !v.isEmpty }.entries.take(MAX_WIDGETS).associate { it.key to it.value },
             nightPaletteId = if (Palettes.byId(nightPaletteId) != null) nightPaletteId else "midnight",

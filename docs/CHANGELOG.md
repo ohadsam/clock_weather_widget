@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.0
+- Shabbat / holiday entry and exit times and fast start/end times (`ShabbatTimes`): a widget row and sun-card lines for one or several places (`showShabbatTimes`, `timesPlaceIds`).
+- Wear OS status tile now also shows the Shabbat/fast times, the next alarm and the parked vehicles (`WearState.times/alarm/parking`).
+- Not verified on a real phone or watch: the times against a trusted source, the row layout, the tile on a watch.
+
 ## 0.12.0
 - Round 9 art integrated: 12 Hebrew-month ornaments, Shabbat candles, radio badge (`MonthOrnaments`); six more badges are in the app for a later per-station choice.
 - Known art issue: radio_badge_4 (violet) and radio_badge_6 (rose) lose colour in keying (magenta-leaning, as with the Purim mask); they are not used yet; regenerate them on a different key colour before a per-station choice.

@@ -32,7 +32,12 @@ object WearSync {
             val events = SpecialEventsSource.upcoming(ctx, Instant.ofEpochMilli(now), zone, 14).take(WearState.MAX_EVENTS).map { e ->
                 "${e.emoji} ${e.title}, ${com.clockweather.core.agenda.SpecialEvents.whenText(e.daysLeft, hebrew)}"
             }
-            val state = WearState.of(now, place?.name.orEmpty(), temp, hiLo, day?.rainChancePct, sky, hebrew, TimerStore.items(ctx), events)
+            val nowI = Instant.ofEpochMilli(now)
+            val times = TimesPlaces.lines(ctx, s, nowI, hebrew)
+            val alarm = AlarmSource.next(ctx, s.ignoredAlarmPackages)?.takeIf { com.clockweather.core.alarm.AlarmIndicator.visible(it, nowI, 24, s.alarmPackage) }
+                ?.let { com.clockweather.core.alarm.AlarmIndicator.label(it, nowI, zone, s.use24h, hebrew) }
+            val parking = FindMyCarSource.parked(ctx).take(WearState.MAX_PARKING).map { com.clockweather.core.parking.ParkedVehicles.title(it) + " · " + com.clockweather.core.parking.ParkedVehicles.where(it, hebrew) }
+            val state = WearState.of(now, place?.name.orEmpty(), temp, hiLo, day?.rainChancePct, sky, hebrew, TimerStore.items(ctx), events, times, alarm, parking)
             val fingerprint = state.copy(at = 0L).encode()
             val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             if (!force && prefs.getString("last", null) == fingerprint) return

@@ -59,9 +59,10 @@ object Snapshot {
         val night = Appearance.isNight(local.hour, local.minute, fday?.sunrise?.let { it.hour * 60 + it.minute }, fday?.sunset?.let { it.hour * 60 + it.minute })
         val seasonDay = Season.effectiveDay(today, local.toLocalTime(), fday?.sunset?.toLocalTime())
         val music = if (!forDashboard && kind.shape(s).showMusic) com.clockweather.app.music.MusicWatcher.now(ctx) else null
-        val withTimers = effective.copy(timerRowActive = lines.isNotEmpty(), musicRowActive = com.clockweather.core.music.MusicBanner.lines(music) != null, paletteId = Appearance.paletteId(effective, seasonDay, night))
+        val timesLines = if (effective.showShabbatTimes) com.clockweather.app.data.TimesPlaces.lines(ctx, effective, now, hebrewNow) else emptyList()
+        val withTimers = effective.copy(timesRowActive = timesLines.isNotEmpty(), timerRowActive = lines.isNotEmpty(), musicRowActive = com.clockweather.core.music.MusicBanner.lines(music) != null, paletteId = Appearance.paletteId(effective, seasonDay, night))
         return RenderState(
-            timerLines = lines,
+            timerLines = lines, timesLines = timesLines,
             settings = withTimers, kind = kind, now = now, zone = zone, hebrew = isHebrew(ctx, s.language), forecast = forecast, extraWeather = extraWeather,
             nextAlarm = alarm, agenda = agenda, steps = steps, music = music,
             flipFrom = flipFrom, flipProgress = progress, animMs = animMs, lidOpen = lidOpen,

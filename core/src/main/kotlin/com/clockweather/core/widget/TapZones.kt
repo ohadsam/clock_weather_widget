@@ -14,6 +14,7 @@ object TapZones {
     fun targetOf(s: Section): TapTarget = when (s) {
         Section.CLOCK, Section.STRIP -> TapTarget.CLOCK
         Section.HOURLY -> TapTarget.WEATHER
+        Section.TIMES -> TapTarget.SUN_STEPS
         Section.DATE_LINE -> TapTarget.DATE
         Section.WEATHER_PANEL -> TapTarget.WEATHER
         Section.ALARM_CHIP -> TapTarget.ALARM

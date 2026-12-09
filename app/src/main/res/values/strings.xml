@@ -406,4 +406,7 @@
     <string name="steps_week_goal">יעד שבועי: %1$s</string>
     <string name="steps_streak">🔥 רצף: %1$d ימים ביעד</string>
     <string name="steps_goal">יעד צעדים יומי</string>
+    <string name="show_shabbat_times">זמני כניסת ויציאת שבת/חג וזמני צום</string>
+    <string name="show_shabbat_times_hint">שורה בווידג\'ט ובכרטיס השמש: הדלקת נרות וצאת השבת מיום רביעי, ובתענית: תחילת הצום וסיומו. בסעיף המקומות סמנו ב-V לאילו מקומות להציג (ללא סימון: המקום הפעיל).</string>
+    <string name="times_place_cd">להציג זמני שבת וצום עבור %1$s</string>
 </resources>
