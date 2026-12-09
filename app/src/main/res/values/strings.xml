@@ -374,7 +374,7 @@
     <string name="golden_hour">שעת זהב</string>
     <string name="blue_hour">שעה כחולה</string>
     <string name="no_jewish_events">אין אירועים יהודיים בחודש וחצי הקרובים</string>
-    <string name="show_jewish_events">הצג את האירוע היהודי הקרוב בווידג'ט</string>
+    <string name="show_jewish_events">הצג את האירוע היהודי הקרוב בווידג\'ט</string>
     <string name="jewish_events_days">כמה ימים מראש</string>
     <string name="jewish_events_hint">בשורת התאריך: ראש חודש, צום או חג בימים הקרובים, כשאין אירוע היום.</string>
     <string name="weather_warnings">התראה על חום, רוח חזקה או UV גבוה</string>
