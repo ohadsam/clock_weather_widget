@@ -53,8 +53,9 @@ object ShabbatTimes {
             val endLabel = if (yomKippur) (if (hebrew) "סיום הצום" else "Fast ends") else if (shabbat) (if (hebrew) "צאת השבת" else "Shabbat ends") else (if (hebrew) "צאת החג" else "Holiday ends")
             if (z != null) out += "🕯 " + (if (yomKippur) (if (hebrew) "תחילת הצום ${t(z.candleLighting)}" else "Fast starts ${t(z.candleLighting)}") else (if (hebrew) "הדלקת נרות ${t(z.candleLighting)}" else "Candles ${t(z.candleLighting)}")) +
                 (night(last)?.let { " · ✨ $endLabel ${t(it)}" } ?: "")
-        } else if (dayOff(date)) {
-            var last = date
+        } else if (dayOff(date) || (Zmanim.isCandleLightingDay(date, inIsrael) && time >= (SunTimes.compute(date, lat, lon, zone)?.sunset ?: LocalTime.MAX))) {
+            // already inside the rest day (or past sunset on its eve): only its end is still ahead
+            var last = if (dayOff(date)) date else date.plusDays(1)
             while (dayOff(last.plusDays(1))) last = last.plusDays(1)
             val e = night(last)
             val shabbat = last.dayOfWeek == DayOfWeek.SATURDAY && Holidays.on(last, inIsrael).none { it.dayOff && it.kind == HolidayKind.MAJOR }

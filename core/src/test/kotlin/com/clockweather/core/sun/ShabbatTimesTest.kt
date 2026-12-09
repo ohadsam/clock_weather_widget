@@ -34,6 +34,11 @@ class ShabbatTimesTest {
         assertTrue(lines(sat, LocalTime.of(22, 0)).isEmpty())
     }
 
+    @Test fun fridayNightAfterSunsetShowsTheEndOnly() {
+        val l = lines(friday, LocalTime.of(19, 0))
+        assertEquals(1, l.size); assertTrue(l[0].startsWith("✨ צאת השבת"), l[0])
+    }
+
     @Test fun anOrdinaryFastShowsDawnAndNightfall() {
         val d = generateSequence(LocalDate.of(2026, 12, 1)) { it.plusDays(1) }.take(60).first { Holidays.on(it, true).any { h -> h.id == "asara_btevet" } }
         val l = lines(d).first { it.startsWith("⏳") }

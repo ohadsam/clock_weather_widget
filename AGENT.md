@@ -1,5 +1,10 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.13.x (2026-12-09)
+- Done: Shabbat/fast times for several places (`ShabbatTimes`, `timesPlaceIds`), Wear tile with times/alarm/parking, round 9 art, themes, hourly row, steps ring. Review found and fixed: no times row on Friday night.
+- Computation is approximate (sunset minus 18 min, nightfall 8.5 degrees, dawn 16.1 degrees): compare with a trusted calendar before the owner relies on it; Jerusalem's own custom (40 min) is not set.
+- Needs a phone/watch: row layout, per-place zones, Wear tile rendering and Data Layer delivery.
+
 ## Release check 0.9.0/0.9.1 (2026-12-09, by reading + CI green)
 - Done: Jewish events (date line + card), weather warnings (+ opt-in daily notification), golden/blue hour, golden-hour card beside the digital clock, calm night, per-widget number font/places/tomorrow, text colour + plate. Core tests + CI green; store updated.
 - Reviews: architecture (logic in :core, tests) nothing; QA: polar-day sun times and a wide-widget golden card are only checked by reading; UI/RTL: card sits at the end side, text plate default off (owner may want a default); security: no new permission, notification opt-in; performance: one extra measure per loose line.

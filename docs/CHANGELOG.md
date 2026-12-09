@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.13.1
+- FIX: on Friday evening after sunset the times row showed nothing; it now shows when Shabbat ends (found in the release review; regression test added).
+
 ## 0.13.0
 - Shabbat / holiday entry and exit times and fast start/end times (`ShabbatTimes`): a widget row and sun-card lines for one or several places (`showShabbatTimes`, `timesPlaceIds`).
 - Wear OS status tile now also shows the Shabbat/fast times, the next alarm and the parked vehicles (`WearState.times/alarm/parking`).
