@@ -513,7 +513,7 @@ object WidgetRenderer {
             val textBox = if (rtl) RectF(box.left + btnW, box.top, box.right - dp(10f), box.bottom) else RectF(box.left + dp(10f), box.top, box.right - btnW, box.bottom)
             val align = startAlign()
             val badge = if (l.radio) ArtCache.get(ctx, "radio_badge_default") else null
-            val textBox = if (badge == null) textBox else {
+            val textBox2 = if (badge == null) textBox else {
                 val side = minOf(box.height() - dp(6f), dp(24f))
                 val bx = if (rtl) textBox.right - side else textBox.left
                 p.reset(); p.isAntiAlias = true; p.isFilterBitmap = true
@@ -522,10 +522,10 @@ object WidgetRenderer {
             }
             val nowText = (if (l.radio) (if (st.hebrew) "רדיו · " else "Radio · ") else "") + l.now
             if (l.next != null) {
-                val half = textBox.height() / 2f
-                fitText(nowText, RectF(textBox.left, textBox.top, textBox.right, textBox.top + half), pal.panelText, 10.5f, bold = true, align = align, shadow = false)
-                fitText((if (st.hebrew) "הבא: " else "Next: ") + l.next, RectF(textBox.left, textBox.top + half, textBox.right, textBox.bottom), pal.panelText, 9f, align = align, shadow = false)
-            } else fitText(nowText, textBox, pal.panelText, 11f, bold = true, align = align, shadow = false)
+                val half = textBox2.height() / 2f
+                fitText(nowText, RectF(textBox2.left, textBox2.top, textBox2.right, textBox2.top + half), pal.panelText, 10.5f, bold = true, align = align, shadow = false)
+                fitText((if (st.hebrew) "הבא: " else "Next: ") + l.next, RectF(textBox2.left, textBox2.top + half, textBox2.right, textBox2.bottom), pal.panelText, 9f, align = align, shadow = false)
+            } else fitText(nowText, textBox2, pal.panelText, 11f, bold = true, align = align, shadow = false)
             // Buttons live at the end edge; with RTL they mirror to the left edge (and the order flips: next, then play).
             val first = if (rtl) box.left else box.right - btnW
             val playBox = if (rtl) RectF(first + (if (l.canNext) zone else 0f), box.top, first + (if (l.canNext) zone else 0f) + zone, box.bottom) else RectF(first, box.top, first + zone, box.bottom)
