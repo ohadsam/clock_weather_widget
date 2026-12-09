@@ -400,4 +400,10 @@
     <string name="parking_reminder_title">%1$s חונה כבר זמן רב</string>
     <string name="hours_short">ש\'</string>
     <string name="off">כבוי</string>
+    <string name="show_hourly">פס 6 השעות הקרובות (בווידג\'ט גדול ורחב)</string>
+    <string name="themes_gallery">ערכות נושא מוכנות</string>
+    <string name="themes_hint">לחיצה אחת קובעת סגנון שעון, צבעים ורקעים. כל השאר נשאר כמו שבחרת, ואפשר לשנות אחר כך.</string>
+    <string name="steps_week_goal">יעד שבועי: %1$s</string>
+    <string name="steps_streak">🔥 רצף: %1$d ימים ביעד</string>
+    <string name="steps_goal">יעד צעדים יומי</string>
 </resources>

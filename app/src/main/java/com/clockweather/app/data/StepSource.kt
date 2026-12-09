@@ -30,7 +30,9 @@ object StepSource {
     fun today(ctx: Context): Int? {
         if (!granted(ctx)) return null
         val state = StepMath.decode(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("state", null)) ?: return null
-        return if (state.date == LocalDate.now()) (state.last - state.baseline).coerceAtLeast(0L).toInt() else 0
+        val n = if (state.date == LocalDate.now()) (state.last - state.baseline).coerceAtLeast(0L).toInt() else 0
+        if (n > 0) StepsHistory.record(ctx, LocalDate.now(), n)
+        return n
     }
 
     fun refresh(ctx: Context): Int? {

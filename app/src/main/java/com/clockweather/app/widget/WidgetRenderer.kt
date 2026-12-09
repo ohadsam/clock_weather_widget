@@ -88,6 +88,7 @@ object WidgetRenderer {
                     Section.FOOTER -> drawFooter(r)
                     Section.MUSIC_BANNER -> drawMusic(r)
                     Section.STRIP -> drawStrip(r)
+                    Section.HOURLY -> drawHourly(r)
                 }
                 y += hh
             }
@@ -576,6 +577,31 @@ object WidgetRenderer {
                 WeatherArt.draw(ctx, c, cur?.sky ?: day.sky, cur?.isDay ?: true, iconBox, st.animMs)
                 val tBox = if (rtl) RectF(iconBox.right, endBox.top, endBox.right, endBox.bottom) else RectF(endBox.left, endBox.top, iconBox.left, endBox.bottom)
                 fitText(TempFormat.short(cur?.tempC ?: day.maxC, s.fahrenheit), tBox, ink, 20f, bold = true, tf = numberFont.family?.let { numberTypeface(Typeface.DEFAULT) })
+            }
+        }
+
+        /** The next six hours: time, small illustration, temperature, and a thin bar whose length is the chance of rain. */
+        fun drawHourly(r: RectF) {
+            val f = st.forecast ?: return
+            val nowLocal = st.now.atZone(f.zone).toLocalDateTime().truncatedTo(java.time.temporal.ChronoUnit.HOURS)
+            val next = f.hours.filter { !it.time.isBefore(nowLocal.plusHours(1)) }.take(6)
+            if (next.isEmpty()) return
+            pill(r)
+            val cell = r.width() / next.size
+            next.forEachIndexed { i, h ->
+                val x = if (rtl) r.right - (i + 1) * cell else r.left + i * cell
+                val box = RectF(x, r.top, x + cell, r.bottom)
+                val rowH = box.height() / 3.4f
+                fitText(DateTimeFormatter.ofPattern(if (use24) "HH" else "ha", Locale.ENGLISH).format(h.time), RectF(box.left, box.top, box.right, box.top + rowH), withAlpha(ink, 80), 10f)
+                val side = minOf(rowH * 1.2f, cell * 0.7f)
+                WeatherArt.draw(ctx, c, h.sky, h.isDay, RectF(box.centerX() - side / 2f, box.top + rowH, box.centerX() + side / 2f, box.top + rowH + side), 0L)
+                fitText(TempFormat.short(h.tempC, s.fahrenheit), RectF(box.left, box.top + rowH + side, box.right, box.bottom - dp(4f)), ink, 11.5f, bold = true)
+                val pct = (h.rainChancePct ?: 0).coerceIn(0, 100)
+                if (pct > 0) {
+                    val barW = (cell * 0.7f) * pct / 100f
+                    p.reset(); p.isAntiAlias = true; p.color = 0xFF4FC3F7.toInt()
+                    c.drawRoundRect(RectF(box.centerX() - cell * 0.35f, box.bottom - dp(3f), box.centerX() - cell * 0.35f + barW, box.bottom - dp(1f)), dp(1f), dp(1f), p)
+                }
             }
         }
 

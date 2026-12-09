@@ -10,7 +10,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
@@ -217,7 +219,30 @@ internal fun StepsTile(st: RenderState, index: Int, animate: Boolean, allowed: B
     val shown by animateIntAsState(steps ?: 0, tween(if (animate) 900 else 0), label = "steps")
     DashCard(index, animate, DashTitles.of(com.clockweather.core.dashboard.DashTile.STEPS, st.hebrew), null) {
         if (steps == null || !allowed) Text(stringResource(R.string.steps_enable_hint), style = MaterialTheme.typography.bodyMedium)
-        else Text("👣 " + "%,d".format(shown), style = MaterialTheme.typography.displaySmall)
+        else {
+            val ctx = LocalContext.current
+            val today = st.now.atZone(st.zone).toLocalDate()
+            val days = remember(steps) { com.clockweather.app.data.StepsHistory.load(ctx) + (today to steps) }
+            val goal = st.settings.stepsDailyGoal
+            val progress = com.clockweather.core.steps.StepGoal.weekProgress(days, today, goal)
+            val streak = com.clockweather.core.steps.StepGoal.streak(days, today, goal)
+            val ring = MaterialTheme.colorScheme.primary; val track = MaterialTheme.colorScheme.surfaceVariant
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                androidx.compose.foundation.layout.Box(Modifier.size(72.dp), contentAlignment = Alignment.Center) {
+                    androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
+                        val w = 9.dp.toPx()
+                        drawArc(track, 0f, 360f, false, style = androidx.compose.ui.graphics.drawscope.Stroke(w), size = androidx.compose.ui.geometry.Size(size.width - w, size.height - w), topLeft = androidx.compose.ui.geometry.Offset(w / 2, w / 2))
+                        drawArc(ring, -90f, 360f * progress, false, style = androidx.compose.ui.graphics.drawscope.Stroke(w, cap = androidx.compose.ui.graphics.StrokeCap.Round), size = androidx.compose.ui.geometry.Size(size.width - w, size.height - w), topLeft = androidx.compose.ui.geometry.Offset(w / 2, w / 2))
+                    }
+                    Text("${(progress * 100).toInt()}%", style = MaterialTheme.typography.titleSmall)
+                }
+                Column(Modifier.padding(start = 14.dp)) {
+                    Text("👣 " + "%,d".format(shown), style = MaterialTheme.typography.displaySmall)
+                    Text(stringResource(R.string.steps_week_goal, "%,d".format(goal * 7)), style = MaterialTheme.typography.bodySmall)
+                    if (streak > 0) Text(stringResource(R.string.steps_streak, streak), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
     }
 }
 

@@ -42,6 +42,8 @@ data class WidgetSettings(
     val showClock: Boolean = true,
     val showWeather: Boolean = true,
     val showHiLo: Boolean = true,
+    /** Large widgets: a row with the next six hours (icon, temperature, rain chance bar) under the weather panel. */
+    val showHourly: Boolean = false,
     val showOutlook: Boolean = true,
     val showGregorianDate: Boolean = true,
     val showHebrewDate: Boolean = true,
@@ -52,6 +54,8 @@ data class WidgetSettings(
     val showMusic: Boolean = true,
     val showWorldClocks: Boolean = true,
     val showSteps: Boolean = false,
+    /** Daily step goal for the weekly ring and the streak on the steps card. */
+    val stepsDailyGoal: Int = 8000,
     val showAirQuality: Boolean = false,
     val showSunTimes: Boolean = true,
     /** Nightfall (tzeit) and, on a Shabbat / Yom Tov eve, candle lighting, next to the sun times. Needs [showSunTimes]. */
@@ -184,6 +188,7 @@ data class WidgetSettings(
             jewishEventsDays = jewishEventsDays.coerceIn(1, 14),
             textColor = if (textColor in TEXT_COLORS) textColor else "auto",
             textPlatePct = textPlatePct.coerceIn(0, 100),
+            stepsDailyGoal = stepsDailyGoal.coerceIn(1000, 30000),
             parkedReminderHours = parkedReminderHours.coerceIn(0, 48),
             numberFont = NumberFont.byId(numberFont).id,
             ignoredAlarmPackages = ignoredAlarmPackages.map { p -> p.take(200).filter { it.isLetterOrDigit() || it == '.' || it == '_' } }.filter { it.isNotEmpty() }.distinct().take(10),

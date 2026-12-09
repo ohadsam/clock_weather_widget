@@ -67,6 +67,8 @@ Scope: **W** = affects the home-screen widget, **D** = the in-app dashboard, **S
 | `goldenClock` | `Boolean` | `false` | Digital clock: a small analog pocket watch beside the time (wide widgets). |
 | `weeklyBackup` | `Boolean` | `false` | Write ClockWise-backup.txt to Downloads once a week (Android 10+, no permission). |
 | `parkedReminderHours` | `Int` | `0` | Notify once when a FindMyCar vehicle has been parked this many hours; 0 = off. |
+| `showHourly` | `Boolean` | `false` | Large widgets: a row with the next six hours (icon, temperature, rain-chance bar) under the weather panel. |
+| `stepsDailyGoal` | `Int` | `8000` | Daily step goal (1,000-30,000) for the weekly ring and the streak on the steps card. |
 | `rainAlert` | `Boolean` | `false` | Notify when rain is about to start at the active place (opt-in; needs the notification permission). |
 | `quietHoursEnabled` | `Boolean` | `false` | Quiet hours: no animations and no alerts between these hours. |
 | `quietFromHour` | `Int` | `23` |Quiet hours start (hour of day). |

@@ -400,4 +400,10 @@
     <string name="parking_reminder_title">%1$s has been parked for a long time</string>
     <string name="hours_short">h</string>
     <string name="off">Off</string>
+    <string name="show_hourly">Next 6 hours row (large, wide widgets)</string>
+    <string name="themes_gallery">Ready-made themes</string>
+    <string name="themes_hint">One tap sets clock style, colours and plates. Everything else stays as you chose, and you can change it after.</string>
+    <string name="steps_week_goal">Weekly goal: %1$s</string>
+    <string name="steps_streak">🔥 Streak: %1$d days at goal</string>
+    <string name="steps_goal">Daily steps goal</string>
 </resources>

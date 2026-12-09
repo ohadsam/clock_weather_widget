@@ -89,6 +89,11 @@ Widget-first native Android app. The home-screen widget is the product: a big, b
 | `core/src/test/kotlin/com/clockweather/core/agenda/AgendaTomorrowTest.kt` | Tests of tomorrow's first event |
 | `app/src/main/java/com/clockweather/app/data/ParkingReminder.kt` | Parked-too-long notification check |
 | `app/src/main/java/com/clockweather/app/data/WeeklyBackupWorker.kt` | Weekly backup file into Downloads (opt-in) |
+| `core/src/main/kotlin/com/clockweather/core/widget/Themes.kt` | Ready-made looks for the Settings gallery |
+| `core/src/test/kotlin/com/clockweather/core/widget/ThemesTest.kt` | Tests of those looks |
+| `core/src/main/kotlin/com/clockweather/core/steps/StepGoal.kt` | Weekly step goal progress and streak maths |
+| `core/src/test/kotlin/com/clockweather/core/steps/StepGoalTest.kt` | Tests of that maths |
+| `app/src/main/java/com/clockweather/app/data/StepsHistory.kt` | Last 30 daily step totals (private prefs) |
 | `core/src/main/kotlin/com/clockweather/core/hebrew/JewishEvents.kt` | The next Jewish special days (Rosh Chodesh, fasts, holidays) with "in N days" text |
 | `core/src/test/kotlin/com/clockweather/core/hebrew/JewishEventsTest.kt` | Tests of that list |
 | `core/src/main/kotlin/com/clockweather/core/sun/GoldenHour.kt` | Golden and blue hour windows from sunrise/sunset |

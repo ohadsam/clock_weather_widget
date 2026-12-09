@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.0
+- Themes gallery in Settings -> Look (seven ready-made looks).
+- Next six hours row in large wide widgets (`showHourly`): icon, temperature, rain-chance bar.
+- Steps card: weekly goal ring and streak (`stepsDailyGoal`).
+- Still not built: seasonal Hebrew-month ornaments and radio-station logos (need ChatGPT art, prompts in `docs/prompts`), Wear OS tile.
+- Not verified on a real phone: the hourly row layout, the ring.
+
 ## 0.10.0
 - Pocket watch beside the digital clock replaces the golden-hour card on the clock (golden hour stays on the sun card).
 - Today card: "Read my day aloud"; from 18:00 the first event of tomorrow.

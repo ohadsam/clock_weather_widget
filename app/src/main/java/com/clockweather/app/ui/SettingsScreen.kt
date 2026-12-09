@@ -74,6 +74,9 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onBack
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
 
         SectionCard(stringResource(R.string.sec_look), stringResource(R.string.sec_look_sum, stringResource(styleName(s.clockStyle)), s.backgroundAlphaPct), startOpen = true) {
+            Text(stringResource(R.string.themes_gallery), style = MaterialTheme.typography.titleSmall)
+            ChipRow(com.clockweather.core.widget.Themes.ALL.map { it to (if (hebrew) it.he else it.en) }, { false }, { onChange(it.apply(s)) })
+            Text(stringResource(R.string.themes_hint), style = MaterialTheme.typography.bodySmall)
             ChipRow(ClockStyle.values().map { it to stringResource(styleName(it)) }, { it == s.clockStyle }, { onChange(s.copy(clockStyle = it)) })
             if (s.clockStyle == ClockStyle.POCKET) {
                 Text(stringResource(R.string.pocket_metal), style = MaterialTheme.typography.titleSmall)
@@ -215,6 +218,8 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onBack
             SwitchRow(stringResource(R.string.fahrenheit), s.fahrenheit) { onChange(s.copy(fahrenheit = it)) }
             SwitchRow(stringResource(R.string.calm_at_night), s.calmAtNight) { onChange(s.copy(calmAtNight = it)) }
             Text(stringResource(R.string.calm_at_night_hint), style = MaterialTheme.typography.bodySmall)
+            SliderRow(stringResource(R.string.steps_goal), s.stepsDailyGoal / 500, 2..60, "%,d".format(s.stepsDailyGoal)) { onChange(s.copy(stepsDailyGoal = it * 500)) }
+            SwitchRow(stringResource(R.string.show_hourly), s.showHourly) { onChange(s.copy(showHourly = it)) }
             SwitchRow(stringResource(R.string.show_tomorrow), s.showTomorrow) { onChange(s.copy(showTomorrow = it)) }
             SliderRow(stringResource(R.string.rain_threshold), s.rainLikelyFromPct, 10..90, "${s.rainLikelyFromPct}%") { onChange(s.copy(rainLikelyFromPct = it)) }
             SwitchRow(stringResource(R.string.hebrew_sunset), s.rollHebrewAtSunset) { onChange(s.copy(rollHebrewAtSunset = it)) }
