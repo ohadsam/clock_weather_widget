@@ -74,10 +74,10 @@ object Snapshot {
         )
     }
 
-    @Synchronized
     private var parkedAt = 0L
     private var parkedCache: List<com.clockweather.core.parking.ParkedVehicle> = emptyList()
     /** The provider call is a cross-app query, so it is cached for two minutes. */
+    @Synchronized
     private fun parkedVehicles(ctx: Context, now: Instant): List<com.clockweather.core.parking.ParkedVehicle> {
         if (now.toEpochMilli() - parkedAt > 2 * 60_000L) {
             parkedCache = com.clockweather.app.data.FindMyCarSource.parked(ctx)
@@ -86,6 +86,7 @@ object Snapshot {
         return parkedCache
     }
 
+    @Synchronized
     private fun agenda(ctx: Context, ids: List<Long>, now: Instant, zone: ZoneId): List<AgendaEvent> {
         if (now.toEpochMilli() - agendaAt > 3 * 60_000L) {
             agendaCache = CalendarSource.today(ctx, ids, now, zone)
