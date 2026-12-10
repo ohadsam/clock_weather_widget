@@ -131,4 +131,17 @@ class RepoHygieneTest {
         val missing = names.filterNot { File(root, "design/ornaments/originals/orn_$it.png").isFile && File(root, "app/src/main/res/drawable-nodpi/orn_$it.webp").isFile }
         assertTrue(names.size == 9 && missing.isEmpty(), "ornament art missing for: $missing")
     }
+
+    @Test fun globalSearchKnowsEverySettingRow() {
+        val index = read("app/src/main/java/com/clockweather/app/ui/SearchIndex.kt")
+        val listed = Regex("\"(\\w+)\" to \"(sec_\\w+)\"").findAll(index).map { it.groupValues[1] }.toSet()
+        val rows = Regex("(?:SwitchRow|SliderRow)\\(stringResource\\(R\\.string\\.(\\w+)\\)")
+        val used = File(root, "app/src/main/java").walkTopDown().filter { it.extension == "kt" && it.name != "SearchIndex.kt" && it.name != "TimerTiles.kt" }
+            .flatMap { f -> rows.findAll(f.readText()).map { it.groupValues[1] } }.toSet()
+        assertTrue((used - listed).isEmpty(), "add to SearchIndex.LABELS: ${used - listed}")
+        for (f in listOf("values", "values-en")) {
+            val xml = read("app/src/main/res/$f/strings.xml")
+            for (name in listed) assertTrue(xml.contains("name=\"$name\""), "$name missing in $f")
+        }
+    }
 }

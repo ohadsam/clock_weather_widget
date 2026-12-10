@@ -15,6 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
@@ -60,7 +61,7 @@ import kotlinx.coroutines.withContext
 
 /** All options, grouped in collapsed sections with a one-line summary each. Every change is applied immediately. */
 @Composable
-fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onBack: () -> Unit) {
+fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onSearch: () -> Unit = {}, onBack: () -> Unit) {
     val ctx = LocalContext.current
     val rainPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     val stepPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
@@ -68,7 +69,9 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onBack
     }
     val hebrew = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language.let { it == "he" || it == "iw" }
     Column(Modifier.fillMaxSize()) {
-        ScreenHeader(stringResource(R.string.settings), stringResource(R.string.back), onBack)
+        ScreenHeader(stringResource(R.string.settings), stringResource(R.string.back), onBack) {
+            androidx.compose.material3.IconButton(onClick = onSearch) { androidx.compose.material3.Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.search_title)) }
+        }
         // the widget as it looks with the current options stays in view while the options scroll below it
         SettingsPreview(s)
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
@@ -88,6 +91,8 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onBack
             ChipRow(com.clockweather.core.widget.NumberFont.values().map { it to (if (hebrew) it.he else it.en) }, { it.id == s.numberFont }, { onChange(s.copy(numberFont = it.id)) })
             Text(stringResource(R.string.palette), style = MaterialTheme.typography.titleSmall)
             ChipRow(Palettes.ALL.map { it.id to (if (hebrew) it.he else it.en) }, { it == s.paletteId }, { onChange(s.copy(paletteId = it)) })
+            Text(stringResource(R.string.bg_gradient), style = MaterialTheme.typography.titleSmall)
+            ChipRow(listOf(com.clockweather.core.widget.BackgroundGradients.NONE to stringResource(R.string.bg_gradient_none)) + com.clockweather.core.widget.BackgroundGradients.ALL.map { it.id to (if (hebrew) it.he else it.en) }, { it == s.backgroundGradient }, { id -> onChange(s.copy(backgroundGradient = id, backgroundAlphaPct = if (id != com.clockweather.core.widget.BackgroundGradients.NONE && s.backgroundAlphaPct < 40) 85 else s.backgroundAlphaPct)) })
             SliderRow(stringResource(R.string.bg_transparency), 100 - s.backgroundAlphaPct, 0..100, "${100 - s.backgroundAlphaPct}%") { onChange(s.copy(backgroundAlphaPct = 100 - it)) }
             SliderRow(stringResource(R.string.text_size), s.textScalePct, 70..160, "${s.textScalePct}%") { onChange(s.copy(textScalePct = it)) }
             Text(stringResource(R.string.text_color), style = MaterialTheme.typography.titleSmall)

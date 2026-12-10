@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.0
+- FIX: the parked-vehicles widget row was off by default, so it never appeared; it is now on by default (it still shows only while FindMyCar reports an active parking and the permission is granted) and ranks before the world clocks and footer when space is short.
+- NEW: global search (magnifier on the home and settings screens): finds every setting, settings section, dashboard card and main screen in Hebrew or English (niqqud- and case-insensitive); a result opens Settings with that section expanded and scrolled into view. A hygiene test fails when a settings row is missing from the index (`SearchIndex.LABELS`).
+- NEW: 16 more colour looks for the flip-card clock and panels (rose gold, lavender, mint, coral, royal blue, crimson, emerald, amber, aurora, neon, candy, steel, chocolate, sunrise, ice, plum; every one passes the contrast test) and 12 background gradients for the widget (`backgroundGradient`).
+
 ## 0.15.2
 - CHECK/FIX: candle lighting is shown on the eve of every major holiday, whatever the weekday (test over two years of holiday eves, none missing, none shown the day before). On the first day of a two-day Yom Tov (and on a Shabbat that is also the first day) the line now says "candles after <nightfall>" instead of an early sunset time, since the new flame is lit from an existing one after the day ends.
 

@@ -47,11 +47,11 @@ object WidgetLayout {
             if (s.showAlarm) add(Section.ALARM_CHIP)
             if (s.timerRowActive) add(Section.TIMERS)
             if (s.showAgenda) add(Section.AGENDA_BANNER)
+            if (s.showParking && s.parkingRowActive) add(Section.PARKING) // an active parking is news: it ranks before the world clocks and footer
             if (s.showWorldClocks && s.worldClocks.isNotEmpty()) add(Section.WORLD_CLOCKS)
             if (s.showSteps || s.showSunTimes) add(Section.FOOTER)
             // after the footer in priority: the steps and sun-time row (which the owner asked for first) must never be pushed out by the times row
             if (s.showShabbatTimes && s.timesRowActive) add(Section.TIMES)
-            if (s.showParking && s.parkingRowActive) add(Section.PARKING)
             if (s.showMusic && s.musicRowActive) add(Section.MUSIC_BANNER) // last = always the bottom row (its buttons sit at a fixed place)
         }
         if (!s.showClock) return planWithoutClock(w, h, wanted)

@@ -87,6 +87,11 @@ Widget-first native Android app. The home-screen widget is the product: a big, b
 | `core/src/main/kotlin/com/clockweather/core/parking/ParkedReminder.kt` | "Parked for N hours" rule and the `geo:` link for navigation |
 | `core/src/test/kotlin/com/clockweather/core/parking/ParkedReminderTest.kt` | Tests of that rule |
 | `core/src/test/kotlin/com/clockweather/core/agenda/AgendaTomorrowTest.kt` | Tests of tomorrow's first event |
+| `core/src/main/kotlin/com/clockweather/core/widget/BackgroundGradients.kt` | Two-colour widget background gradients |
+| `core/src/main/kotlin/com/clockweather/core/search/SearchText.kt` | Pure matching for the global search (case/niqqud-insensitive, all words) |
+| `core/src/test/kotlin/com/clockweather/core/search/SearchTextTest.kt` | Tests for the search matching |
+| `app/src/main/java/com/clockweather/app/ui/SearchIndex.kt` | Everything findable in the app (setting labels, sections, cards, screens) |
+| `app/src/main/java/com/clockweather/app/ui/SearchScreen.kt` | Global search screen |
 | `app/src/main/java/com/clockweather/app/data/TimesPlaces.kt` | Shabbat / fast time lines for the chosen places, each in its own zone |
 | `app/src/main/java/com/clockweather/app/data/ParkingReminder.kt` | Parked-too-long notification check |
 | `app/src/main/java/com/clockweather/app/data/WeeklyBackupWorker.kt` | Weekly backup file into Downloads (opt-in) |

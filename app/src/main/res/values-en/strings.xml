@@ -427,4 +427,16 @@
     <string name="te_footer">Steps, sunrise and sunset</string>
     <string name="text_color_reset">Reset line colours</string>
     <string name="show_parking_row">Active parkings row in the widget (from FindMyCar)</string>
+    <string name="search_title">Search</string>
+    <string name="search_hint">Find a setting, card or screen</string>
+    <string name="search_empty_hint">Type a word such as "parking", "Shabbat", "colour" or "backup" to find anything in the app.</string>
+    <string name="search_none">Nothing found for "%1$s"</string>
+    <string name="search_in_settings">Settings</string>
+    <string name="search_card">Dashboard card</string>
+    <string name="search_screen">Screen</string>
+    <string name="search_screen_weather">Weather</string>
+    <string name="search_screen_map">Map and place picker</string>
+    <string name="search_screen_bedside">Bedside clock</string>
+    <string name="bg_gradient">Widget background gradient</string>
+    <string name="bg_gradient_none">None (flat colour)</string>
 </resources>

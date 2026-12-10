@@ -143,10 +143,20 @@ class MusicSectionTest {
         }
     }
 
-    @Test fun parkingRowOnlyWhenAskedForAndActive() {
-        val s = WidgetSettings(showParking = true)
+    @Test fun parkingRowShowsWhenAParkingIsActiveAndCanBeSwitchedOff() {
+        val s = WidgetSettings()
         assertFalse(Section.PARKING in WidgetLayout.plan(320, 360, s))
         assertTrue(Section.PARKING in WidgetLayout.plan(320, 360, s.copy(parkingRowActive = true)))
-        assertFalse(Section.PARKING in WidgetLayout.plan(320, 360, WidgetSettings(parkingRowActive = true)))
+        assertFalse(Section.PARKING in WidgetLayout.plan(320, 360, s.copy(parkingRowActive = true, showParking = false)))
+    }
+}
+
+class ColourVarietyTest {
+    @Test fun morePalettesAndGradientsAreOffered() {
+        assertTrue(Palettes.ALL.size >= 20, "palettes ${Palettes.ALL.size}")
+        assertTrue(BackgroundGradients.ALL.size >= 10)
+        assertEquals(BackgroundGradients.ALL.size, BackgroundGradients.ALL.map { it.id }.toSet().size)
+        assertEquals("none", WidgetSettings(backgroundGradient = "nope").sanitized().backgroundGradient)
+        assertEquals("ocean", WidgetSettings(backgroundGradient = "ocean").sanitized().backgroundGradient)
     }
 }

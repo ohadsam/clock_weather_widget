@@ -74,7 +74,11 @@ object WidgetRenderer {
             val plan = WidgetLayout.plan(wDp.toInt(), hDp.toInt(), st.settings, st.kind)
             if (s.backgroundAlphaPct > 0) {
                 p.style = Paint.Style.FILL; p.color = withAlpha(pal.panel, s.backgroundAlphaPct)
+                com.clockweather.core.widget.BackgroundGradients.byId(s.backgroundGradient)?.let { g ->
+                    p.shader = LinearGradient(0f, 0f, c.width.toFloat(), c.height.toFloat(), withAlpha(g.from, s.backgroundAlphaPct), withAlpha(g.to, s.backgroundAlphaPct), Shader.TileMode.CLAMP)
+                }
                 c.drawRoundRect(RectF(0f, 0f, c.width.toFloat(), c.height.toFloat()), dp(s.cornerRadiusDp.toFloat()), dp(s.cornerRadiusDp.toFloat()), p)
+                p.shader = null
             }
             var y = 0f
             for (sec in plan.sections) {

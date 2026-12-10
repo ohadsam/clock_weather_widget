@@ -3,6 +3,7 @@ package com.clockweather.app.ui
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -59,12 +60,18 @@ fun ScreenHeader(title: String, backLabel: String, onBack: (() -> Unit)?, brand:
     }
 }
 
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 /** A settings section: collapsed by default with a one-line summary (owner's rule). */
 @Composable
 fun SectionCard(title: String, summary: String, startOpen: Boolean = false, content: @Composable () -> Unit) {
     var open by rememberSaveable(title) { mutableStateOf(startOpen) }
+    val bring = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    // opened by the global search: expand, scroll here once the layout has settled, then clear the request
+    androidx.compose.runtime.LaunchedEffect(SearchNav.pending) {
+        if (SearchNav.pending == title) { open = true; kotlinx.coroutines.delay(250); runCatching { bring.bringIntoView() }; SearchNav.pending = null }
+    }
     Card(
-        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
+        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).bringIntoViewRequester(bring),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
     ) {
         Row(

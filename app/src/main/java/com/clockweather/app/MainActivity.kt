@@ -70,13 +70,26 @@ private fun AppRoot(start: String) {
     if (showGuide) com.clockweather.app.ui.GuideDialog { com.clockweather.app.ui.GuidePrefs.setSeen(ctx); showGuide = false }
     Box(Modifier.fillMaxSize().statusBarsPadding()) {
         when (screen) {
-            "settings" -> SettingsScreen(settings, ::update) { screen = "home" }
+            "settings" -> SettingsScreen(settings, ::update, onSearch = { screen = "search" }) { screen = "home" }
+            "search" -> com.clockweather.app.ui.SearchScreen(onBack = { screen = "home" }) { action ->
+                when (action) {
+                    is com.clockweather.app.ui.SearchAction.Section -> { com.clockweather.app.ui.SearchNav.pending = action.title; screen = "settings" }
+                    is com.clockweather.app.ui.SearchAction.Screen -> { weatherPlace = null; screen = action.name }
+                    is com.clockweather.app.ui.SearchAction.Tile -> when (action.tile) {
+                        DashTile.DATE, DashTile.ALARM, DashTile.AGENDA, DashTile.SUN -> { detail = action.tile; screen = "detail" }
+                        DashTile.WEATHER, DashTile.PLACES -> { weatherPlace = null; screen = "weather" }
+                        DashTile.MAP, DashTile.WORLD_PLACES -> screen = "map"
+                        DashTile.BEDSIDE -> screen = "bedside"
+                        else -> screen = "home"
+                    }
+                }
+            }
             "bedside" -> BedsideScreen(settings) { screen = "home" }
             "map" -> PlacePickerScreen(settings, ::update) { screen = "home" }
             "weather" -> WeatherScreen(settings, weatherPlace) { screen = "home" }
             "detail" -> detail?.let { DashDetailScreen(it, settings) { screen = "home" } } ?: run { screen = "home" }
             else -> HomeScreen(
-                settings, onSettings = { screen = "settings" }, onOpenWeather = { weatherPlace = it; screen = "weather" },
+                settings, onSettings = { screen = "settings" }, onSearch = { screen = "search" }, onOpenWeather = { weatherPlace = it; screen = "weather" },
                 onOpenDetail = { detail = it; screen = "detail" }, onOpenMap = { screen = "map" }, onOpenBedside = { screen = "bedside" }, onChange = ::update,
             )
         }

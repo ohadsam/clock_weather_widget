@@ -427,4 +427,16 @@
     <string name="te_footer">צעדים, זריחה ושקיעה</string>
     <string name="text_color_reset">אפס צבעים לשורות</string>
     <string name="show_parking_row">שורת החניות הפעילות בווידג\'ט (מ-FindMyCar)</string>
+    <string name="search_title">חיפוש</string>
+    <string name="search_hint">חפש הגדרה, כרטיס או מסך</string>
+    <string name="search_empty_hint">הקלד מילה כמו "חניה", "שבת", "צבע" או "גיבוי" כדי למצוא כל דבר באפליקציה.</string>
+    <string name="search_none">לא נמצא כלום עבור "%1$s"</string>
+    <string name="search_in_settings">הגדרות</string>
+    <string name="search_card">כרטיס בלוח הבקרה</string>
+    <string name="search_screen">מסך</string>
+    <string name="search_screen_weather">מזג אוויר</string>
+    <string name="search_screen_map">מפה ובחירת מקום</string>
+    <string name="search_screen_bedside">מצב שעון שולחן</string>
+    <string name="bg_gradient">מעבר צבעים ברקע הווידג\'ט</string>
+    <string name="bg_gradient_none">ללא (צבע אחיד)</string>
 </resources>

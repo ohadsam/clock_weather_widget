@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -48,7 +49,7 @@ import kotlinx.coroutines.delay
  */
 @Composable
 fun HomeScreen(
-    settings: WidgetSettings, onSettings: () -> Unit, onOpenWeather: (String?) -> Unit, onOpenDetail: (DashTile) -> Unit, onOpenMap: () -> Unit, onOpenBedside: () -> Unit,
+    settings: WidgetSettings, onSettings: () -> Unit, onSearch: () -> Unit, onOpenWeather: (String?) -> Unit, onOpenDetail: (DashTile) -> Unit, onOpenMap: () -> Unit, onOpenBedside: () -> Unit,
     onChange: (WidgetSettings) -> Unit,
 ) {
     val ctx = LocalContext.current
@@ -74,6 +75,7 @@ fun HomeScreen(
             LaunchedEffect(orn) { shown = true }
             val appear by androidx.compose.animation.core.animateFloatAsState(if (shown) 1f else 0f, androidx.compose.animation.core.tween(if (animate) 900 else 0), label = "ornament")
             if (orn != 0) Image(painterResource(orn), contentDescription = if (st.hebrew) season!!.he else season!!.en, modifier = Modifier.height(40.dp).graphicsLayer { alpha = appear; scaleX = 0.85f + 0.15f * appear; scaleY = 0.85f + 0.15f * appear })
+            IconButton(onClick = onSearch) { Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.search_title)) }
             IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings)) }
         }
         Column(Modifier.padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {

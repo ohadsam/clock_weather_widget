@@ -32,6 +32,8 @@ data class WidgetSettings(
     val pocketMetal: String = "gold",
     /** Plate behind everything: 0 = fully transparent (default, the owner's request). */
     val backgroundAlphaPct: Int = 0,
+    /** Id of a [BackgroundGradients] entry painted behind the widget instead of the flat panel colour (`none` = flat). */
+    val backgroundGradient: String = "none",
     /** Plate of the weather/info panel under the clock. */
     val panelAlphaPct: Int = 75,
     val cornerRadiusDp: Int = 18,
@@ -112,7 +114,7 @@ data class WidgetSettings(
     /** DERIVED: set by the app while FindMyCar reports an active parking, so the layout plan reserves the row. */
     val parkingRowActive: Boolean = false,
     /** A row in the widget with the vehicles that are parked right now (from FindMyCar; needs its permission). */
-    val showParking: Boolean = false,
+    val showParking: Boolean = true,
     /** Notify when rain is about to start at the active place (opt-in; needs the notification permission). */
     val rainAlert: Boolean = false,
     /** Quiet hours: no animations and no alerts between these hours. */
@@ -176,6 +178,7 @@ data class WidgetSettings(
             paletteId = if (Palettes.byId(paletteId) != null) paletteId else Palettes.DEFAULT.id,
             pocketMetal = PocketMetal.byId(pocketMetal).id,
             backgroundAlphaPct = backgroundAlphaPct.coerceIn(0, 100),
+            backgroundGradient = if (BackgroundGradients.byId(backgroundGradient) != null) backgroundGradient else BackgroundGradients.NONE,
             panelAlphaPct = panelAlphaPct.coerceIn(0, 100),
             cornerRadiusDp = cornerRadiusDp.coerceIn(0, 36),
             scalePct = scalePct.coerceIn(50, 150),
