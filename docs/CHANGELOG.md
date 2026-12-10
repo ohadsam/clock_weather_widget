@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.16.3
+- CHANGE: the stacked sheets behind the flip cards now match the original HTC clock: hairline-thin, pale sheets peeking out above and a thin one below each card (instead of darker, thicker layers).
+
 ## 0.16.2
 - NEW: the flip-card clock shows two more cards peeking out behind each digit card (darker, slightly narrower), like the stack of pages in the original HTC clock.
 
