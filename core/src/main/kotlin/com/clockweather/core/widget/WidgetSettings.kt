@@ -150,6 +150,10 @@ data class WidgetSettings(
     val textPlatePct: Int = 0,
     /** Size of that text: 70..160 % of the default. */
     val textScalePct: Int = 100,
+    /** Font family of those text lines ([NumberFont] ids are reused: system families only). */
+    val textFont: String = "default",
+    /** Colour per line, key = one of [TEXT_ELEMENTS], value one of [TEXT_COLORS]; a line without an entry follows [textColor]. */
+    val elementColors: Map<String, String> = emptyMap(),
     /** With the digital clock: a small analog pocket watch beside the time. */
     val goldenClock: Boolean = false,
 ) {
@@ -199,6 +203,8 @@ data class WidgetSettings(
             textColor = if (textColor in TEXT_COLORS) textColor else "auto",
             textPlatePct = textPlatePct.coerceIn(0, 100),
             textScalePct = textScalePct.coerceIn(70, 160),
+            textFont = NumberFont.byId(textFont).id,
+            elementColors = elementColors.filter { (k, v) -> k in TEXT_ELEMENTS && v in TEXT_COLORS }.toMap(),
             stepsDailyGoal = stepsDailyGoal.coerceIn(1000, 30000),
             parkedReminderHours = parkedReminderHours.coerceIn(0, 48),
             numberFont = NumberFont.byId(numberFont).id,
@@ -215,6 +221,7 @@ data class WidgetSettings(
         const val VERSION = 1
         const val MAX_PLACES = 4
         const val MAX_WORLD_CLOCKS = 3
+        val TEXT_ELEMENTS = listOf("date", "alarm", "timers", "world", "times", "footer")
         val TEXT_COLORS = listOf("auto", "light", "dark", "gold", "sky", "mint", "rose")
         const val MAX_WEATHER_PLACES = 3
         const val MAX_WORLD_PLACES = 10

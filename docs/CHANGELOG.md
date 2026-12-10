@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.15.0
+- FIX: Shabbat / holiday / fast / sun times for "My location" were computed for coordinates 0,0 (the place was saved without a position). The saved place now gets the phone's real last-known position (remembered on the device, never sent anywhere); while no position is known nothing is shown instead of wrong times (`SunTimes.unknownPlace`, tested).
+- FIX: with the hourly row off, the times / steps rows floated far under the weather panel because empty rows (no alarm, no events) still reserved space; empty rows now give their space back.
+- CHANGE: the hourly weather row is half its former height (small icon, hour above temperature, thin rain bar).
+- NEW: a font for the loose text on the wallpaper (`textFont`) and a colour for each text line separately (`elementColors`: date, alarm, timers, world clocks, Shabbat times, steps/sun).
+- CHANGE: the pocket watch beside the digital clock is a small decoration (about a quarter of its former size), open, and its lid animates on the hour.
+
 ## 0.14.2
 - FIX: "Check for updates" (and the daily check, and downloading our other apps) always said "no connection": GitHub answers a release download with a redirect to a signed address of about 500 characters and the safety check rejected anything over 400. The limit is now 2048 (hosts are still only github.com / githubusercontent.com over HTTPS); test with a 500+ character redirect.
 

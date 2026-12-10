@@ -417,4 +417,13 @@
     <string name="tc_sky">Sky</string>
     <string name="tc_mint">Mint</string>
     <string name="tc_rose">Rose</string>
+    <string name="text_font">Font of text on the wallpaper</string>
+    <string name="text_color_each">Colour of each line separately</string>
+    <string name="te_date">Date line</string>
+    <string name="te_alarm">Next alarm</string>
+    <string name="te_timers">Timers and countdowns</string>
+    <string name="te_world">World clocks</string>
+    <string name="te_times">Shabbat and holiday times</string>
+    <string name="te_footer">Steps, sunrise and sunset</string>
+    <string name="text_color_reset">Reset line colours</string>
 </resources>

@@ -119,7 +119,7 @@ open class ClockWidgetProvider : AppWidgetProvider() {
     private fun playLidOpening(context: Context, manager: AppWidgetManager, settings: com.clockweather.core.widget.WidgetSettings, screenOn: Boolean, now: Instant) {
         if (!screenOn || settings.calmAnimations) return
         if (now.atZone(java.time.ZoneId.systemDefault()).minute != 0) return
-        val pocketKinds = kindsWithStyle(context, manager, settings, ClockStyle.POCKET)
+        val pocketKinds = kindsWithStyle(context, manager, settings, ClockStyle.POCKET) + (if (settings.goldenClock) kindsWithStyle(context, manager, settings, ClockStyle.DIGITAL) else emptySet())
         val targets = idsByKind(context, manager).filter { it.first in pocketKinds }
         if (targets.isEmpty()) return
         val steps = 12

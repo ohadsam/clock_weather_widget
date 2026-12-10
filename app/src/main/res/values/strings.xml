@@ -417,4 +417,13 @@
     <string name="tc_sky">תכלת</string>
     <string name="tc_mint">מנטה</string>
     <string name="tc_rose">ורוד</string>
+    <string name="text_font">גופן הטקסט על הרקע</string>
+    <string name="text_color_each">צבע לכל שורה בנפרד</string>
+    <string name="te_date">שורת התאריך</string>
+    <string name="te_alarm">ההתראה הבאה</string>
+    <string name="te_timers">טיימרים וספירה לאחור</string>
+    <string name="te_world">שעונים בעולם</string>
+    <string name="te_times">זמני שבת וחגים</string>
+    <string name="te_footer">צעדים, זריחה ושקיעה</string>
+    <string name="text_color_reset">אפס צבעים לשורות</string>
 </resources>

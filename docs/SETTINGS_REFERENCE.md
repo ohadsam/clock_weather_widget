@@ -64,6 +64,8 @@ Scope: **W** = affects the home-screen widget, **D** = the in-app dashboard, **S
 | `calmAtNight` | `Boolean` | `false` | No widget animations between sunset and sunrise. |
 | `textColor` | `String` | `auto` | Colour of loose text on the wallpaper: `auto` (theme), `light`, `dark`, `gold`, `sky`, `mint`, `rose`. |
 | `textScalePct` | `Int` | `100` | Size of that text, 70-160 %. Applies to the date line (holidays, Jewish events), alarm, timers, world clocks, Shabbat / fast times and the sun and steps row. |
+| `textFont` | `String` | `default` | Font of loose text on the wallpaper (same ids as `numberFont`). |
+| `elementColors` | `Map<String,String>` | `{}` | Colour per text line (`date`, `alarm`, `timers`, `world`, `times`, `footer`); a missing line follows `textColor`. |
 | `textPlatePct` | `Int` | `0` | Opacity of a soft plate behind that text (0 = none). |
 | `goldenClock` | `Boolean` | `false` | Digital clock: a small analog pocket watch beside the time (wide widgets). |
 | `weeklyBackup` | `Boolean` | `false` | Write ClockWise-backup.txt to Downloads once a week (Android 10+, no permission). |

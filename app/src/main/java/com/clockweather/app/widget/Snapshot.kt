@@ -60,7 +60,11 @@ object Snapshot {
         val seasonDay = Season.effectiveDay(today, local.toLocalTime(), fday?.sunset?.toLocalTime())
         val music = if (!forDashboard && kind.shape(s).showMusic) com.clockweather.app.music.MusicWatcher.now(ctx) else null
         val timesLines = if (effective.showShabbatTimes) com.clockweather.app.data.TimesPlaces.lines(ctx, effective, now, hebrewNow) else emptyList()
-        val withTimers = effective.copy(timesRowActive = timesLines.isNotEmpty(), timerRowActive = lines.isNotEmpty(), musicRowActive = com.clockweather.core.music.MusicBanner.lines(music) != null, paletteId = Appearance.paletteId(effective, seasonDay, night))
+        // rows with nothing to show must not reserve space, or the rows below float far from the weather panel
+        val alarmShown = alarm != null && com.clockweather.core.alarm.AlarmIndicator.visible(alarm, now, effective.alarmShowWithinHours, effective.alarmPackage)
+        val agendaShown = com.clockweather.core.agenda.Agenda.forToday(agenda, now, zone, effective.agendaIncludeAllDay).isNotEmpty()
+        val tightened = if (forDashboard) effective else effective.copy(showAlarm = effective.showAlarm && alarmShown, showAgenda = effective.showAgenda && agendaShown)
+        val withTimers = tightened.copy(timesRowActive = timesLines.isNotEmpty(), timerRowActive = lines.isNotEmpty(), musicRowActive = com.clockweather.core.music.MusicBanner.lines(music) != null, paletteId = Appearance.paletteId(effective, seasonDay, night))
         return RenderState(
             timerLines = lines, timesLines = timesLines,
             settings = withTimers, kind = kind, now = now, zone = zone, hebrew = isHebrew(ctx, s.language), forecast = forecast, extraWeather = extraWeather,

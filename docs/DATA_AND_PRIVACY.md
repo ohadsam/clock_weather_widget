@@ -6,7 +6,7 @@ The promise: **everything stays on the device**; the network is used only for th
 | Permission | Why | Needed for | Without it |
 |---|---|---|---|
 | `INTERNET` | weather, city search, update check, map tiles | weather, places, updates, map | widget shows clock/date and the last cached weather |
-| `ACCESS_COARSE_LOCATION` | optional "my location" place (approximate only) | the "my location" place | pick a city by search or map |
+| `ACCESS_COARSE_LOCATION` | optional "my location" place (approximate only) | the "my location" place (the last position is also kept on the phone only, so times stay right when no fix is available) | pick a city by search or map |
 | `READ_CALENDAR` | today's events (Google Calendar syncs into the device calendar) and the calendar of the Special Events app (birthdays, memorials), read only | events banner / card | no events |
 | `READ_NOW_PLAYING` (custom permission of SoundLikeIt) | read the playing song, next song and play state through SoundLikeIt's read-only provider (media-session token); play/pause/next from the banner | the music bar in the widget | no bar. Never "Notification access": it was removed in 0.6.1 because Google Play Protect blocks side-loaded apps that declare a notification listener, accessibility service or SMS permission (enforced by `RepoHygieneTest`) |
 | `SCHEDULE_EXACT_ALARM` (<= API 32) and `USE_EXACT_ALARM` | the minute tick and the countdown end on the exact moment | clock accuracy, countdown | alarms become inexact (the clock may be late); Settings -> Permissions and Widget status say so |

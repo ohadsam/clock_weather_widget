@@ -61,9 +61,12 @@ object WidgetRenderer {
         val p = Paint(Paint.ANTI_ALIAS_FLAG)
         val use24 = s.use24h
         val ink = pal.panelText
-        /** Text that sits straight on the wallpaper (not inside a panel): the owner's colour choice, and the plate that goes behind it. */
-        val looseInk: Int = when (s.textColor) { "light" -> 0xFFFFFFFF.toInt(); "dark" -> 0xFF14181F.toInt(); "gold" -> 0xFFFFD36B.toInt(); "sky" -> 0xFF8EC9FF.toInt(); "mint" -> 0xFF9BE8B5.toInt(); "rose" -> 0xFFFFA8C5.toInt(); else -> pal.panelText }
-        val plateColor: Int = when (s.textColor) { "light", "gold", "sky", "mint", "rose" -> 0xFF000000.toInt(); "dark" -> 0xFFFFFFFF.toInt(); else -> pal.panel }
+        /** Text that sits straight on the wallpaper (not inside a panel): the owner's colour choice (global, or per line), and the plate that goes behind it. */
+        fun colorId(element: String) = s.elementColors[element] ?: s.textColor
+        fun looseInk(element: String): Int = when (colorId(element)) { "light" -> 0xFFFFFFFF.toInt(); "dark" -> 0xFF14181F.toInt(); "gold" -> 0xFFFFD36B.toInt(); "sky" -> 0xFF8EC9FF.toInt(); "mint" -> 0xFF9BE8B5.toInt(); "rose" -> 0xFFFFA8C5.toInt(); else -> pal.panelText }
+        fun plateColor(element: String): Int = when (colorId(element)) { "light", "gold", "sky", "mint", "rose" -> 0xFF000000.toInt(); "dark" -> 0xFFFFFFFF.toInt(); else -> pal.panel }
+        /** The owner's font family for those lines (null = the default one). */
+        fun textTypeface(bold: Boolean): Typeface? = com.clockweather.core.widget.NumberFont.byId(s.textFont).family?.let { Typeface.create(it, if (bold) Typeface.BOLD else Typeface.NORMAL) }
 
         fun dp(v: Float) = v * d
 
@@ -131,12 +134,12 @@ object WidgetRenderer {
                     val tf = numberTypeface(Typeface.create("sans-serif-thin", Typeface.NORMAL))
                     if (!(s.goldenClock && r.width() >= r.height() * 1.05f)) drawBigText(r, timeText(), tf)
                     else {
-                        // a small gold pocket watch (hands live, lid open) beside the big digital time, at the end side
-                        val side = minOf(r.height(), r.width() * 0.34f)
+                        // a small decorative gold pocket watch (open, lid animates on the hour) beside the big digital time, at the end side
+                        val side = minOf(r.height() * 0.34f, r.width() * 0.16f).coerceAtLeast(dp(28f))
                         val watch = if (rtl) RectF(r.left, r.centerY() - side / 2f, r.left + side, r.centerY() + side / 2f) else RectF(r.right - side, r.centerY() - side / 2f, r.right, r.centerY() + side / 2f)
                         val time = if (rtl) RectF(watch.right, r.top, r.right, r.bottom) else RectF(r.left, r.top, watch.left, r.bottom)
                         drawBigText(time, timeText(), tf)
-                        drawPocketWatch(watch, forceOpen = true)
+                        drawPocketWatch(watch)
                     }
                 }
                 ClockStyle.MINIMAL -> drawBigText(RectF(r.left, r.top, r.right, r.top + r.height() * 0.7f), timeText(), numberTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL)))
@@ -348,21 +351,21 @@ object WidgetRenderer {
         }
 
         /** A text line on the wallpaper: chosen colour, plus (if asked) a soft rounded plate behind just the text so it reads on any wallpaper. */
-        fun loose(text: String, box: RectF, baseSizeDp: Float, bold: Boolean = false, align: Paint.Align = Paint.Align.CENTER) {
+        fun loose(element: String, text: String, box: RectF, baseSizeDp: Float, bold: Boolean = false, align: Paint.Align = Paint.Align.CENTER) {
             if (text.isEmpty()) return
             // the owner's size choice, but never taller than the row it sits in
             val sizeDp = (baseSizeDp * s.textScalePct / 100f).coerceAtMost(maxOf(baseSizeDp, box.height() / d / 1.5f))
             if (s.textPlatePct > 0) {
                 p.reset(); p.isAntiAlias = true
-                p.typeface = Typeface.create("sans-serif", if (bold) Typeface.BOLD else Typeface.NORMAL); p.textSize = dp(sizeDp)
+                p.typeface = textTypeface(bold) ?: Typeface.create("sans-serif", if (bold) Typeface.BOLD else Typeface.NORMAL); p.textSize = dp(sizeDp)
                 val w = (p.measureText(text) + dp(22f)).coerceAtMost(box.width())
                 val h = minOf(box.height(), dp(sizeDp) * 2f)
                 val left = when (align) { Paint.Align.LEFT -> box.left; Paint.Align.RIGHT -> box.right - w; else -> box.centerX() - w / 2f }
                 val plate = RectF(left, box.centerY() - h / 2f, left + w, box.centerY() + h / 2f)
-                p.color = withAlpha(plateColor, s.textPlatePct)
+                p.color = withAlpha(plateColor(element), s.textPlatePct)
                 c.drawRoundRect(plate, h / 2f, h / 2f, p)
             }
-            fitText(text, box, looseInk, sizeDp, bold, align, shadow = s.textColor != "dark" && s.textPlatePct == 0)
+            fitText(text, box, looseInk(element), sizeDp, bold, align, shadow = colorId(element) != "dark" && s.textPlatePct == 0, tf = textTypeface(bold))
         }
 
         fun startAlign() = if (rtl) Paint.Align.RIGHT else Paint.Align.LEFT
@@ -391,7 +394,7 @@ object WidgetRenderer {
             val next = if (holiday == null && s.showJewishEvents) com.clockweather.core.hebrew.JewishEvents.upcoming(local.toLocalDate(), s.inIsrael, s.jewishEventsDays, 1).firstOrNull() else null
             val line = (parts + todays.map { it.name(st.hebrew) } + listOfNotNull(next?.let { com.clockweather.core.hebrew.JewishEvents.line(it, st.hebrew) })).joinToString("  ·  ")
             val badge = todays.firstNotNullOfOrNull { h -> HolidayBadge.drawableKey(h.id)?.let { ArtCache.get(ctx, "hol_$it") } }
-            if (badge == null) { loose(line, box, 12f); return }
+            if (badge == null) { loose("date", line, box, 12f); return }
             // the holiday badge sits at the start of the line; the text fits in the remaining width
             val side = minOf(box.height(), dp(22f)); val gap = dp(6f)
             val textW = p.also { it.reset(); it.textSize = dp(12f) }.measureText(line).coerceAtMost(box.width() - side - gap)
@@ -402,7 +405,7 @@ object WidgetRenderer {
             p.reset(); p.isAntiAlias = true; p.isFilterBitmap = true
             c.drawBitmap(badge, null, badgeRect, p)
             val textBox = if (rtl) RectF(left, box.top, left + total - side - gap, box.bottom) else RectF(left + side + gap, box.top, left + total, box.bottom)
-            loose(line, textBox, 12f, align = startAlign())
+            loose("date", line, textBox, 12f, align = startAlign())
         }
 
         /** Two or three saved places side by side: name, small illustration, temperature, high/low (and a short tomorrow line). */
@@ -483,12 +486,12 @@ object WidgetRenderer {
             val a = st.nextAlarm
             if (!AlarmIndicator.visible(a, st.now, s.alarmShowWithinHours, s.alarmPackage) || a == null) return
             val label = "⏰ " + AlarmIndicator.label(a, st.now, st.zone, use24, st.hebrew)
-            loose(label, RectF(r.left, r.top, r.right, r.bottom), 12f, bold = true)
+            loose("alarm", label, RectF(r.left, r.top, r.right, r.bottom), 12f, bold = true)
         }
 
         /** One quiet row: stopwatch and/or countdown. The widget redraws once a minute, so only minutes are shown. */
         fun drawTimers(r: RectF) {
-            if (st.timerLines.isNotEmpty()) loose(st.timerLines.joinToString("    "), RectF(r.left, r.top, r.right, r.bottom), 12f, bold = true)
+            if (st.timerLines.isNotEmpty()) loose("timers", st.timerLines.joinToString("    "), RectF(r.left, r.top, r.right, r.bottom), 12f, bold = true)
         }
 
         fun drawAgenda(r: RectF) {
@@ -602,20 +605,25 @@ object WidgetRenderer {
             val next = f.hours.filter { !it.time.isBefore(nowLocal.plusHours(1)) }.take(6)
             if (next.isEmpty()) return
             pill(r)
+            // compact: small icon, then hour above temperature; a thin rain bar sits on the bottom edge
             val cell = r.width() / next.size
             next.forEachIndexed { i, h ->
                 val x = if (rtl) r.right - (i + 1) * cell else r.left + i * cell
                 val box = RectF(x, r.top, x + cell, r.bottom)
-                val rowH = box.height() / 3.4f
-                fitText(DateTimeFormatter.ofPattern(if (use24) "HH" else "ha", Locale.ENGLISH).format(h.time), RectF(box.left, box.top, box.right, box.top + rowH), withAlpha(ink, 80), 10f)
-                val side = minOf(rowH * 1.2f, cell * 0.7f)
-                WeatherArt.draw(ctx, c, h.sky, h.isDay, RectF(box.centerX() - side / 2f, box.top + rowH, box.centerX() + side / 2f, box.top + rowH + side), 0L)
-                fitText(TempFormat.short(h.tempC, s.fahrenheit), RectF(box.left, box.top + rowH + side, box.right, box.bottom - dp(4f)), ink, 11.5f, bold = true)
+                val icon = minOf(box.height() - dp(6f), cell * 0.4f, dp(18f))
+                val iconBox = if (rtl) RectF(box.right - dp(3f) - icon, box.centerY() - icon / 2f, box.right - dp(3f), box.centerY() + icon / 2f)
+                              else RectF(box.left + dp(3f), box.centerY() - icon / 2f, box.left + dp(3f) + icon, box.centerY() + icon / 2f)
+                WeatherArt.draw(ctx, c, h.sky, h.isDay, iconBox, 0L)
+                val tx = if (rtl) RectF(box.left, box.top, iconBox.left - dp(1f), box.bottom) else RectF(iconBox.right + dp(1f), box.top, box.right, box.bottom)
+                val half = (tx.height() - dp(3f)) / 2f
+                fitText(DateTimeFormatter.ofPattern(if (use24) "HH" else "ha", Locale.ENGLISH).format(h.time), RectF(tx.left, tx.top + dp(1f), tx.right, tx.top + dp(1f) + half), withAlpha(ink, 80), 8.5f)
+                fitText(TempFormat.short(h.tempC, s.fahrenheit), RectF(tx.left, tx.top + dp(1f) + half, tx.right, tx.bottom - dp(2f)), ink, 10.5f, bold = true)
                 val pct = (h.rainChancePct ?: 0).coerceIn(0, 100)
                 if (pct > 0) {
-                    val barW = (cell * 0.7f) * pct / 100f
+                    val full = cell * 0.7f
+                    val x0 = box.centerX() - full / 2f
                     p.reset(); p.isAntiAlias = true; p.color = 0xFF4FC3F7.toInt()
-                    c.drawRoundRect(RectF(box.centerX() - cell * 0.35f, box.bottom - dp(3f), box.centerX() - cell * 0.35f + barW, box.bottom - dp(1f)), dp(1f), dp(1f), p)
+                    c.drawRoundRect(RectF(x0, box.bottom - dp(2.5f), x0 + full * pct / 100f, box.bottom - dp(0.5f)), dp(1f), dp(1f), p)
                 }
             }
         }
@@ -625,7 +633,7 @@ object WidgetRenderer {
             val ls = st.timesLines.take(3)
             if (ls.isEmpty()) return
             val rowH = r.height() / ls.size
-            ls.forEachIndexed { i, text -> loose(text, RectF(r.left, r.top + i * rowH, r.right, r.top + (i + 1) * rowH), if (ls.size > 1) 10.5f else 11.5f, bold = true) }
+            ls.forEachIndexed { i, text -> loose("times", text, RectF(r.left, r.top + i * rowH, r.right, r.top + (i + 1) * rowH), if (ls.size > 1) 10.5f else 11.5f, bold = true) }
         }
 
         fun drawWorld(r: RectF) {
@@ -636,7 +644,7 @@ object WidgetRenderer {
             lines.forEachIndexed { i, ln ->
                 val shift = WorldClock.shiftText(ln.dayShift, st.hebrew)
                 val txt = "${ln.label} ${ln.time}" + if (shift.isNotEmpty()) " ($shift)" else ""
-                loose(txt, RectF(r.left + i * cell, r.top, r.left + (i + 1) * cell, r.bottom), 11.5f)
+                loose("world", txt, RectF(r.left + i * cell, r.top, r.left + (i + 1) * cell, r.bottom), 11.5f)
             }
         }
 
@@ -657,7 +665,7 @@ object WidgetRenderer {
                 }
             }
             if (s.showSteps && st.steps != null) parts += "👣 ${"%,d".format(st.steps)}"
-            if (parts.isNotEmpty()) loose(parts.joinToString("    "), r, 11.5f)
+            if (parts.isNotEmpty()) loose("footer", parts.joinToString("    "), r, 11.5f)
         }
 
         fun withAlpha(color: Int, pct: Int): Int = (color and 0x00FFFFFF) or ((pct.coerceIn(0, 100) * 255 / 100) shl 24)

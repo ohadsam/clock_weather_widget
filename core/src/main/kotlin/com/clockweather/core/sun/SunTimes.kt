@@ -30,7 +30,11 @@ object SunTimes {
     fun morningAtDepression(date: LocalDate, latitude: Double, longitude: Double, zone: ZoneId, degreesBelowHorizon: Double): LocalTime? =
         event(date, latitude, longitude, zone, rising = true, zenith = 90.0 + degreesBelowHorizon)
 
+    /** Exactly 0,0 is the placeholder of a "my location" place that has no position yet: show nothing rather than equator times. */
+    fun unknownPlace(lat: Double, lon: Double) = lat == 0.0 && lon == 0.0
+
     private fun event(date: LocalDate, lat: Double, lon: Double, zone: ZoneId, rising: Boolean, zenith: Double = 90.833): LocalTime? {
+        if (unknownPlace(lat, lon)) return null
         val noon = date.atTime(12, 0).atZone(zone)
         val offsetHours = noon.offset.totalSeconds / 3600.0
         val dayOfYear = date.dayOfYear

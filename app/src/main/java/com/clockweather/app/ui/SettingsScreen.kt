@@ -92,6 +92,14 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onBack
             SliderRow(stringResource(R.string.text_size), s.textScalePct, 70..160, "${s.textScalePct}%") { onChange(s.copy(textScalePct = it)) }
             Text(stringResource(R.string.text_color), style = MaterialTheme.typography.titleSmall)
             ChipRow(WidgetSettings.TEXT_COLORS.map { it to stringResource(when (it) { "light" -> R.string.tc_light; "dark" -> R.string.tc_dark; "gold" -> R.string.tc_gold; "sky" -> R.string.tc_sky; "mint" -> R.string.tc_mint; "rose" -> R.string.tc_rose; else -> R.string.tc_auto }) }, { it == s.textColor }, { onChange(s.copy(textColor = it)) })
+            Text(stringResource(R.string.text_font), style = MaterialTheme.typography.titleSmall)
+            ChipRow(com.clockweather.core.widget.NumberFont.values().map { it to (if (hebrew) it.he else it.en) }, { it.id == s.textFont }, { onChange(s.copy(textFont = it.id)) })
+            Text(stringResource(R.string.text_color_each), style = MaterialTheme.typography.titleSmall)
+            for (el in WidgetSettings.TEXT_ELEMENTS) {
+                Text(stringResource(when (el) { "date" -> R.string.te_date; "alarm" -> R.string.te_alarm; "timers" -> R.string.te_timers; "world" -> R.string.te_world; "times" -> R.string.te_times; else -> R.string.te_footer }), style = MaterialTheme.typography.bodySmall)
+                ChipRow(WidgetSettings.TEXT_COLORS.map { it to stringResource(when (it) { "light" -> R.string.tc_light; "dark" -> R.string.tc_dark; "gold" -> R.string.tc_gold; "sky" -> R.string.tc_sky; "mint" -> R.string.tc_mint; "rose" -> R.string.tc_rose; else -> R.string.tc_auto }) }, { it == (s.elementColors[el] ?: s.textColor) }, { onChange(s.copy(elementColors = s.elementColors + (el to it))) })
+            }
+            if (s.elementColors.isNotEmpty()) androidx.compose.material3.TextButton(onClick = { onChange(s.copy(elementColors = emptyMap())) }) { Text(stringResource(R.string.text_color_reset)) }
             SliderRow(stringResource(R.string.text_plate), s.textPlatePct, 0..100, "${s.textPlatePct}%") { onChange(s.copy(textPlatePct = it)) }
             Text(stringResource(R.string.text_plate_hint), style = MaterialTheme.typography.bodySmall)
             SwitchRow(stringResource(R.string.golden_clock), s.goldenClock) { onChange(s.copy(goldenClock = it)) }

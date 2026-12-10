@@ -30,7 +30,7 @@ object WidgetLayout {
         Section.FOOTER -> 22
         Section.MUSIC_BANNER -> 30
         Section.STRIP -> 0
-        Section.HOURLY -> 46
+        Section.HOURLY -> 28
         Section.TIMES -> 22
     }
 
