@@ -439,4 +439,8 @@
     <string name="search_screen_bedside">Bedside clock</string>
     <string name="bg_gradient">Widget background gradient</string>
     <string name="bg_gradient_none">None (flat colour)</string>
+    <string name="parking_status_missing">FindMyCar is not installed, so there are no parkings to show.</string>
+    <string name="parking_status_permission">FindMyCar is installed but the permission is not granted: allow it in Settings › Permissions.</string>
+    <string name="parking_status_none">FindMyCar is connected, but no parking is active right now (the row appears only when there is one).</string>
+    <string name="parking_status_ok">FindMyCar is connected: %1$d active parkings; the row shows in the widget when there is room.</string>
 </resources>

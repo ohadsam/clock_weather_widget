@@ -32,7 +32,7 @@ object WidgetLayout {
         Section.STRIP -> 0
         Section.HOURLY -> 28
         Section.TIMES -> 22
-        Section.PARKING -> 30
+        Section.PARKING -> 26
     }
 
     fun plan(widthDp: Int, heightDp: Int, settings: WidgetSettings, kind: WidgetKind = WidgetKind.CLASSIC): LayoutPlan {
@@ -42,12 +42,12 @@ object WidgetLayout {
         val s = kind.shape(settings)
         val wanted = buildList {
             if (s.showWeather) add(Section.WEATHER_PANEL)
+            if (s.showParking && s.parkingRowActive) add(Section.PARKING) // an active parking is what the owner wants to see: it is placed right after the weather panel
             if (s.showWeather && s.showHourly && w >= MIN_WIDTH_FOR_HOURLY) add(Section.HOURLY)
             if (s.showGregorianDate || s.showHebrewDate || s.showHolidays) add(Section.DATE_LINE)
             if (s.showAlarm) add(Section.ALARM_CHIP)
             if (s.timerRowActive) add(Section.TIMERS)
             if (s.showAgenda) add(Section.AGENDA_BANNER)
-            if (s.showParking && s.parkingRowActive) add(Section.PARKING) // an active parking is news: it ranks before the world clocks and footer
             if (s.showWorldClocks && s.worldClocks.isNotEmpty()) add(Section.WORLD_CLOCKS)
             if (s.showSteps || s.showSunTimes) add(Section.FOOTER)
             // after the footer in priority: the steps and sun-time row (which the owner asked for first) must never be pushed out by the times row

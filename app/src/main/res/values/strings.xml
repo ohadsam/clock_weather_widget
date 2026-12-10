@@ -439,4 +439,8 @@
     <string name="search_screen_bedside">מצב שעון שולחן</string>
     <string name="bg_gradient">מעבר צבעים ברקע הווידג\'ט</string>
     <string name="bg_gradient_none">ללא (צבע אחיד)</string>
+    <string name="parking_status_missing">FindMyCar לא מותקנת במכשיר, ולכן אין חניות להציג.</string>
+    <string name="parking_status_permission">FindMyCar מותקנת אבל ההרשאה לא ניתנה: אשר אותה בהגדרות › הרשאות.</string>
+    <string name="parking_status_none">FindMyCar מחוברת, אבל כרגע אין חנייה פעילה (השורה מופיעה רק כשיש).</string>
+    <string name="parking_status_ok">FindMyCar מחוברת: %1$d חניות פעילות, והשורה תופיע בווידג\'ט אם יש בו מקום.</string>
 </resources>

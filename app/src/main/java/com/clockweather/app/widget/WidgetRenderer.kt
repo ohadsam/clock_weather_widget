@@ -168,7 +168,10 @@ object WidgetRenderer {
             val maxW = r.width() * 0.96f
             if (p.measureText(text) > maxW) { size *= maxW / p.measureText(text); p.textSize = size }
             val fm = p.fontMetrics
+            // the palette colours the digits too: a vertical fade from its accent to its light text colour (so every look is visible on a bare wallpaper)
+            p.shader = LinearGradient(0f, r.top, 0f, r.bottom, mix(pal.accent, pal.panelText, 0.25f), mix(pal.accent, pal.panelText, 0.8f), Shader.TileMode.CLAMP)
             c.drawText(text, r.centerX(), r.centerY() - (fm.ascent + fm.descent) / 2f, p)
+            p.shader = null
         }
 
         fun drawFlip(r: RectF) {
@@ -378,7 +381,10 @@ object WidgetRenderer {
 
         fun pill(r: RectF, alphaPct: Int = s.panelAlphaPct) {
             p.reset(); p.isAntiAlias = true; p.color = withAlpha(pal.panel, alphaPct)
+            // panels carry a soft diagonal tint of the palette accent
+            p.shader = LinearGradient(r.left, r.top, r.right, r.bottom, withAlpha(pal.panel, alphaPct), withAlpha(mix(pal.panel, pal.accent, 0.35f), alphaPct), Shader.TileMode.CLAMP)
             c.drawRoundRect(r, r.height() / 2f, r.height() / 2f, p)
+            p.shader = null
         }
 
         // ---------- sections ----------
@@ -688,6 +694,10 @@ object WidgetRenderer {
             if (parts.isNotEmpty()) loose("footer", parts.joinToString("    "), r, 11.5f)
         }
 
+        fun mix(a: Int, b: Int, t: Float): Int {
+            fun ch(shift: Int) = (((a shr shift) and 0xFF) * (1f - t) + ((b shr shift) and 0xFF) * t).toInt().coerceIn(0, 255)
+            return (0xFF shl 24) or (ch(16) shl 16) or (ch(8) shl 8) or ch(0)
+        }
         fun withAlpha(color: Int, pct: Int): Int = (color and 0x00FFFFFF) or ((pct.coerceIn(0, 100) * 255 / 100) shl 24)
     }
 }

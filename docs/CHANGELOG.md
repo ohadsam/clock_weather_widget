@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.1
+- FIX: choosing a colour look changed almost nothing on a bare wallpaper (the digital / minimal clock and the date text always used the palette's near-white text colour). The big digits now fade from the palette accent to its light colour, and the rounded panels carry a soft diagonal tint of the accent, so every look is visible in the widget and the preview.
+- FIX: the parked-vehicles row is placed right after the weather panel (before date, alarm and agenda) and is 26 dp tall, so small widgets no longer drop it for lack of room.
+- NEW: under the parking switch in Settings a line says why the row is or is not there (FindMyCar missing, permission not granted, no active parking, or N active parkings).
+
 ## 0.16.0
 - FIX: the parked-vehicles widget row was off by default, so it never appeared; it is now on by default (it still shows only while FindMyCar reports an active parking and the permission is granted) and ranks before the world clocks and footer when space is short.
 - NEW: global search (magnifier on the home and settings screens): finds every setting, settings section, dashboard card and main screen in Hebrew or English (niqqud- and case-insensitive); a result opens Settings with that section expanded and scrolled into view. A hygiene test fails when a settings row is missing from the index (`SearchIndex.LABELS`).

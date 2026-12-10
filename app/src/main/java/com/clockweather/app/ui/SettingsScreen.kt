@@ -236,6 +236,23 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onSear
             Text(stringResource(R.string.calm_at_night_hint), style = MaterialTheme.typography.bodySmall)
             SliderRow(stringResource(R.string.steps_goal), s.stepsDailyGoal / 500, 2..60, "%,d".format(s.stepsDailyGoal)) { onChange(s.copy(stepsDailyGoal = it * 500)) }
             SwitchRow(stringResource(R.string.show_parking_row), s.showParking) { onChange(s.copy(showParking = it)) }
+            // says exactly why the row is (not) there: the app, its permission, or no active parking
+            val parkingState by androidx.compose.runtime.produceState(-3, s.showParking) {
+                value = withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    when {
+                        !com.clockweather.app.data.FindMyCarSource.installed(ctx) -> -2
+                        !com.clockweather.app.data.FindMyCarSource.granted(ctx) -> -1
+                        else -> com.clockweather.app.data.FindMyCarSource.parked(ctx).size
+                    }
+                }
+            }
+            Text(when {
+                parkingState == -3 -> ""
+                parkingState == -2 -> stringResource(R.string.parking_status_missing)
+                parkingState == -1 -> stringResource(R.string.parking_status_permission)
+                parkingState == 0 -> stringResource(R.string.parking_status_none)
+                else -> stringResource(R.string.parking_status_ok, parkingState)
+            }, style = MaterialTheme.typography.bodySmall)
             SwitchRow(stringResource(R.string.show_hourly), s.showHourly) { onChange(s.copy(showHourly = it)) }
             SwitchRow(stringResource(R.string.show_tomorrow), s.showTomorrow) { onChange(s.copy(showTomorrow = it)) }
             SliderRow(stringResource(R.string.rain_threshold), s.rainLikelyFromPct, 10..90, "${s.rainLikelyFromPct}%") { onChange(s.copy(rainLikelyFromPct = it)) }
