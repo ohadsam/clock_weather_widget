@@ -1,5 +1,11 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.14.0 (2026-12-10, owner bug list)
+- Fixed: footer (steps + sun times) pushed out by the new times row; Rosh Chodesh hidden by Hanukkah; Jerusalem candles 40 min; weather opens on today; pocket watch beside digital; FindMyCar permission help; midnight phantom alarm hidden; places hint; text size/colours.
+- STILL UNKNOWN: which app registers the phantom alarm (only a 00:00 one is hidden). Ask the owner to read the Settings -> Alarm diagnostic row and tell which app it names, then use "ignore this app".
+- FindMyCar permission: needs FindMyCar >= 1.62 installed; Android decides whether to show the question (custom dangerous permission): not verifiable here.
+- Needs a phone: all of it.
+
 ## Release check 0.13.x (2026-12-09)
 - Done: Shabbat/fast times for several places (`ShabbatTimes`, `timesPlaceIds`), Wear tile with times/alarm/parking, round 9 art, themes, hourly row, steps ring. Review found and fixed: no times row on Friday night.
 - Computation is approximate (sunset minus 18 min, nightfall 8.5 degrees, dawn 16.1 degrees): compare with a trusted calendar before the owner relies on it; Jerusalem's own custom (40 min) is not set.
