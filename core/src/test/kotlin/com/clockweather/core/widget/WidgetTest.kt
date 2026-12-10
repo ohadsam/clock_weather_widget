@@ -17,7 +17,7 @@ class WidgetTest {
         val medium = WidgetLayout.plan(260, 150, full)
         assertTrue(Section.WEATHER_PANEL in medium)
         val large = WidgetLayout.plan(320, 360, full.copy(timerRowActive = true))
-        assertTrue(large.sections.containsAll(Section.values().filter { it != Section.STRIP && it != Section.HOURLY && it != Section.TIMES && it != Section.MUSIC_BANNER }))
+        assertTrue(large.sections.containsAll(Section.values().filter { it != Section.STRIP && it != Section.HOURLY && it != Section.TIMES && it != Section.PARKING && it != Section.MUSIC_BANNER }))
         assertFalse(Section.TIMERS in WidgetLayout.plan(320, 360, full)) // no row unless a timer is active
         assertTrue(large.clockHeightDp >= 360 * 0.42f)
         assertEquals(Section.CLOCK, large.sections.first())
@@ -141,5 +141,12 @@ class MusicSectionTest {
             val with = WidgetLayout.plan(320, h, s)
             if (Section.FOOTER in without) assertTrue(Section.FOOTER in with, "footer lost at height $h")
         }
+    }
+
+    @Test fun parkingRowOnlyWhenAskedForAndActive() {
+        val s = WidgetSettings(showParking = true)
+        assertFalse(Section.PARKING in WidgetLayout.plan(320, 360, s))
+        assertTrue(Section.PARKING in WidgetLayout.plan(320, 360, s.copy(parkingRowActive = true)))
+        assertFalse(Section.PARKING in WidgetLayout.plan(320, 360, WidgetSettings(parkingRowActive = true)))
     }
 }

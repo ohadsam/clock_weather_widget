@@ -426,4 +426,5 @@
     <string name="te_times">זמני שבת וחגים</string>
     <string name="te_footer">צעדים, זריחה ושקיעה</string>
     <string name="text_color_reset">אפס צבעים לשורות</string>
+    <string name="show_parking_row">שורת החניות הפעילות בווידג'ט (מ-FindMyCar)</string>
 </resources>

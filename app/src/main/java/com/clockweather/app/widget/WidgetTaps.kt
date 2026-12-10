@@ -22,6 +22,7 @@ object WidgetTaps {
             TapTarget.ALARM -> ClockWidgetProvider.open(ctx, "openalarm", code)
             TapTarget.WORLD, TapTarget.TIMERS -> ClockWidgetProvider.open(ctx, "home", code)
             TapTarget.MUSIC -> ctx.packageManager.getLaunchIntentForPackage(com.clockweather.core.music.MusicBanner.OS_MUSIC_PACKAGE)?.let { activity(ctx, it, code) } ?: ClockWidgetProvider.open(ctx, "home", code)
+            TapTarget.PARKING -> com.clockweather.app.data.FindMyCarSource.launchIntent(ctx)?.let { activity(ctx, it, code) } ?: ClockWidgetProvider.open(ctx, "home", code)
             TapTarget.SUN_STEPS -> ClockWidgetProvider.open(ctx, "detail:sun", code)
         }
     }

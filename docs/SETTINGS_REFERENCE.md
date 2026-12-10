@@ -72,6 +72,8 @@ Scope: **W** = affects the home-screen widget, **D** = the in-app dashboard, **S
 | `parkedReminderHours` | `Int` | `0` | Notify once when a FindMyCar vehicle has been parked this many hours; 0 = off. |
 | `showHourly` | `Boolean` | `false` | Large widgets: a row with the next six hours (icon, temperature, rain-chance bar) under the weather panel. |
 | `stepsDailyGoal` | `Int` | `8000` | Daily step goal (1,000-30,000) for the weekly ring and the streak on the steps card. |
+| `showParking` | `Boolean` | `false` | A widget row with the vehicles parked right now, from FindMyCar (needs its permission); tap opens FindMyCar. |
+| `parkingRowActive` | `Boolean` | `false` | DERIVED, never stored: the app sets it while FindMyCar reports an active parking, so the layout reserves the row. |
 | `timesRowActive` | `Boolean` | `false` | DERIVED, never stored by the user: the app sets it while Shabbat / fast times apply so the layout reserves the row. |
 | `showShabbatTimes` | `Boolean` | `true` | Widget row (and sun card): candle lighting and end of Shabbat / holiday from Wednesday, fast start and end. |
 | `timesPlaceIds` | `List<String>` | `emptyList()` | Saved places (max 3) whose times are shown; empty = the active place. |

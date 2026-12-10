@@ -426,4 +426,5 @@
     <string name="te_times">Shabbat and holiday times</string>
     <string name="te_footer">Steps, sunrise and sunset</string>
     <string name="text_color_reset">Reset line colours</string>
+    <string name="show_parking_row">Active parkings row in the widget (from FindMyCar)</string>
 </resources>

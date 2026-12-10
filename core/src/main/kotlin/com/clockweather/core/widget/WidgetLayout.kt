@@ -1,7 +1,7 @@
 package com.clockweather.core.widget
 
 /** The pieces a widget can show, in priority order (the first ones survive when the widget is small). */
-enum class Section { CLOCK, WEATHER_PANEL, DATE_LINE, ALARM_CHIP, TIMERS, AGENDA_BANNER, WORLD_CLOCKS, FOOTER, MUSIC_BANNER, STRIP, HOURLY, TIMES }
+enum class Section { CLOCK, WEATHER_PANEL, DATE_LINE, ALARM_CHIP, TIMERS, AGENDA_BANNER, WORLD_CLOCKS, FOOTER, MUSIC_BANNER, STRIP, HOURLY, TIMES, PARKING }
 
 /** [clockHeightDp] is the height of the flexible section [flex] (the clock, or when the clock is hidden the first remaining section). */
 data class LayoutPlan(val sections: List<Section>, val clockHeightDp: Int, val widthDp: Int, val heightDp: Int, val flex: Section = Section.CLOCK) {
@@ -32,6 +32,7 @@ object WidgetLayout {
         Section.STRIP -> 0
         Section.HOURLY -> 28
         Section.TIMES -> 22
+        Section.PARKING -> 30
     }
 
     fun plan(widthDp: Int, heightDp: Int, settings: WidgetSettings, kind: WidgetKind = WidgetKind.CLASSIC): LayoutPlan {
@@ -50,6 +51,7 @@ object WidgetLayout {
             if (s.showSteps || s.showSunTimes) add(Section.FOOTER)
             // after the footer in priority: the steps and sun-time row (which the owner asked for first) must never be pushed out by the times row
             if (s.showShabbatTimes && s.timesRowActive) add(Section.TIMES)
+            if (s.showParking && s.parkingRowActive) add(Section.PARKING)
             if (s.showMusic && s.musicRowActive) add(Section.MUSIC_BANNER) // last = always the bottom row (its buttons sit at a fixed place)
         }
         if (!s.showClock) return planWithoutClock(w, h, wanted)
@@ -62,12 +64,12 @@ object WidgetLayout {
             if ((h - used - c) >= h * MIN_CLOCK_SHARE && (h - used - c) >= 56) { chosen += sec; used += c }
         }
         // Keep the visual order stable: clock, date, weather panel, alarm, agenda, world clocks, footer.
-        val order = listOf(Section.CLOCK, Section.DATE_LINE, Section.WEATHER_PANEL, Section.HOURLY, Section.ALARM_CHIP, Section.TIMERS, Section.AGENDA_BANNER, Section.WORLD_CLOCKS, Section.TIMES, Section.FOOTER, Section.MUSIC_BANNER)
+        val order = listOf(Section.CLOCK, Section.DATE_LINE, Section.WEATHER_PANEL, Section.HOURLY, Section.ALARM_CHIP, Section.TIMERS, Section.AGENDA_BANNER, Section.WORLD_CLOCKS, Section.TIMES, Section.FOOTER, Section.PARKING, Section.MUSIC_BANNER)
         return LayoutPlan(chosen.sortedBy { order.indexOf(it) }, h - used, w, h)
     }
 
-    private val FLEX_ORDER = listOf(Section.WEATHER_PANEL, Section.HOURLY, Section.AGENDA_BANNER, Section.WORLD_CLOCKS, Section.DATE_LINE, Section.ALARM_CHIP, Section.TIMERS, Section.FOOTER, Section.MUSIC_BANNER)
-    private val STACK_ORDER = listOf(Section.DATE_LINE, Section.WEATHER_PANEL, Section.HOURLY, Section.ALARM_CHIP, Section.TIMERS, Section.AGENDA_BANNER, Section.WORLD_CLOCKS, Section.TIMES, Section.FOOTER, Section.MUSIC_BANNER)
+    private val FLEX_ORDER = listOf(Section.WEATHER_PANEL, Section.HOURLY, Section.AGENDA_BANNER, Section.WORLD_CLOCKS, Section.DATE_LINE, Section.ALARM_CHIP, Section.TIMERS, Section.FOOTER, Section.PARKING, Section.MUSIC_BANNER)
+    private val STACK_ORDER = listOf(Section.DATE_LINE, Section.WEATHER_PANEL, Section.HOURLY, Section.ALARM_CHIP, Section.TIMERS, Section.AGENDA_BANNER, Section.WORLD_CLOCKS, Section.TIMES, Section.FOOTER, Section.PARKING, Section.MUSIC_BANNER)
 
     /** Widgets without a clock (weather / agenda types): the first wanted section grows to fill what is left. */
     private fun planWithoutClock(w: Int, h: Int, wanted: List<Section>): LayoutPlan {

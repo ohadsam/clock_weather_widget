@@ -64,16 +64,28 @@ object Snapshot {
         val alarmShown = alarm != null && com.clockweather.core.alarm.AlarmIndicator.visible(alarm, now, effective.alarmShowWithinHours, effective.alarmPackage)
         val agendaShown = com.clockweather.core.agenda.Agenda.forToday(agenda, now, zone, effective.agendaIncludeAllDay).isNotEmpty()
         val tightened = if (forDashboard) effective else effective.copy(showAlarm = effective.showAlarm && alarmShown, showAgenda = effective.showAgenda && agendaShown)
-        val withTimers = tightened.copy(timesRowActive = timesLines.isNotEmpty(), timerRowActive = lines.isNotEmpty(), musicRowActive = com.clockweather.core.music.MusicBanner.lines(music) != null, paletteId = Appearance.paletteId(effective, seasonDay, night))
+        val parked = if (!forDashboard && kind.shape(s).showParking) parkedVehicles(ctx, now) else emptyList()
+        val withTimers = tightened.copy(parkingRowActive = parked.isNotEmpty(), timesRowActive = timesLines.isNotEmpty(), timerRowActive = lines.isNotEmpty(), musicRowActive = com.clockweather.core.music.MusicBanner.lines(music) != null, paletteId = Appearance.paletteId(effective, seasonDay, night))
         return RenderState(
             timerLines = lines, timesLines = timesLines,
             settings = withTimers, kind = kind, now = now, zone = zone, hebrew = isHebrew(ctx, s.language), forecast = forecast, extraWeather = extraWeather,
-            nextAlarm = alarm, agenda = agenda, steps = steps, music = music,
+            nextAlarm = alarm, agenda = agenda, steps = steps, music = music, parked = parked,
             flipFrom = flipFrom, flipProgress = progress, animMs = animMs, lidOpen = lidOpen,
         )
     }
 
     @Synchronized
+    private var parkedAt = 0L
+    private var parkedCache: List<com.clockweather.core.parking.ParkedVehicle> = emptyList()
+    /** The provider call is a cross-app query, so it is cached for two minutes. */
+    private fun parkedVehicles(ctx: Context, now: Instant): List<com.clockweather.core.parking.ParkedVehicle> {
+        if (now.toEpochMilli() - parkedAt > 2 * 60_000L) {
+            parkedCache = com.clockweather.app.data.FindMyCarSource.parked(ctx)
+            parkedAt = now.toEpochMilli()
+        }
+        return parkedCache
+    }
+
     private fun agenda(ctx: Context, ids: List<Long>, now: Instant, zone: ZoneId): List<AgendaEvent> {
         if (now.toEpochMilli() - agendaAt > 3 * 60_000L) {
             agendaCache = CalendarSource.today(ctx, ids, now, zone)
@@ -97,5 +109,5 @@ object Snapshot {
     }
 
     @Synchronized
-    fun invalidateAgenda() { agendaAt = 0L; specialAt = 0L }
+    fun invalidateAgenda() { parkedAt = 0L; agendaAt = 0L; specialAt = 0L }
 }

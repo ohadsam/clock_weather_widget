@@ -23,6 +23,8 @@ data class RenderState(
     val steps: Int? = null,
     /** What the music app is playing (null = no banner). */
     val music: com.clockweather.core.music.MusicNow? = null,
+    /** Vehicles parked right now (FindMyCar), for the widget's parking row. */
+    val parked: List<com.clockweather.core.parking.ParkedVehicle> = emptyList(),
     /** Texts of the active timers and the nearest date countdown (empty = no timer row); built by Snapshot at the render time. */
     val timerLines: List<String> = emptyList(),
     /** Shabbat / holiday / fast times per chosen place (empty = no times row). */

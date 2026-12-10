@@ -17,13 +17,13 @@ class ShabbatTimesTest {
     @Test fun fridayShowsCandlesAndShabbatEnd() {
         val l = lines(friday)
         assertEquals(1, l.size)
-        assertTrue(l[0].startsWith("🕯 הדלקת נרות 15:") && l[0].contains("✨ צאת השבת 17:"), l[0])
+        assertTrue(l[0].startsWith("פרשת ") && l[0].contains("🕯 הדלקת נרות 15:") && l[0].contains("✨ צאת השבת 17:"), l[0])
         assertTrue(lines(friday, he = false)[0].contains("Shabbat ends"))
     }
 
-    @Test fun thursdayAndWednesdayShowItButMondayDoesNot() {
-        assertEquals(1, lines(friday.minusDays(1)).size)
-        assertEquals(1, lines(friday.minusDays(2)).size)
+    @Test fun candlesShowOnlyOnFridayNotEarlierInTheWeek() {
+        assertTrue(lines(friday.minusDays(1)).isEmpty())
+        assertTrue(lines(friday.minusDays(2)).isEmpty())
         assertTrue(lines(friday.minusDays(4)).isEmpty())
     }
 

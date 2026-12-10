@@ -230,6 +230,7 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onBack
             SwitchRow(stringResource(R.string.calm_at_night), s.calmAtNight) { onChange(s.copy(calmAtNight = it)) }
             Text(stringResource(R.string.calm_at_night_hint), style = MaterialTheme.typography.bodySmall)
             SliderRow(stringResource(R.string.steps_goal), s.stepsDailyGoal / 500, 2..60, "%,d".format(s.stepsDailyGoal)) { onChange(s.copy(stepsDailyGoal = it * 500)) }
+            SwitchRow(stringResource(R.string.show_parking_row), s.showParking) { onChange(s.copy(showParking = it)) }
             SwitchRow(stringResource(R.string.show_hourly), s.showHourly) { onChange(s.copy(showHourly = it)) }
             SwitchRow(stringResource(R.string.show_tomorrow), s.showTomorrow) { onChange(s.copy(showTomorrow = it)) }
             SliderRow(stringResource(R.string.rain_threshold), s.rainLikelyFromPct, 10..90, "${s.rainLikelyFromPct}%") { onChange(s.copy(rainLikelyFromPct = it)) }

@@ -109,6 +109,10 @@ data class WidgetSettings(
     val musicRowActive: Boolean = false,
     /** DERIVED: set by the app while Shabbat / fast times apply, so the layout plan reserves the row. */
     val timesRowActive: Boolean = false,
+    /** DERIVED: set by the app while FindMyCar reports an active parking, so the layout plan reserves the row. */
+    val parkingRowActive: Boolean = false,
+    /** A row in the widget with the vehicles that are parked right now (from FindMyCar; needs its permission). */
+    val showParking: Boolean = false,
     /** Notify when rain is about to start at the active place (opt-in; needs the notification permission). */
     val rainAlert: Boolean = false,
     /** Quiet hours: no animations and no alerts between these hours. */
@@ -188,6 +192,7 @@ data class WidgetSettings(
             timerRowActive = false,
             musicRowActive = false,
             timesRowActive = false,
+            parkingRowActive = false,
             timesPlaceIds = timesPlaceIds.distinct().filter { id -> places.any { it.id == id } }.take(3),
             specialEventsDays = specialEventsDays.coerceIn(1, 30),
             perWidget = perWidget.filter { (k, v) -> k.toIntOrNull() != null && !v.isEmpty }.entries.take(MAX_WIDGETS).associate { it.key to it.value },

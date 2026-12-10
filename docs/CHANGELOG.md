@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.15.1
+- CHANGE: the Shabbat row shows the candle-lighting time (now preceded by the weekly portion, "פרשת ...") only on Friday / the eve of a holiday, not all week; the end of Shabbat still shows during Shabbat, fast times as before (tests updated).
+- NEW: an optional widget row with the vehicles parked right now (`showParking`, from FindMyCar, name + age over the address, several vehicles take turns, tap opens FindMyCar); layout section `PARKING` and tap target `PARKING` (tested).
+
 ## 0.15.0
 - FIX: Shabbat / holiday / fast / sun times for "My location" were computed for coordinates 0,0 (the place was saved without a position). The saved place now gets the phone's real last-known position (remembered on the device, never sent anywhere); while no position is known nothing is shown instead of wrong times (`SunTimes.unknownPlace`, tested).
 - FIX: with the hourly row off, the times / steps rows floated far under the weather panel because empty rows (no alarm, no events) still reserved space; empty rows now give their space back.

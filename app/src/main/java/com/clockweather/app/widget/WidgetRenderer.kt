@@ -93,6 +93,7 @@ object WidgetRenderer {
                     Section.STRIP -> drawStrip(r)
                     Section.HOURLY -> drawHourly(r)
                     Section.TIMES -> drawTimes(r)
+                    Section.PARKING -> drawParking(r)
                 }
                 y += hh
             }
@@ -511,6 +512,21 @@ object WidgetRenderer {
          * known), buttons on the end side (play/pause, next). The click zones in widget_clock.xml sit on the same spots
          * (40 dp per button from the end edge), so keep the numbers here and there in step.
          */
+        /** Parked vehicles (FindMyCar): name over place; with several vehicles they take turns every 20 s and "+N" says how many more. */
+        fun drawParking(r: RectF) {
+            val list = st.parked
+            if (list.isEmpty()) return
+            val v = list[((st.now.epochSecond / 20) % list.size).toInt()]
+            val box = RectF(r.left + dp(6f), r.top + dp(2f), r.right - dp(6f), r.bottom - dp(2f))
+            pill(box)
+            val inner = RectF(box.left + dp(10f), box.top, box.right - dp(10f), box.bottom)
+            val half = inner.height() / 2f
+            val more = if (list.size > 1) "   +${list.size - 1}" else ""
+            val age = com.clockweather.core.parking.ParkedVehicles.age(v, st.now.toEpochMilli(), st.hebrew)
+            fitText(com.clockweather.core.parking.ParkedVehicles.title(v) + (if (age.isNotEmpty()) " · $age" else "") + more, RectF(inner.left, inner.top, inner.right, inner.top + half), pal.panelText, 10.5f, bold = true, align = startAlign(), shadow = false)
+            fitText(com.clockweather.core.parking.ParkedVehicles.where(v, st.hebrew), RectF(inner.left, inner.top + half, inner.right, inner.bottom), pal.panelText, 9f, align = startAlign(), shadow = false)
+        }
+
         fun drawMusic(r: RectF) {
             val l = MusicBanner.lines(st.music) ?: return
             val box = RectF(r.left + dp(6f), r.top + dp(2f), r.right - dp(6f), r.bottom - dp(2f))
