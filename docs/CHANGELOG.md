@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.15.2
+- CHECK/FIX: candle lighting is shown on the eve of every major holiday, whatever the weekday (test over two years of holiday eves, none missing, none shown the day before). On the first day of a two-day Yom Tov (and on a Shabbat that is also the first day) the line now says "candles after <nightfall>" instead of an early sunset time, since the new flame is lit from an existing one after the day ends.
+
 ## 0.15.1
 - CHANGE: the Shabbat row shows the candle-lighting time (now preceded by the weekly portion, "פרשת ...") only on Friday / the eve of a holiday, not all week; the end of Shabbat still shows during Shabbat, fast times as before (tests updated).
 - NEW: an optional widget row with the vehicles parked right now (`showParking`, from FindMyCar, name + age over the address, several vehicles take turns, tap opens FindMyCar); layout section `PARKING` and tap target `PARKING` (tested).

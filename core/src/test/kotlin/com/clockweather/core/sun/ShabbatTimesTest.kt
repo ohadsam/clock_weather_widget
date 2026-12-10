@@ -66,3 +66,33 @@ class ShabbatTimesTest {
         assertTrue("rosh_chodesh" in names && "hanukkah" in names, names.toString())
     }
 }
+
+class HolidayEveTimesTest {
+    private val zone = ZoneId.of("Asia/Jerusalem")
+    private fun lines(d: LocalDate, he: Boolean = true) = ShabbatTimes.lines(d, LocalTime.of(10, 0), 31.77, 35.21, zone, true, he, true)
+
+    @Test fun midweekHolidayEvesShowCandlesOnTheEveOnly() {
+        // eve of every major holiday that falls on a weekday (not Friday) must show candle lighting that day, and the day before must not
+        var checked = 0
+        var d = LocalDate.of(2026, 9, 1)
+        while (d.isBefore(LocalDate.of(2028, 9, 1))) {
+            if (d.dayOfWeek != java.time.DayOfWeek.FRIDAY && Zmanim.isCandleLightingDay(d)) {
+                val l = lines(d)
+                assertTrue(l.any { it.contains("הדלקת נרות") || it.contains("תחילת הצום") }, "$d ${d.dayOfWeek}: $l")
+                if (!Zmanim.isCandleLightingDay(d.minusDays(1))) assertTrue(lines(d.minusDays(1)).none { it.contains("הדלקת נרות") }, "$d day before shows candles")
+                checked++
+            }
+            d = d.plusDays(1)
+        }
+        assertTrue(checked >= 8, "checked $checked")
+    }
+}
+
+class SecondDayCandlesTest {
+    @Test fun secondDayOfYomTovLightsAfterNightfallNotAtSunset() {
+        val z = ZoneId.of("Asia/Jerusalem")
+        val firstDay = LocalDate.of(2026, 9, 12) // Rosh Hashana day 1 (a Saturday); day 2 starts that night
+        val l = ShabbatTimes.lines(firstDay, LocalTime.of(10, 0), 31.77, 35.21, z, true, true, true)
+        assertTrue(l.any { it.contains("הדלקת נרות אחרי 19:") || it.contains("הדלקת נרות אחרי 18:") }, l.toString())
+    }
+}
