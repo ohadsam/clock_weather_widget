@@ -90,7 +90,10 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onSear
             Text(stringResource(R.string.number_font), style = MaterialTheme.typography.titleSmall)
             ChipRow(com.clockweather.core.widget.NumberFont.values().map { it to (if (hebrew) it.he else it.en) }, { it.id == s.numberFont }, { onChange(s.copy(numberFont = it.id)) })
             Text(stringResource(R.string.palette), style = MaterialTheme.typography.titleSmall)
-            ChipRow(Palettes.ALL.map { it.id to (if (hebrew) it.he else it.en) }, { it == s.paletteId }, { onChange(s.copy(paletteId = it)) })
+            ChipRow(Palettes.ALL.map { it.id to (if (hebrew) it.he else it.en) }, { it == s.paletteId }, { onChange(s.copy(paletteId = it, seasonalTheme = false, autoDayNight = false)) })
+            Text(stringResource(R.string.palette_hint), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.card_color), style = MaterialTheme.typography.titleSmall)
+            ChipRow(listOf(com.clockweather.core.widget.CardColors.AUTO to stringResource(R.string.card_color_auto)) + com.clockweather.core.widget.CardColors.ALL.map { it.id to (if (hebrew) it.he else it.en) }, { it == s.cardColor }, { onChange(s.copy(cardColor = it)) })
             Text(stringResource(R.string.bg_gradient), style = MaterialTheme.typography.titleSmall)
             ChipRow(listOf(com.clockweather.core.widget.BackgroundGradients.NONE to stringResource(R.string.bg_gradient_none)) + com.clockweather.core.widget.BackgroundGradients.ALL.map { it.id to (if (hebrew) it.he else it.en) }, { it == s.backgroundGradient }, { id -> onChange(s.copy(backgroundGradient = id, backgroundAlphaPct = if (id != com.clockweather.core.widget.BackgroundGradients.NONE && s.backgroundAlphaPct < 40) 85 else s.backgroundAlphaPct)) })
             SliderRow(stringResource(R.string.bg_transparency), 100 - s.backgroundAlphaPct, 0..100, "${100 - s.backgroundAlphaPct}%") { onChange(s.copy(backgroundAlphaPct = 100 - it)) }
@@ -235,9 +238,9 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onSear
             SwitchRow(stringResource(R.string.calm_at_night), s.calmAtNight) { onChange(s.copy(calmAtNight = it)) }
             Text(stringResource(R.string.calm_at_night_hint), style = MaterialTheme.typography.bodySmall)
             SliderRow(stringResource(R.string.steps_goal), s.stepsDailyGoal / 500, 2..60, "%,d".format(s.stepsDailyGoal)) { onChange(s.copy(stepsDailyGoal = it * 500)) }
-            SwitchRow(stringResource(R.string.show_parking_row), s.showParking) { onChange(s.copy(showParking = it)) }
+            SwitchRow(stringResource(R.string.show_parking_row), s.showParkingRow) { onChange(s.copy(showParkingRow = it)) }
             // says exactly why the row is (not) there: the app, its permission, or no active parking
-            val parkingState by androidx.compose.runtime.produceState(-3, s.showParking) {
+            val parkingState by androidx.compose.runtime.produceState(-3, s.showParkingRow) {
                 value = withContext(kotlinx.coroutines.Dispatchers.IO) {
                     when {
                         !com.clockweather.app.data.FindMyCarSource.installed(ctx) -> -2

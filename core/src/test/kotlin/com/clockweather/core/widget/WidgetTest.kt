@@ -147,7 +147,7 @@ class MusicSectionTest {
         val s = WidgetSettings()
         assertFalse(Section.PARKING in WidgetLayout.plan(320, 360, s))
         assertTrue(Section.PARKING in WidgetLayout.plan(320, 360, s.copy(parkingRowActive = true)))
-        assertFalse(Section.PARKING in WidgetLayout.plan(320, 360, s.copy(parkingRowActive = true, showParking = false)))
+        assertFalse(Section.PARKING in WidgetLayout.plan(320, 360, s.copy(parkingRowActive = true, showParkingRow = false)))
     }
 }
 
@@ -158,5 +158,16 @@ class ColourVarietyTest {
         assertEquals(BackgroundGradients.ALL.size, BackgroundGradients.ALL.map { it.id }.toSet().size)
         assertEquals("none", WidgetSettings(backgroundGradient = "nope").sanitized().backgroundGradient)
         assertEquals("ocean", WidgetSettings(backgroundGradient = "ocean").sanitized().backgroundGradient)
+    }
+}
+
+class CardColorTest {
+    @Test fun everyCardColourHasReadableDigitsAndIsSanitized() {
+        for (c in CardColors.ALL) {
+            assertTrue(Palettes.contrast(c.digit, c.top) >= 3.0 && Palettes.contrast(c.digit, c.bottom) >= 3.0, c.id)
+        }
+        assertEquals(CardColors.ALL.size, CardColors.ALL.map { it.id }.toSet().size)
+        assertEquals("red", WidgetSettings(cardColor = "red").sanitized().cardColor)
+        assertEquals("auto", WidgetSettings(cardColor = "nope").sanitized().cardColor)
     }
 }

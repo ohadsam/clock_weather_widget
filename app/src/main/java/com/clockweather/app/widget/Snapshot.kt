@@ -64,7 +64,7 @@ object Snapshot {
         val alarmShown = alarm != null && com.clockweather.core.alarm.AlarmIndicator.visible(alarm, now, effective.alarmShowWithinHours, effective.alarmPackage)
         val agendaShown = com.clockweather.core.agenda.Agenda.forToday(agenda, now, zone, effective.agendaIncludeAllDay).isNotEmpty()
         val tightened = if (forDashboard) effective else effective.copy(showAlarm = effective.showAlarm && alarmShown, showAgenda = effective.showAgenda && agendaShown)
-        val parked = if (!forDashboard && kind.shape(s).showParking) parkedVehicles(ctx, now) else emptyList()
+        val parked = if (!forDashboard && kind.shape(s).showParkingRow) parkedVehicles(ctx, now) else emptyList()
         val withTimers = tightened.copy(parkingRowActive = parked.isNotEmpty(), timesRowActive = timesLines.isNotEmpty(), timerRowActive = lines.isNotEmpty(), musicRowActive = com.clockweather.core.music.MusicBanner.lines(music) != null, paletteId = Appearance.paletteId(effective, seasonDay, night))
         return RenderState(
             timerLines = lines, timesLines = timesLines,

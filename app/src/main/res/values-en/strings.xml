@@ -443,4 +443,7 @@
     <string name="parking_status_permission">FindMyCar is installed but the permission is not granted: allow it in Settings › Permissions.</string>
     <string name="parking_status_none">FindMyCar is connected, but no parking is active right now (the row appears only when there is one).</string>
     <string name="parking_status_ok">FindMyCar is connected: %1$d active parkings; the row shows in the widget when there is room.</string>
+    <string name="palette_hint">Picking a look here switches off the holiday look and the automatic night look, which would override it (turn them on again below).</string>
+    <string name="card_color">Colour of the clock cards</string>
+    <string name="card_color_auto">From the look</string>
 </resources>

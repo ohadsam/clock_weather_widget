@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.4
+- FIX: picking a colour look did nothing while "holiday look" (e.g. the blue Hanukkah cards) or "automatic night look" was on: they silently overrode the choice. Picking a look now switches both off, with a hint explaining it.
+- NEW: a colour for the flip cards themselves (`cardColor`, 18 colours and gradients, independent of the look; the digit colour follows automatically and is tested for contrast). It wins over the palette, holiday and night looks.
+- FIX: the parked-vehicles widget row could stay hidden because an earlier build had saved the switch as off; the setting is now stored under a new name (`showParkingRow`, on by default), so old saved values no longer apply.
+
 ## 0.16.3
 - CHANGE: the stacked sheets behind the flip cards now match the original HTC clock: hairline-thin, pale sheets peeking out above and a thin one below each card (instead of darker, thicker layers).
 

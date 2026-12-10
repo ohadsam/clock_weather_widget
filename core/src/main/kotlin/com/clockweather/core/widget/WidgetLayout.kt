@@ -42,7 +42,7 @@ object WidgetLayout {
         val s = kind.shape(settings)
         val wanted = buildList {
             if (s.showWeather) add(Section.WEATHER_PANEL)
-            if (s.showParking && s.parkingRowActive) add(Section.PARKING) // an active parking is what the owner wants to see: it is placed right after the weather panel
+            if (s.showParkingRow && s.parkingRowActive) add(Section.PARKING) // an active parking is what the owner wants to see: it is placed right after the weather panel
             if (s.showWeather && s.showHourly && w >= MIN_WIDTH_FOR_HOURLY) add(Section.HOURLY)
             if (s.showGregorianDate || s.showHebrewDate || s.showHolidays) add(Section.DATE_LINE)
             if (s.showAlarm) add(Section.ALARM_CHIP)

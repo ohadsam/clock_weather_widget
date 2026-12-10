@@ -61,6 +61,11 @@ object WidgetRenderer {
         val p = Paint(Paint.ANTI_ALIAS_FLAG)
         val use24 = s.use24h
         val ink = pal.panelText
+        /** The owner's own flip-card colour (wins over palette, seasonal and night looks). */
+        val cardPick = com.clockweather.core.widget.CardColors.byId(s.cardColor)
+        val cardTopC = cardPick?.top ?: pal.cardTop
+        val cardBottomC = cardPick?.bottom ?: pal.cardBottom
+        val cardDigitC = cardPick?.digit ?: pal.digit
         /** Text that sits straight on the wallpaper (not inside a panel): the owner's colour choice (global, or per line), and the plate that goes behind it. */
         fun colorId(element: String) = s.elementColors[element] ?: s.textColor
         fun looseInk(element: String): Int = when (colorId(element)) { "light" -> 0xFFFFFFFF.toInt(); "dark" -> 0xFF14181F.toInt(); "gold" -> 0xFFFFD36B.toInt(); "sky" -> 0xFF8EC9FF.toInt(); "mint" -> 0xFF9BE8B5.toInt(); "rose" -> 0xFFFFA8C5.toInt(); else -> pal.panelText }
@@ -190,7 +195,7 @@ object WidgetRenderer {
                 val rad = box.width() * 0.12f
                 for (k in 2 downTo 1) {
                     val inset = k * layer * 1.6f
-                    val tone = mix(pal.cardTop, 0xFF000000.toInt(), if (k == 2) 0.16f else 0.08f)
+                    val tone = mix(cardTopC, 0xFF000000.toInt(), if (k == 2) 0.16f else 0.08f)
                     p.reset(); p.isAntiAlias = true; p.color = tone
                     c.drawRoundRect(RectF(box.left + inset, box.top - k * layer, box.right - inset, box.centerY()), rad, rad, p)
                     if (k == 1) c.drawRoundRect(RectF(box.left + inset, box.centerY(), box.right - inset, box.bottom + layer), rad, rad, p)
@@ -226,7 +231,7 @@ object WidgetRenderer {
             val rad = box.width() * 0.12f
             p.reset(); p.isAntiAlias = true
             p.setShadowLayer(dp(4f), 0f, dp(2f), 0x55000000)
-            p.color = if (top) pal.cardTop else pal.cardBottom
+            p.color = if (top) cardTopC else cardBottomC
             c.drawRoundRect(box, rad, rad, p)
             p.clearShadowLayer()
             p.shader = if (top) LinearGradient(0f, box.top, 0f, cy, withAlpha(0xFFFFFFFF.toInt(), 18), 0x00FFFFFF, Shader.TileMode.CLAMP)
@@ -234,7 +239,7 @@ object WidgetRenderer {
             c.drawRoundRect(box, rad, rad, p)
             p.shader = null
             p.typeface = numberTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL))
-            p.color = pal.digit; p.textAlign = Paint.Align.CENTER
+            p.color = cardDigitC; p.textAlign = Paint.Align.CENTER
             p.textSize = box.height() * 0.74f
             while (p.measureText(text) > box.width() * 0.9f && p.textSize > dp(8f)) p.textSize *= 0.95f
             val fm = p.fontMetrics

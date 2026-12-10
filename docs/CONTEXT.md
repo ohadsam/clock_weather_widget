@@ -87,6 +87,7 @@ Widget-first native Android app. The home-screen widget is the product: a big, b
 | `core/src/main/kotlin/com/clockweather/core/parking/ParkedReminder.kt` | "Parked for N hours" rule and the `geo:` link for navigation |
 | `core/src/test/kotlin/com/clockweather/core/parking/ParkedReminderTest.kt` | Tests of that rule |
 | `core/src/test/kotlin/com/clockweather/core/agenda/AgendaTomorrowTest.kt` | Tests of tomorrow's first event |
+| `core/src/main/kotlin/com/clockweather/core/widget/CardColors.kt` | Flip-card colours chosen independently of the palette |
 | `core/src/main/kotlin/com/clockweather/core/widget/BackgroundGradients.kt` | Two-colour widget background gradients |
 | `core/src/main/kotlin/com/clockweather/core/search/SearchText.kt` | Pure matching for the global search (case/niqqud-insensitive, all words) |
 | `core/src/test/kotlin/com/clockweather/core/search/SearchTextTest.kt` | Tests for the search matching |

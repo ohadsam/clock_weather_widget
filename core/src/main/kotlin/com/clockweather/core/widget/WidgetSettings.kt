@@ -28,6 +28,8 @@ data class WidgetSettings(
     val version: Int = VERSION,
     val clockStyle: ClockStyle = ClockStyle.FLIP,
     val paletteId: String = "classic_white",
+    /** Colour of the flip cards themselves ([CardColors] id), independent of the palette and of seasonal / night looks; `auto` = the palette's own. */
+    val cardColor: String = "auto",
     /** [PocketMetal.id], used by the pocket-watch style only. */
     val pocketMetal: String = "gold",
     /** Plate behind everything: 0 = fully transparent (default, the owner's request). */
@@ -114,7 +116,7 @@ data class WidgetSettings(
     /** DERIVED: set by the app while FindMyCar reports an active parking, so the layout plan reserves the row. */
     val parkingRowActive: Boolean = false,
     /** A row in the widget with the vehicles that are parked right now (from FindMyCar; needs its permission). */
-    val showParking: Boolean = true,
+    val showParkingRow: Boolean = true,
     /** Notify when rain is about to start at the active place (opt-in; needs the notification permission). */
     val rainAlert: Boolean = false,
     /** Quiet hours: no animations and no alerts between these hours. */
@@ -176,6 +178,7 @@ data class WidgetSettings(
         return copy(
             version = VERSION,
             paletteId = if (Palettes.byId(paletteId) != null) paletteId else Palettes.DEFAULT.id,
+            cardColor = if (CardColors.byId(cardColor) != null) cardColor else CardColors.AUTO,
             pocketMetal = PocketMetal.byId(pocketMetal).id,
             backgroundAlphaPct = backgroundAlphaPct.coerceIn(0, 100),
             backgroundGradient = if (BackgroundGradients.byId(backgroundGradient) != null) backgroundGradient else BackgroundGradients.NONE,
