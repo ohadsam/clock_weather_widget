@@ -465,11 +465,12 @@ object WidgetRenderer {
             fitText(TempFormat.short(now, s.fahrenheit), tempBox, pal.panelText, 26f, bold = true, align = endAlign(), shadow = false, tf = numberTypeface(Typeface.create("sans-serif", Typeface.BOLD)))
             fitText(place, nameBox, pal.panelText, 15f, bold = true, align = startAlign(), shadow = false)
             val lowerLeft = if (rtl) RectF(textLeft + tempW + dp(4f), box.centerY(), textRight, box.bottom - dp(3f)) else RectF(textLeft, box.centerY(), textRight - tempW - dp(4f), box.bottom - dp(3f))
-            val outlook = WeatherOutlook.of(day, s.rainLikelyFromPct)
+            val left = f.todayRemaining(st.now) ?: day // only what is still ahead today
+            val outlook = WeatherOutlook.of(left, s.rainLikelyFromPct)
             val age = Freshness.ageMinutes(f.fetchedAtEpochSec, st.now.epochSecond)
             val staleNote = if (Freshness.level(age) != Freshness.Level.FRESH && f.fetchedAtEpochSec > 0) " · " + Freshness.label(age, st.hebrew) else ""
             val tomorrow = if (s.showTomorrow) com.clockweather.core.weather.TomorrowText.of(f, st.now, s.fahrenheit, st.hebrew) else null
-            val line = (if (s.showOutlook) WeatherOutlook.text(outlook, day.rainChancePct, st.hebrew) else (cur?.sky ?: day.sky).label(st.hebrew)) + staleNote + (tomorrow?.let { "  ·  $it" } ?: "")
+            val line = (if (s.showOutlook) WeatherOutlook.text(outlook, left.rainChancePct, st.hebrew) else (cur?.sky ?: day.sky).label(st.hebrew)) + staleNote + (tomorrow?.let { "  ·  $it" } ?: "")
             fitText(line, lowerLeft, withAlpha(pal.panelText, 85), 11.5f, align = startAlign(), shadow = false)
             if (s.showHiLo) {
                 val hiLo = RectF(if (rtl) textLeft else textRight - tempW, box.centerY(), if (rtl) textLeft + tempW else textRight, box.bottom - dp(3f))

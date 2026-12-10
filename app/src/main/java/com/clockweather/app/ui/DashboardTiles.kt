@@ -81,7 +81,7 @@ internal fun TodayTile(st: RenderState, index: Int, animate: Boolean) {
         val cur = st.forecast?.current
         val weather = if (cur == null && day == null) null else listOfNotNull(
             cur?.let { TempFormat.short(it.tempC, s.fahrenheit) }, (cur?.sky ?: day?.sky)?.label(st.hebrew),
-            day?.let { "${TempFormat.short(it.maxC, s.fahrenheit)} / ${TempFormat.short(it.minC, s.fahrenheit)}" }, day?.rainChancePct?.let { "☂ $it%" },
+            day?.let { "${TempFormat.short(it.maxC, s.fahrenheit)} / ${TempFormat.short(it.minC, s.fahrenheit)}" }, st.forecast?.todayRemaining(st.now)?.rainChancePct?.let { "☂ $it%" },
         ).joinToString(" · ")
         val alarm = st.nextAlarm?.takeIf { AlarmIndicator.visible(it, st.now, 0, s.alarmPackage) }?.let { AlarmIndicator.label(it, st.now, st.zone, s.use24h, st.hebrew) }
         com.clockweather.core.dashboard.TodaySummary.rows(
@@ -142,7 +142,7 @@ internal fun WeatherTile(st: RenderState, index: Int, animate: Boolean, onOpen: 
             Column(Modifier.padding(start = 12.dp)) {
                 Text(s.places.firstOrNull { it.id == s.activePlaceId }?.name ?: "", style = MaterialTheme.typography.bodyMedium)
                 f.current?.let { Text(TempFormat.short(it.tempC, s.fahrenheit), style = MaterialTheme.typography.displaySmall) }
-                Text("${TempFormat.short(day.maxC, s.fahrenheit)} / ${TempFormat.short(day.minC, s.fahrenheit)}" + (day.rainChancePct?.let { "   ☂ $it%" } ?: ""), style = MaterialTheme.typography.bodyMedium)
+                Text("${TempFormat.short(day.maxC, s.fahrenheit)} / ${TempFormat.short(day.minC, s.fahrenheit)}" + (f.todayRemaining(st.now)?.rainChancePct?.let { "   ☂ $it%" } ?: ""), style = MaterialTheme.typography.bodyMedium)
                 com.clockweather.core.weather.WeatherWarnings.of(day, f.hours.filter { it.time.toLocalDate() == day.date }, s.fahrenheit, st.hebrew).forEach { Text("⚠ " + it.text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error) }
                 if (s.showAirQuality) com.clockweather.app.data.AirQualityRepository.cached(LocalContext.current)?.let { r -> com.clockweather.core.weather.AirQuality.line(r, st.hebrew)?.let { Text(it, style = MaterialTheme.typography.bodySmall) } }
             }

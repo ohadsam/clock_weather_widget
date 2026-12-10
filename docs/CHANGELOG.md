@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.14.1
+- FIX: the widget (and the weather card, Today card and watch tile) reported rain from hours that had already passed ("rain chance 12 hours ago"); the rain chance and the sky now come only from the hours still ahead today (`Forecast.todayRemaining`, tested). The weather screen's day detail is unchanged (it is a whole-day view on purpose).
+
 ## 0.14.0
 - FIX: the steps and sun-time row (footer) disappeared when the new Shabbat-times row was active; the footer now has priority (regression test).
 - FIX: Rosh Chodesh was hidden when another holiday (Hanukkah) fell on the same day; the date line and card list both (`Holidays.headline`).

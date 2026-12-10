@@ -37,7 +37,7 @@ object WearSync {
             val alarm = AlarmSource.next(ctx, s.ignoredAlarmPackages)?.takeIf { com.clockweather.core.alarm.AlarmIndicator.visible(it, nowI, 24, s.alarmPackage) }
                 ?.let { com.clockweather.core.alarm.AlarmIndicator.label(it, nowI, zone, s.use24h, hebrew) }
             val parking = FindMyCarSource.parked(ctx).take(WearState.MAX_PARKING).map { com.clockweather.core.parking.ParkedVehicles.title(it) + " · " + com.clockweather.core.parking.ParkedVehicles.where(it, hebrew) }
-            val state = WearState.of(now, place?.name.orEmpty(), temp, hiLo, day?.rainChancePct, sky, hebrew, TimerStore.items(ctx), events, times, alarm, parking)
+            val state = WearState.of(now, place?.name.orEmpty(), temp, hiLo, f?.todayRemaining(Instant.ofEpochMilli(now))?.rainChancePct, sky, hebrew, TimerStore.items(ctx), events, times, alarm, parking)
             val fingerprint = state.copy(at = 0L).encode()
             val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             if (!force && prefs.getString("last", null) == fingerprint) return

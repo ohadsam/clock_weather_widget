@@ -105,6 +105,20 @@ data class Forecast(
         return days.firstOrNull { it.date == date } ?: days.firstOrNull()
     }
 
+    /**
+     * Today as it still matters at [now]: the same day, but the rain chance and the sky come only from the hours that have not passed yet
+     * (a shower twelve hours ago is no news). Falls back to the whole day when no hours are known.
+     */
+    fun todayRemaining(now: java.time.Instant): DayForecast? {
+        val day = today(now) ?: return null
+        val from = now.atZone(zone).toLocalDateTime().truncatedTo(java.time.temporal.ChronoUnit.HOURS)
+        val rem = hours.filter { it.time.toLocalDate() == day.date && !it.time.isBefore(from) }
+        if (rem.isEmpty()) return day
+        val chance = rem.mapNotNull { it.rainChancePct }.maxOrNull()
+        val sky = rem.firstOrNull { it.sky.isWet }?.sky ?: rem.first().sky
+        return day.copy(rainChancePct = chance ?: 0, sky = sky)
+    }
+
     /** Hours of the local day of [date], in order (for the day-detail graph). */
     fun hoursOf(date: LocalDate): List<HourPoint> = hours.filter { it.time.toLocalDate() == date }
 }

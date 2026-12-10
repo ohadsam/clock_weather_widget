@@ -98,6 +98,7 @@ Widget-first native Android app. The home-screen widget is the product: a big, b
 | `core/src/main/kotlin/com/clockweather/core/widget/MonthOrnaments.kt` | Corner ornament when no holiday: Shabbat candles or the Hebrew month |
 | `core/src/test/kotlin/com/clockweather/core/widget/MonthOrnamentsTest.kt` | Tests of that choice |
 | `core/src/main/kotlin/com/clockweather/core/sun/ShabbatTimes.kt` | Candle lighting, end of Shabbat / holiday, fast start and end for a place |
+| `core/src/test/kotlin/com/clockweather/core/weather/TodayRemainingTest.kt` | Tests of "only the hours still ahead today" |
 | `core/src/test/kotlin/com/clockweather/core/sun/ShabbatTimesTest.kt` | Tests of those times |
 | `core/src/main/kotlin/com/clockweather/core/hebrew/JewishEvents.kt` | The next Jewish special days (Rosh Chodesh, fasts, holidays) with "in N days" text |
 | `core/src/test/kotlin/com/clockweather/core/hebrew/JewishEventsTest.kt` | Tests of that list |
