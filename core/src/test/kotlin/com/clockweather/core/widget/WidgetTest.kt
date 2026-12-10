@@ -133,4 +133,13 @@ class MusicSectionTest {
         assertFalse(WidgetSettings.decode(WidgetSettings.encode(s)).musicRowActive)
         assertTrue(WidgetSettings.decode("{\"version\":1}").showMusic)
     }
+
+    @Test fun theTimesRowNeverPushesOutTheFooterWithStepsAndSunTimes() {
+        val s = WidgetSettings(showSteps = true, showSunTimes = true, showShabbatTimes = true, timesRowActive = true)
+        for (h in 150..420 step 10) {
+            val without = WidgetLayout.plan(320, h, s.copy(timesRowActive = false))
+            val with = WidgetLayout.plan(320, h, s)
+            if (Section.FOOTER in without) assertTrue(Section.FOOTER in with, "footer lost at height $h")
+        }
+    }
 }

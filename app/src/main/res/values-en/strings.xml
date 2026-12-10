@@ -409,4 +409,12 @@
     <string name="show_shabbat_times">Shabbat / holiday entry and exit times and fast times</string>
     <string name="show_shabbat_times_hint">A row in the widget and the sun card: candle lighting and the end of Shabbat from Wednesday, and for a fast its start and end. In Places, tick the places to show (none ticked: the active place).</string>
     <string name="times_place_cd">Show Shabbat and fast times for %1$s</string>
+    <string name="parking_update_findmycar">The installed FindMyCar does not define this permission. Update FindMyCar to 1.62 or newer (below), open it once and come back.</string>
+    <string name="parking_blocked_help">Android did not show the question. Open the app settings > Permissions > "Parked vehicles" (or FindMyCar) > Allow, then come back.</string>
+    <string name="open_app_settings">Open the app settings</string>
+    <string name="places_parallel_need_two">To show the weather of several places together in the widget: add another place (search a city above), then pick 2 or 3 here.</string>
+    <string name="text_size">Size of text on the wallpaper (date, Shabbat times, alarm...)</string>
+    <string name="tc_sky">Sky</string>
+    <string name="tc_mint">Mint</string>
+    <string name="tc_rose">Rose</string>
 </resources>

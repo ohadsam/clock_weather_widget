@@ -14,13 +14,25 @@ import java.time.ZoneId
 object Zmanim {
     const val NIGHTFALL_DEGREES = 8.5
     const val DEFAULT_CANDLE_MINUTES = 18
+    /** Jerusalem's custom: candles 40 minutes before sunset. */
+    const val JERUSALEM_CANDLE_MINUTES = 40
+    /** "Decide from the place": 40 within about 15 km of Jerusalem's centre, else [DEFAULT_CANDLE_MINUTES]. */
+    const val AUTO = -1
+
+    fun candleMinutesFor(lat: Double, lon: Double): Int {
+        val dLat = Math.toRadians(lat - 31.7683); val dLon = Math.toRadians(lon - 35.2137)
+        val a = Math.sin(dLat / 2).let { it * it } + Math.cos(Math.toRadians(31.7683)) * Math.cos(Math.toRadians(lat)) * Math.sin(dLon / 2).let { it * it }
+        val km = 2 * 6371.0 * Math.asin(Math.sqrt(a))
+        return if (km <= 15.0) JERUSALEM_CANDLE_MINUTES else DEFAULT_CANDLE_MINUTES
+    }
 
     data class Day(val sunset: LocalTime, val nightfall: LocalTime?, val candleLighting: LocalTime)
 
-    fun of(date: LocalDate, lat: Double, lon: Double, zone: ZoneId, candleMinutes: Int = DEFAULT_CANDLE_MINUTES): Day? {
+    fun of(date: LocalDate, lat: Double, lon: Double, zone: ZoneId, candleMinutes: Int = AUTO): Day? {
+        val minutes = if (candleMinutes < 0) candleMinutesFor(lat, lon) else candleMinutes
         val sun = SunTimes.compute(date, lat, lon, zone) ?: return null
         val night = SunTimes.eveningAtDepression(date, lat, lon, zone, NIGHTFALL_DEGREES)
-        return Day(sun.sunset, night, sun.sunset.minusMinutes(candleMinutes.toLong()))
+        return Day(sun.sunset, night, sun.sunset.minusMinutes(minutes.toLong()))
     }
 
     /** Friday or the eve of a Yom Tov: candle lighting applies that evening. */

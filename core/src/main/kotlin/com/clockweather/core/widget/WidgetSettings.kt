@@ -148,6 +148,8 @@ data class WidgetSettings(
     /** Text that sits straight on the wallpaper (date, alarm, sun times...): colour auto (palette) / light / dark / gold, and an optional soft plate behind it (0 = none). */
     val textColor: String = "auto",
     val textPlatePct: Int = 0,
+    /** Size of that text: 70..160 % of the default. */
+    val textScalePct: Int = 100,
     /** With the digital clock: a small analog pocket watch beside the time. */
     val goldenClock: Boolean = false,
 ) {
@@ -196,6 +198,7 @@ data class WidgetSettings(
             jewishEventsDays = jewishEventsDays.coerceIn(1, 14),
             textColor = if (textColor in TEXT_COLORS) textColor else "auto",
             textPlatePct = textPlatePct.coerceIn(0, 100),
+            textScalePct = textScalePct.coerceIn(70, 160),
             stepsDailyGoal = stepsDailyGoal.coerceIn(1000, 30000),
             parkedReminderHours = parkedReminderHours.coerceIn(0, 48),
             numberFont = NumberFont.byId(numberFont).id,
@@ -212,7 +215,7 @@ data class WidgetSettings(
         const val VERSION = 1
         const val MAX_PLACES = 4
         const val MAX_WORLD_CLOCKS = 3
-        val TEXT_COLORS = listOf("auto", "light", "dark", "gold")
+        val TEXT_COLORS = listOf("auto", "light", "dark", "gold", "sky", "mint", "rose")
         const val MAX_WEATHER_PLACES = 3
         const val MAX_WORLD_PLACES = 10
         const val MAX_WIDGETS = 30

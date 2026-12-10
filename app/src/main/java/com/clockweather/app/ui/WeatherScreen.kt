@@ -55,6 +55,7 @@ import com.clockweather.core.weather.WeatherOutlook
 import com.clockweather.core.widget.PlaceSetting
 import com.clockweather.core.widget.WidgetSettings
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -98,7 +99,9 @@ private fun PlaceForecast(place: PlaceSetting, s: WidgetSettings) {
     val hebrew = Snapshot.isHebrew(ctx, s.language)
     val forecast = remember(place.id) { WeatherRepository.cached(ctx, place.id) }
     if (forecast == null || forecast.days.isEmpty()) { EmptyWeather(); return }
-    var dayIndex by rememberSaveable(place.id) { mutableIntStateOf(0) }
+    // open on TODAY (a cache from last night may still start with yesterday)
+    val todayIndex = forecast.days.indexOfFirst { it.date == LocalDate.now(forecast.zone) }.coerceAtLeast(0)
+    var dayIndex by rememberSaveable(place.id, todayIndex) { mutableIntStateOf(todayIndex) }
     var metricName by rememberSaveable(place.id) { mutableStateOf(Metric.TEMP.name) }
     val metric = Metric.valueOf(metricName)
     val day = forecast.days[dayIndex.coerceIn(0, forecast.days.lastIndex)]

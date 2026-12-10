@@ -31,7 +31,7 @@ object WidgetLayout {
         Section.MUSIC_BANNER -> 30
         Section.STRIP -> 0
         Section.HOURLY -> 46
-        Section.TIMES -> 24
+        Section.TIMES -> 22
     }
 
     fun plan(widthDp: Int, heightDp: Int, settings: WidgetSettings, kind: WidgetKind = WidgetKind.CLASSIC): LayoutPlan {
@@ -47,8 +47,9 @@ object WidgetLayout {
             if (s.timerRowActive) add(Section.TIMERS)
             if (s.showAgenda) add(Section.AGENDA_BANNER)
             if (s.showWorldClocks && s.worldClocks.isNotEmpty()) add(Section.WORLD_CLOCKS)
-            if (s.showShabbatTimes && s.timesRowActive) add(Section.TIMES)
             if (s.showSteps || s.showSunTimes) add(Section.FOOTER)
+            // after the footer in priority: the steps and sun-time row (which the owner asked for first) must never be pushed out by the times row
+            if (s.showShabbatTimes && s.timesRowActive) add(Section.TIMES)
             if (s.showMusic && s.musicRowActive) add(Section.MUSIC_BANNER) // last = always the bottom row (its buttons sit at a fixed place)
         }
         if (!s.showClock) return planWithoutClock(w, h, wanted)

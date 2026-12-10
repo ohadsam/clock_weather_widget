@@ -409,4 +409,12 @@
     <string name="show_shabbat_times">זמני כניסת ויציאת שבת/חג וזמני צום</string>
     <string name="show_shabbat_times_hint">שורה בווידג\'ט ובכרטיס השמש: הדלקת נרות וצאת השבת מיום רביעי, ובתענית: תחילת הצום וסיומו. בסעיף המקומות סמנו ב-V לאילו מקומות להציג (ללא סימון: המקום הפעיל).</string>
     <string name="times_place_cd">להציג זמני שבת וצום עבור %1$s</string>
+    <string name="parking_update_findmycar">ההרשאה לא קיימת בגרסת FindMyCar המותקנת אצלך. עדכן את FindMyCar לגרסה 1.62 ומעלה (למטה), פתח אותה פעם אחת וחזור לכאן.</string>
+    <string name="parking_blocked_help">אנדרואיד לא הציג את הבקשה. פתח את הגדרות האפליקציה ← הרשאות ← "חניות הרכבים" (או FindMyCar) ← אפשר, וחזור לכאן.</string>
+    <string name="open_app_settings">פתח את הגדרות האפליקציה</string>
+    <string name="places_parallel_need_two">כדי להציג מזג אוויר של כמה מקומות יחד בווידג\'ט: הוסף עוד מקום (חיפוש עיר למעלה), ואז בחר כאן 2 או 3.</string>
+    <string name="text_size">גודל הטקסט על הרקע (תאריך, זמני שבת, התראה...)</string>
+    <string name="tc_sky">תכלת</string>
+    <string name="tc_mint">מנטה</string>
+    <string name="tc_rose">ורוד</string>
 </resources>

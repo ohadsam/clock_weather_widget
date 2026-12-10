@@ -62,8 +62,8 @@ object WidgetRenderer {
         val use24 = s.use24h
         val ink = pal.panelText
         /** Text that sits straight on the wallpaper (not inside a panel): the owner's colour choice, and the plate that goes behind it. */
-        val looseInk: Int = when (s.textColor) { "light" -> 0xFFFFFFFF.toInt(); "dark" -> 0xFF14181F.toInt(); "gold" -> 0xFFFFD36B.toInt(); else -> pal.panelText }
-        val plateColor: Int = when (s.textColor) { "light", "gold" -> 0xFF000000.toInt(); "dark" -> 0xFFFFFFFF.toInt(); else -> pal.panel }
+        val looseInk: Int = when (s.textColor) { "light" -> 0xFFFFFFFF.toInt(); "dark" -> 0xFF14181F.toInt(); "gold" -> 0xFFFFD36B.toInt(); "sky" -> 0xFF8EC9FF.toInt(); "mint" -> 0xFF9BE8B5.toInt(); "rose" -> 0xFFFFA8C5.toInt(); else -> pal.panelText }
+        val plateColor: Int = when (s.textColor) { "light", "gold", "sky", "mint", "rose" -> 0xFF000000.toInt(); "dark" -> 0xFFFFFFFF.toInt(); else -> pal.panel }
 
         fun dp(v: Float) = v * d
 
@@ -129,10 +129,10 @@ object WidgetRenderer {
                 ClockStyle.FLIP -> drawFlip(r)
                 ClockStyle.DIGITAL -> {
                     val tf = numberTypeface(Typeface.create("sans-serif-thin", Typeface.NORMAL))
-                    if (!(s.goldenClock && r.width() >= r.height() * 1.6f)) drawBigText(r, timeText(), tf)
+                    if (!(s.goldenClock && r.width() >= r.height() * 1.05f)) drawBigText(r, timeText(), tf)
                     else {
                         // a small gold pocket watch (hands live, lid open) beside the big digital time, at the end side
-                        val side = minOf(r.height(), r.width() * 0.36f)
+                        val side = minOf(r.height(), r.width() * 0.34f)
                         val watch = if (rtl) RectF(r.left, r.centerY() - side / 2f, r.left + side, r.centerY() + side / 2f) else RectF(r.right - side, r.centerY() - side / 2f, r.right, r.centerY() + side / 2f)
                         val time = if (rtl) RectF(watch.right, r.top, r.right, r.bottom) else RectF(r.left, r.top, watch.left, r.bottom)
                         drawBigText(time, timeText(), tf)
@@ -348,8 +348,10 @@ object WidgetRenderer {
         }
 
         /** A text line on the wallpaper: chosen colour, plus (if asked) a soft rounded plate behind just the text so it reads on any wallpaper. */
-        fun loose(text: String, box: RectF, sizeDp: Float, bold: Boolean = false, align: Paint.Align = Paint.Align.CENTER) {
+        fun loose(text: String, box: RectF, baseSizeDp: Float, bold: Boolean = false, align: Paint.Align = Paint.Align.CENTER) {
             if (text.isEmpty()) return
+            // the owner's size choice, but never taller than the row it sits in
+            val sizeDp = (baseSizeDp * s.textScalePct / 100f).coerceAtMost(maxOf(baseSizeDp, box.height() / d / 1.5f))
             if (s.textPlatePct > 0) {
                 p.reset(); p.isAntiAlias = true
                 p.typeface = Typeface.create("sans-serif", if (bold) Typeface.BOLD else Typeface.NORMAL); p.textSize = dp(sizeDp)
@@ -383,11 +385,12 @@ object WidgetRenderer {
             if (s.showParsha && st.hebrew && (local.dayOfWeek == java.time.DayOfWeek.FRIDAY || local.dayOfWeek == java.time.DayOfWeek.SATURDAY))
                 com.clockweather.core.hebrew.WeeklyPortion.label(local.toLocalDate(), s.inIsrael)?.let { parts += "פרשת $it" }
             val box = RectF(r.left, r.top, r.right, r.bottom)
-            val holiday = if (s.showHolidays) Holidays.on(local.toLocalDate(), s.inIsrael).firstOrNull() else null
+            val todays = if (s.showHolidays) Holidays.headline(local.toLocalDate(), s.inIsrael) else emptyList()
+            val holiday = todays.firstOrNull()
             // no special day today: a quiet hint about the next one (Rosh Chodesh, a fast, a holiday) when it is close
             val next = if (holiday == null && s.showJewishEvents) com.clockweather.core.hebrew.JewishEvents.upcoming(local.toLocalDate(), s.inIsrael, s.jewishEventsDays, 1).firstOrNull() else null
-            val line = (parts + listOfNotNull(holiday?.name(st.hebrew), next?.let { com.clockweather.core.hebrew.JewishEvents.line(it, st.hebrew) })).joinToString("  ·  ")
-            val badge = holiday?.let { h -> HolidayBadge.drawableKey(h.id)?.let { ArtCache.get(ctx, "hol_$it") } }
+            val line = (parts + todays.map { it.name(st.hebrew) } + listOfNotNull(next?.let { com.clockweather.core.hebrew.JewishEvents.line(it, st.hebrew) })).joinToString("  ·  ")
+            val badge = todays.firstNotNullOfOrNull { h -> HolidayBadge.drawableKey(h.id)?.let { ArtCache.get(ctx, "hol_$it") } }
             if (badge == null) { loose(line, box, 12f); return }
             // the holiday badge sits at the start of the line; the text fits in the remaining width
             val side = minOf(box.height(), dp(22f)); val gap = dp(6f)

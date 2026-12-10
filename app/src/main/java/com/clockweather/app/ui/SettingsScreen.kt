@@ -89,8 +89,9 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onBack
             Text(stringResource(R.string.palette), style = MaterialTheme.typography.titleSmall)
             ChipRow(Palettes.ALL.map { it.id to (if (hebrew) it.he else it.en) }, { it == s.paletteId }, { onChange(s.copy(paletteId = it)) })
             SliderRow(stringResource(R.string.bg_transparency), 100 - s.backgroundAlphaPct, 0..100, "${100 - s.backgroundAlphaPct}%") { onChange(s.copy(backgroundAlphaPct = 100 - it)) }
+            SliderRow(stringResource(R.string.text_size), s.textScalePct, 70..160, "${s.textScalePct}%") { onChange(s.copy(textScalePct = it)) }
             Text(stringResource(R.string.text_color), style = MaterialTheme.typography.titleSmall)
-            ChipRow(WidgetSettings.TEXT_COLORS.map { it to stringResource(when (it) { "light" -> R.string.tc_light; "dark" -> R.string.tc_dark; "gold" -> R.string.tc_gold; else -> R.string.tc_auto }) }, { it == s.textColor }, { onChange(s.copy(textColor = it)) })
+            ChipRow(WidgetSettings.TEXT_COLORS.map { it to stringResource(when (it) { "light" -> R.string.tc_light; "dark" -> R.string.tc_dark; "gold" -> R.string.tc_gold; "sky" -> R.string.tc_sky; "mint" -> R.string.tc_mint; "rose" -> R.string.tc_rose; else -> R.string.tc_auto }) }, { it == s.textColor }, { onChange(s.copy(textColor = it)) })
             SliderRow(stringResource(R.string.text_plate), s.textPlatePct, 0..100, "${s.textPlatePct}%") { onChange(s.copy(textPlatePct = it)) }
             Text(stringResource(R.string.text_plate_hint), style = MaterialTheme.typography.bodySmall)
             SwitchRow(stringResource(R.string.golden_clock), s.goldenClock) { onChange(s.copy(goldenClock = it)) }
@@ -294,6 +295,7 @@ private fun PlacesSection(s: WidgetSettings, onChange: (WidgetSettings) -> Unit)
                 }
             }
         }
+        if (s.places.size < 2) Text(stringResource(R.string.places_parallel_need_two), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
         if (s.places.size >= 2) {
             Text(stringResource(R.string.places_parallel), style = MaterialTheme.typography.titleSmall)
             ChipRow((1..minOf(s.places.size, WidgetSettings.MAX_WEATHER_PLACES)).map { it to it.toString() }, { it == s.weatherPlaceCount.coerceAtMost(s.places.size) }, { onChange(s.copy(weatherPlaceCount = it)) })

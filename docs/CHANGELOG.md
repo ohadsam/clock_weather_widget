@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.14.0
+- FIX: the steps and sun-time row (footer) disappeared when the new Shabbat-times row was active; the footer now has priority (regression test).
+- FIX: Rosh Chodesh was hidden when another holiday (Hanukkah) fell on the same day; the date line and card list both (`Holidays.headline`).
+- FIX: Jerusalem candle lighting is 40 minutes before sunset (automatic within about 15 km of Jerusalem), elsewhere 18.
+- FIX: the weather screen opens on today (a cache from last night started on yesterday).
+- FIX: the pocket watch beside the digital clock appears in less wide clock areas too.
+- FIX: FindMyCar permission: the card says what to do (update FindMyCar if it does not define the permission; open app settings when Android shows no question).
+- FIX: an alarm at exactly 00:00 is treated as a leftover and hidden (the Settings diagnostic row still shows what the system reports).
+- Places: a clear hint on how to show the weather of several places in the widget.
+- Text on the wallpaper: size (70-160 %) and more colours (sky, mint, rose).
+- Not verified on a real phone: all of the above.
+
 ## 0.13.1
 - FIX: on Friday evening after sunset the times row showed nothing; it now shows when Shabbat ends (found in the release review; regression test added).
 

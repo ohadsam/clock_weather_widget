@@ -118,13 +118,13 @@ internal fun DateTile(st: RenderState, index: Int, animate: Boolean, onOpen: () 
     val loc = if (st.hebrew) Locale("he") else Locale.ENGLISH
     val sunset = st.forecast?.today(st.now)?.sunset?.toLocalTime()
     val hd = HebrewDateFormat.hebrewDateAt(local.toLocalDate(), local.toLocalTime(), sunset, s.rollHebrewAtSunset)
-    val holiday = Holidays.on(local.toLocalDate(), s.inIsrael).firstOrNull()
+    val holidays = Holidays.headline(local.toLocalDate(), s.inIsrael)
     DashCard(index, animate, DashTitles.of(com.clockweather.core.dashboard.DashTile.DATE, st.hebrew), onOpen) {
         Text(DateTimeFormatter.ofPattern(if (st.hebrew) "EEEE, d בMMMM yyyy" else "EEEE, d MMMM yyyy", loc).format(local), style = MaterialTheme.typography.titleLarge)
         Text(HebrewDateFormat.full(hd, st.hebrew), style = MaterialTheme.typography.bodyLarge)
         com.clockweather.core.hebrew.Omer.day(hd)?.let { Text(com.clockweather.core.hebrew.Omer.text(it, st.hebrew), style = MaterialTheme.typography.bodyMedium) }
         com.clockweather.core.hebrew.WeeklyPortion.label(local.toLocalDate(), s.inIsrael)?.takeIf { st.hebrew }?.let { Text("פרשת השבוע: $it", style = MaterialTheme.typography.bodyMedium) }
-        if (holiday != null) Text("✡ " + holiday.name(st.hebrew), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.secondary)
+        if (holidays.isNotEmpty()) Text("✡ " + holidays.joinToString(" · ") { it.name(st.hebrew) }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.secondary)
     }
 }
 
@@ -346,8 +346,14 @@ internal fun ParkingTile(st: RenderState, index: Int, animate: Boolean, onPermis
                 com.clockweather.core.update.OurApps.byId("find-my-car")?.let { OurAppRow(it, st.hebrew, compact = true) }
             }
             !granted -> {
-                Text(stringResource(R.string.parking_allow_hint), style = MaterialTheme.typography.bodyMedium)
-                Button(onClick = onPermission, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(R.string.parking_allow)) }
+                var asked by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+                val defined = com.clockweather.app.data.FindMyCarSource.permissionDefined(ctx)
+                Text(stringResource(if (!defined) R.string.parking_update_findmycar else if (asked) R.string.parking_blocked_help else R.string.parking_allow_hint), style = MaterialTheme.typography.bodyMedium)
+                if (!defined) {
+                    if (open != null) Button(onClick = { runCatching { ctx.startActivity(open.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(R.string.open_findmycar)) }
+                    com.clockweather.core.update.OurApps.byId("find-my-car")?.let { OurAppRow(it, st.hebrew, compact = true) }
+                } else if (!asked) Button(onClick = { asked = true; onPermission() }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(R.string.parking_allow)) }
+                else Button(onClick = { runCatching { ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:" + ctx.packageName)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(R.string.open_app_settings)) }
             }
             items.isEmpty() -> Text(stringResource(R.string.parking_none), style = MaterialTheme.typography.bodyMedium)
             else -> items.forEach { v ->

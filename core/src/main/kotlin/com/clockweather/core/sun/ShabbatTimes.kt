@@ -19,7 +19,7 @@ object ShabbatTimes {
 
     fun lines(
         date: LocalDate, time: LocalTime, lat: Double, lon: Double, zone: ZoneId, inIsrael: Boolean, hebrew: Boolean, use24h: Boolean,
-        candleMinutes: Int = Zmanim.DEFAULT_CANDLE_MINUTES,
+        candleMinutes: Int = Zmanim.AUTO,
     ): List<String> {
         val fmt = DateTimeFormatter.ofPattern(if (use24h) "HH:mm" else "h:mm a", Locale.ENGLISH)
         fun t(x: LocalTime?) = x?.let { fmt.format(it) }

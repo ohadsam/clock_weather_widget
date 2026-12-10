@@ -17,7 +17,7 @@ class ShabbatTimesTest {
     @Test fun fridayShowsCandlesAndShabbatEnd() {
         val l = lines(friday)
         assertEquals(1, l.size)
-        assertTrue(l[0].startsWith("🕯 הדלקת נרות 16:") && l[0].contains("✨ צאת השבת 17:"), l[0])
+        assertTrue(l[0].startsWith("🕯 הדלקת נרות 15:") && l[0].contains("✨ צאת השבת 17:"), l[0])
         assertTrue(lines(friday, he = false)[0].contains("Shabbat ends"))
     }
 
@@ -50,5 +50,19 @@ class ShabbatTimesTest {
         assertTrue(lines(d.minusDays(1)).any { it.startsWith("⏳") })
         assertTrue(lines(d).any { it.startsWith("⏳") })
         assertEquals(DayOfWeek.SUNDAY.let { true }, true)
+    }
+
+    @Test fun jerusalemUsesFortyMinutesAndTelAvivEighteen() {
+        val d = LocalDate.of(2026, 12, 11)
+        val jer = Zmanim.of(d, 31.7683, 35.2137, zone)!!
+        val tlv = Zmanim.of(d, 32.0853, 34.7818, zone)!!
+        assertEquals(40L, java.time.Duration.between(jer.candleLighting, jer.sunset).toMinutes())
+        assertEquals(18L, java.time.Duration.between(tlv.candleLighting, tlv.sunset).toMinutes())
+    }
+
+    @Test fun roshChodeshIsNotHiddenByAnotherHoliday() {
+        val d = LocalDate.of(2026, 12, 10) // 30 Kislev: Hanukkah and the first day of Rosh Chodesh Tevet
+        val names = Holidays.headline(d, true).map { it.id }
+        assertTrue("rosh_chodesh" in names && "hanukkah" in names, names.toString())
     }
 }

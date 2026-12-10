@@ -18,6 +18,9 @@ object FindMyCarSource {
 
     fun installed(ctx: Context): Boolean = runCatching { ctx.packageManager.getPackageInfo(PACKAGE, 0) }.isSuccess
     fun granted(ctx: Context): Boolean = ctx.checkSelfPermission(PERMISSION) == PackageManager.PERMISSION_GRANTED
+    /** False when the installed FindMyCar is too old to define the permission (then Android can never show the question). */
+    fun permissionDefined(ctx: Context): Boolean = runCatching { ctx.packageManager.getPermissionInfo(PERMISSION, 0) }.isSuccess
+
     fun launchIntent(ctx: Context) = ctx.packageManager.getLaunchIntentForPackage(PACKAGE)
 
     /** Blocking (a provider call); empty when the app is missing, the permission is not granted or the call fails. */
