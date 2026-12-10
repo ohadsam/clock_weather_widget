@@ -21,13 +21,15 @@ object UpdateMath {
     const val MAX_MANIFEST_BYTES = 16 * 1024
     const val MAX_APK_BYTES = 150L * 1024 * 1024
 
+    const val MAX_URL_LENGTH = 2048
     private val ALLOWED_HOST_SUFFIXES = listOf("github.com", "githubusercontent.com")
     private val json = Json { ignoreUnknownKeys = true; isLenient = false }
     private val HEX64 = Regex("^[0-9a-fA-F]{64}$")
 
     /** HTTPS only, no credentials in the URL, host is github.com or *.githubusercontent.com (redirects of release downloads). */
     fun validUrl(url: String): Boolean {
-        if (url.length > 400 || !url.startsWith("https://")) return false
+        // GitHub release downloads redirect to a signed URL of about 500-700 characters, so the limit is generous
+        if (url.length > MAX_URL_LENGTH || !url.startsWith("https://")) return false
         val rest = url.removePrefix("https://")
         val host = rest.substringBefore('/').substringBefore('?')
         if (host.isEmpty() || '@' in host || ':' in host || ' ' in host) return false

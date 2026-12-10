@@ -30,6 +30,9 @@ class UpdateMathTest {
         assertTrue(UpdateMath.validUrl("https://github.com/ohadsam/x/releases/download/latest/a.apk"))
         assertTrue(UpdateMath.validUrl("https://objects.githubusercontent.com/github-production/abc?X=1"))
         assertTrue(UpdateMath.validUrl("https://release-assets.githubusercontent.com/a/b"))
+        // the signed redirect GitHub really answers with is 500+ characters long (it made "check for updates" fail for every user)
+        assertTrue(UpdateMath.validUrl("https://objects.githubusercontent.com/github-production-release-asset-2e65be/1/" + "a".repeat(450) + "?X=1"))
+        assertFalse(UpdateMath.validUrl("https://github.com/" + "a".repeat(2100)))
         for (bad in listOf("http://github.com/a", "https://github.com.evil.com/a", "https://evilgithub.com/a", "https://user@github.com/a", "https://github.com:8443/a", "https://evil.com/github.com", "ftp://github.com/a", "", "https://"))
             assertFalse(UpdateMath.validUrl(bad), bad)
     }

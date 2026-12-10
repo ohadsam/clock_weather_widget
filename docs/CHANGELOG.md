@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.14.2
+- FIX: "Check for updates" (and the daily check, and downloading our other apps) always said "no connection": GitHub answers a release download with a redirect to a signed address of about 500 characters and the safety check rejected anything over 400. The limit is now 2048 (hosts are still only github.com / githubusercontent.com over HTTPS); test with a 500+ character redirect.
+
 ## 0.14.1
 - FIX: the widget (and the weather card, Today card and watch tile) reported rain from hours that had already passed ("rain chance 12 hours ago"); the rain chance and the sky now come only from the hours still ahead today (`Forecast.todayRemaining`, tested). The weather screen's day detail is unchanged (it is a whole-day view on purpose).
 
