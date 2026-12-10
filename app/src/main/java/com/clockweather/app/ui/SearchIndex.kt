@@ -2,6 +2,8 @@ package com.clockweather.app.ui
 
 import android.content.Context
 import com.clockweather.core.dashboard.DashTile
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import com.clockweather.core.search.SearchText
 
 /** Where a search result leads. */
