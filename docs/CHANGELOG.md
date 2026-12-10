@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.16.2
+- NEW: the flip-card clock shows two more cards peeking out behind each digit card (darker, slightly narrower), like the stack of pages in the original HTC clock.
+
 ## 0.16.1
 - FIX: choosing a colour look changed almost nothing on a bare wallpaper (the digital / minimal clock and the date text always used the palette's near-white text colour). The big digits now fade from the palette accent to its light colour, and the rounded panels carry a soft diagonal tint of the accent, so every look is visible in the widget and the preview.
 - FIX: the parked-vehicles row is placed right after the weather panel (before date, alarm and agenda) and is 26 dp tall, so small widgets no longer drop it for lack of room.

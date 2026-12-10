@@ -184,7 +184,15 @@ object WidgetRenderer {
             val from = st.flipFrom
             val pairs = listOf(0 to 1, 2 to 3)
             pairs.forEachIndexed { i, (a, b) ->
-                val box = RectF(left + i * (cw + gap), top, left + i * (cw + gap) + cw, top + ch)
+                // two more cards peek out above the front one, as if the flip clock were a stack of pages (like the classic HTC clock)
+                val layer = dp(3.5f)
+                val box = RectF(left + i * (cw + gap), top + 2f * layer, left + i * (cw + gap) + cw, top + ch)
+                for (k in 2 downTo 1) {
+                    val shade = if (k == 2) 0.38f else 0.2f
+                    val back = RectF(box.left + k * layer * 1.2f, box.top - k * layer, box.right - k * layer * 1.2f, box.centerY())
+                    p.reset(); p.isAntiAlias = true; p.color = mix(pal.cardTop, 0xFF000000.toInt(), shade)
+                    c.drawRoundRect(back, box.width() * 0.12f, box.width() * 0.12f, p)
+                }
                 val newText = if (use24 || i == 1) "${now[a]}${now[b]}" else "${now[a] * 10 + now[b]}".padStart(2, ' ').trim()
                 val animate = from != null && st.flipProgress < 1f && (from[a] != now[a] || from[b] != now[b])
                 if (!animate) { drawHalf(box, newText, top = true, scale = 1f); drawHalf(box, newText, top = false, scale = 1f); drawHinge(box) }
