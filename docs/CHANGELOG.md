@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.1
+- FIX: the week chart showed only two days because the app fetched a 3-day forecast (the cache could even start yesterday). The forecast is now fetched for 7 days (`OpenMeteo.DEFAULT_DAYS`, tested), and the week page refreshes an older short cache by itself and re-reads it while it arrives; if the server returns fewer days, the days it has are shown.
+- NEW: above every point of the chart the sky icon and the day's low/high ("16°/24°"; with more than three places only the numbers, staggered), and under the chart a table per place: day, sky, low - high, rain chance and millimetres, strongest wind and UV of the day (from the hourly data). Far-off days are dimmed in the table.
+
 ## 0.17.0
 - NEW: a week chart inside the weather screen (first tab, "📈 Week chart"): the next seven days of one to five saved places on a shared axis, animated (the temperature band and its dashed low line are revealed day by day; rain-chance bars grow up). Days with rain, heat (35 C+, "heat wave" for three hot days in a row) or cold (5 C or below) are marked; tap a day for the exact low/high, rain chance and millimetres of every place; plain advice lists rainy days, heat waves, the best day out (dry and 18-30 C) and, with several places, which is warmest, coolest and rainiest.
 - ACCURACY: every number is straight from the saved Open-Meteo forecast (nothing is invented; a day the forecast does not reach stays empty), days 6-7 are drawn with hollow dots and flagged "less certain", a forecast older than six hours is flagged with a warning, and the source and "rain is a chance, not a promise" are stated on the page. Model, marks and advice are pure :core code with tests.

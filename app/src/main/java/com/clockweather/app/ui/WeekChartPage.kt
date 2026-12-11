@@ -78,9 +78,15 @@ fun WeekChartPage(s: WidgetSettings) {
     var metric by rememberSaveable { mutableStateOf("temp") }
     var selectedDay by rememberSaveable { mutableIntStateOf(0) }
     val today = remember { LocalDate.now() }
-    val forecasts = remember(chosenIds) { all.filter { it.id in chosen }.map { it to WeatherRepository.cached(ctx, it.id) } }
-    val model = remember(chosenIds) { WeekChart.build(forecasts.map { (p, f) -> Triple(p.id, p.name, f) }, today) }
+    var reload by remember { mutableIntStateOf(0) }
+    val forecasts = remember(chosenIds, reload) { all.filter { it.id in chosen }.map { it to WeatherRepository.cached(ctx, it.id) } }
+    val model = remember(chosenIds, reload) { WeekChart.build(forecasts.map { (p, f) -> Triple(p.id, p.name, f) }, today) }
     val nowSec = System.currentTimeMillis() / 1000
+    // an older cache holds only three days: fetch the full week once, then re-read the cache a few times while it arrives
+    val short = !model.isEmpty && model.series.any { it.knownDays < 6 }
+    LaunchedEffect(short, chosenIds) {
+        if (short) { com.clockweather.app.data.WeatherWorker.refreshNow(ctx); repeat(8) { kotlinx.coroutines.delay(4000); reload++ } }
+    }
 
     LazyColumn(Modifier.fillMaxWidth(), contentPadding = PaddingValues(bottom = 24.dp)) {
         item { Text(stringResource(R.string.week_title), Modifier.padding(horizontal = 16.dp, vertical = 8.dp), style = MaterialTheme.typography.titleMedium) }
@@ -136,6 +142,8 @@ fun WeekChartPage(s: WidgetSettings) {
                     }
                 }
             }
+            // the same week as a table, one block per place, a little more detailed than the chart
+            item { WeekTable(model, today, s.fahrenheit, hebrew) }
             // how fresh each forecast is, and a warning when it is old
             item {
                 Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -162,14 +170,14 @@ private fun WeekCanvas(model: WeekModel, rain: Boolean, fahrenheit: Boolean, heb
     val grid = ink.copy(alpha = 0.12f)
     val paint = remember { android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { textAlign = android.graphics.Paint.Align.CENTER } }
     val n = model.dates.size
-    Canvas(Modifier.fillMaxWidth().height(250.dp).semantics { contentDescription = description }.pointerInput(n, hebrew) {
+    Canvas(Modifier.fillMaxWidth().height(300.dp).semantics { contentDescription = description }.pointerInput(n, hebrew) {
         detectTapGestures { pos ->
             val padL = 28.dp.toPx(); val padR = 28.dp.toPx(); val w = size.width - padL - padR
             val col = ((pos.x - padL) / (w / n)).toInt().coerceIn(0, n - 1)
             onSelect(if (hebrew) n - 1 - col else col)
         }
     }) {
-        val padL = 28.dp.toPx(); val padR = 28.dp.toPx(); val top = 30.dp.toPx(); val bottom = size.height - 44.dp.toPx()
+        val padL = 28.dp.toPx(); val padR = 28.dp.toPx(); val top = 62.dp.toPx(); val bottom = size.height - 44.dp.toPx()
         val plotW = size.width - padL - padR
         val colW = plotW / n
         // in Hebrew the week runs right to left, like the rest of the screen
@@ -224,13 +232,20 @@ private fun WeekCanvas(model: WeekModel, rain: Boolean, fahrenheit: Boolean, heb
                 }
                 // a dot per day (hollow for the less certain days 6-7), drawn once the line has passed it
                 val shown = ((p - 0.15f) / 0.85f).coerceIn(0f, 1f)
+                // above every point: the sky icon, then the day's low and high ("16°/24°"); crowded charts stagger the labels and keep icons to three places
+                val crowded = model.series.size > 2
                 maxPts.forEach { (i, pt, c) ->
                     val order = if (hebrew) n - 1 - i else i
                     if (order / n.toFloat() > shown) return@forEach
                     if (WeekChart.lowConfidence(i)) { drawCircle(color, 4.5.dp.toPx(), pt, style = Stroke(1.8.dp.toPx())) } else drawCircle(color, 4.5.dp.toPx(), pt)
-                    if (model.series.size == 1) {
-                        paint.color = ink.copy(alpha = shown).toArgb(); paint.textSize = 11.dp.toPx()
-                        drawIntoCanvas { it.nativeCanvas.drawText(TempFormat.short(c, fahrenheit), pt.x, pt.y - 9.dp.toPx(), paint) }
+                    val mn = ser.minC[i]
+                    paint.color = (if (model.series.size == 1) ink else color).copy(alpha = shown).toArgb(); paint.textSize = (if (crowded) 9.dp else 10.5.dp).toPx()
+                    val ly = (pt.y - 9.dp.toPx() - si * 11.dp.toPx()).coerceAtLeast(24.dp.toPx())
+                    val text = if (mn != null) TempFormat.short(mn, fahrenheit) + "/" + TempFormat.short(c, fahrenheit) else TempFormat.short(c, fahrenheit)
+                    drawIntoCanvas { it.nativeCanvas.drawText(text, pt.x, ly, paint) }
+                    if (model.series.size <= 3) {
+                        val icon = com.clockweather.core.weather.SkyEmoji.of(ser.sky.getOrNull(i))
+                        if (icon.isNotEmpty()) { paint.textSize = 14.dp.toPx(); paint.color = Color.Black.copy(alpha = shown).toArgb(); drawIntoCanvas { it.nativeCanvas.drawText(icon, pt.x, ly - 13.dp.toPx(), paint) } }
                     }
                 }
             }
@@ -247,5 +262,42 @@ private fun WeekCanvas(model: WeekModel, rain: Boolean, fahrenheit: Boolean, heb
             paint.textSize = 12.dp.toPx(); paint.color = ink.copy(alpha = p).toArgb()
             drawIntoCanvas { it.nativeCanvas.drawText(icons, x(i), bottom + 34.dp.toPx(), paint) }
         }
+    }
+}
+
+/** The week as a table per place: day, sky, low - high, rain chance and amount, strongest wind and UV of the day (from the hourly data when it is there). */
+@Composable
+private fun WeekTable(model: WeekModel, today: LocalDate, fahrenheit: Boolean, hebrew: Boolean) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        model.series.forEachIndexed { si, ser ->
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(10.dp).clip(CircleShape).background(LINE_COLORS[si % LINE_COLORS.size]))
+                        Text(" " + ser.name, style = MaterialTheme.typography.titleSmall)
+                    }
+                    Row(Modifier.fillMaxWidth()) {
+                        listOf(R.string.week_col_day to 2.1f, R.string.week_col_sky to 0.9f, R.string.week_col_temp to 1.9f, R.string.week_col_rain to 1.6f, R.string.week_col_wind to 1.1f, R.string.week_col_uv to 0.8f).forEach { (res, w) ->
+                            Text(stringResource(res), Modifier.weight(w), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f))
+                        }
+                    }
+                    model.dates.indices.forEach { i ->
+                        val mx = ser.maxC[i]; val mn = ser.minC[i]
+                        val faded = if (WeekChart.lowConfidence(i)) 0.7f else 1f
+                        val marks = ser.marks[i].joinToString("") { when (it) { DayMark.RAIN -> "🌧"; DayMark.HEAT -> "🔥"; DayMark.EXTREME_HEAT -> "🔥"; DayMark.COLD -> "🥶" } }
+                        Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
+                            val c = MaterialTheme.colorScheme.onSurface.copy(alpha = faded)
+                            Text(WeekChart.dayName(model.dates[i], today, hebrew).removePrefix(if (hebrew) "יום " else "") + (if (marks.isNotEmpty()) " $marks" else ""), Modifier.weight(2.1f), style = MaterialTheme.typography.bodySmall, color = c)
+                            Text(com.clockweather.core.weather.SkyEmoji.of(ser.sky.getOrNull(i)).ifEmpty { "–" }, Modifier.weight(0.9f), style = MaterialTheme.typography.bodyMedium)
+                            Text(if (mx != null && mn != null) TempFormat.short(mn, fahrenheit) + " – " + TempFormat.short(mx, fahrenheit) else "–", Modifier.weight(1.9f), style = MaterialTheme.typography.bodySmall, color = c)
+                            Text((ser.rainPct[i]?.let { "$it%" } ?: "–") + (ser.rainMm[i]?.takeIf { it >= 0.1 }?.let { " · " + "%.1f".format(java.util.Locale.ENGLISH, it) } ?: ""), Modifier.weight(1.6f), style = MaterialTheme.typography.bodySmall, color = c)
+                            Text(ser.windKmh.getOrNull(i)?.let { "${it.toInt()}" } ?: "–", Modifier.weight(1.1f), style = MaterialTheme.typography.bodySmall, color = c)
+                            Text(ser.uvMax.getOrNull(i)?.let { "${it.toInt()}" } ?: "–", Modifier.weight(0.8f), style = MaterialTheme.typography.bodySmall, color = c)
+                        }
+                    }
+                }
+            }
+        }
+        Text(stringResource(R.string.week_table_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f))
     }
 }

@@ -457,4 +457,11 @@
     <string name="week_advice">Advice from the forecast</string>
     <string name="week_stale">forecast is old, tap refresh</string>
     <string name="week_source">Source: Open-Meteo. Rain is a chance, not a promise, and later days are less certain (hollow dots).</string>
+    <string name="week_col_day">Day</string>
+    <string name="week_col_sky">Sky</string>
+    <string name="week_col_temp">Low – high</string>
+    <string name="week_col_rain">Rain (% · mm)</string>
+    <string name="week_col_wind">Wind</string>
+    <string name="week_col_uv">UV</string>
+    <string name="week_table_note">Wind in km/h (the day's peak); UV above 8 is very high. Far-off days are dimmed because they are less certain.</string>
 </resources>

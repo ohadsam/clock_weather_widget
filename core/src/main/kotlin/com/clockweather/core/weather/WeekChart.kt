@@ -11,7 +11,20 @@ data class WeekSeries(
     val placeId: String, val name: String,
     val maxC: List<Double?>, val minC: List<Double?>, val rainPct: List<Int?>, val rainMm: List<Double?>,
     val marks: List<Set<DayMark>>,
-)
+    val sky: List<Sky?> = emptyList(), val windKmh: List<Double?> = emptyList(), val uvMax: List<Double?> = emptyList(),
+) {
+    /** Days that actually have a forecast. */
+    val knownDays: Int get() = maxC.count { it != null }
+}
+
+/** One small symbol per sky, for the chart and the table. */
+object SkyEmoji {
+    fun of(sky: Sky?): String = when (sky) {
+        Sky.CLEAR -> "☀️"; Sky.MOSTLY_CLEAR -> "🌤"; Sky.PARTLY_CLOUDY -> "⛅"; Sky.OVERCAST -> "☁️"; Sky.FOG -> "🌫"
+        Sky.DRIZZLE -> "🌦"; Sky.RAIN, Sky.HEAVY_RAIN -> "🌧"; Sky.FREEZING_RAIN, Sky.HAIL -> "🌨"; Sky.SNOW -> "❄️"; Sky.THUNDERSTORM -> "⛈"
+        else -> ""
+    }
+}
 
 data class WeekModel(val dates: List<LocalDate>, val series: List<WeekSeries>, val axisMinC: Double, val axisMaxC: Double) {
     val isEmpty: Boolean get() = series.isEmpty() || dates.isEmpty()
@@ -53,7 +66,9 @@ object WeekChart {
             val byDate = f.days.associateBy { it.date }
             if (dates.none { it in byDate }) return@mapNotNull null
             val days = dates.map { byDate[it] }
-            WeekSeries(id, name, days.map { it?.maxC }, days.map { it?.minC }, days.map { it?.rainChancePct }, days.map { it?.rainSumMm }, days.map { it?.let(::marksOf).orEmpty() })
+            val hours = dates.map { f.hoursOf(it) }
+            WeekSeries(id, name, days.map { it?.maxC }, days.map { it?.minC }, days.map { it?.rainChancePct }, days.map { it?.rainSumMm }, days.map { it?.let(::marksOf).orEmpty() },
+                days.map { it?.sky }, hours.map { h -> h.mapNotNull { it.windKmh }.maxOrNull() }, hours.map { h -> h.mapNotNull { it.uvIndex }.maxOrNull() })
         }
         val all = series.flatMap { it.maxC + it.minC }.filterNotNull()
         val lo = (all.minOrNull() ?: 10.0); val hi = (all.maxOrNull() ?: 30.0)

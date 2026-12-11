@@ -1,5 +1,8 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.17.1 (2026-12-11, week chart: 7 days, labels, table)
+- Root cause of "only two days": `forecastUrl` default was 3 days. Existing caches stay short until the next refresh; the week page triggers one. Not verifiable here: that Open-Meteo returns 7 daily + 168 hourly entries within the 512 KB cap (it is far below), label overlap with 4-5 places on a real screen.
+
 ## Release check 0.17.0 (2026-12-11, week chart)
 - Done: `WeekChart` (core, pure, tested: marks, shared axis, advice, staleness, low confidence) + `WeekChartPage` (animated Canvas, multi-place chips, tap-a-day numbers, RTL mirrored by hand, contentDescription = the advice). CI is the compile gate.
 - Reviews: architecture (core pure, time a parameter), QA (no forecast -> empty state + per-place note; forecast shorter than 7 days -> nulls, never invented), UI/RTL (axis, bars and lines mirrored in Hebrew), security/performance (no new permission or host; Canvas only).

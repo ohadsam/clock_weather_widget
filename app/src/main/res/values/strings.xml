@@ -457,4 +457,11 @@
     <string name="week_advice">המלצות לפי התחזית</string>
     <string name="week_stale">התחזית ישנה, לחץ רענן</string>
     <string name="week_source">מקור: Open-Meteo. גשם הוא סיכוי ולא הבטחה, וימים רחוקים פחות מדויקים (מסומנים בעיגול ריק).</string>
+    <string name="week_col_day">יום</string>
+    <string name="week_col_sky">מזג</string>
+    <string name="week_col_temp">מינ׳ – מקס׳</string>
+    <string name="week_col_rain">גשם (% · מ״מ)</string>
+    <string name="week_col_wind">רוח</string>
+    <string name="week_col_uv">UV</string>
+    <string name="week_table_note">רוח בקמ״ש (השיא ביום), UV גבוה מ-8 הוא גבוה מאוד. ימים רחוקים מעומעמים כי הם פחות מדויקים.</string>
 </resources>

@@ -22,7 +22,10 @@ object OpenMeteo {
     const val GEOCODING_HOST = "geocoding-api.open-meteo.com"
     private const val MAX_BYTES = 512 * 1024
 
-    fun forecastUrl(lat: Double, lon: Double, days: Int = 3): String =
+    /** One week by default: the week chart needs seven days (the free API serves up to 16, the chart and cache keep 7). */
+    const val DEFAULT_DAYS = 7
+
+    fun forecastUrl(lat: Double, lon: Double, days: Int = DEFAULT_DAYS): String =
         "https://$HOST/v1/forecast?latitude=${coord(lat)}&longitude=${coord(lon)}" +
             "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m" +
             "&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,precipitation,weather_code,is_day,uv_index,wind_speed_10m,apparent_temperature" +

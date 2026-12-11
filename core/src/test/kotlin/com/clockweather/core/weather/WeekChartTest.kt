@@ -57,4 +57,17 @@ class WeekChartTest {
         assertTrue(WeekChart.advice(far, today, false, false).any { it.startsWith("ℹ") })
         assertEquals("Today", WeekChart.dayName(today, today, false)); assertEquals("מחר", WeekChart.dayName(today.plusDays(1), today, true))
     }
+
+    @Test fun carriesSkyWindAndUvPerDayAndKnowsHowManyDaysItHas() {
+        val h = HourPoint(today.plusDays(1).atTime(14, 0), 25.0, 10, 0.0, 40, Sky.CLEAR, true, uvIndex = 8.0, windKmh = 33.0)
+        val f = Forecast("a", ZoneId.of("Asia/Jerusalem"), 1_000L, null, listOf(day(0, 20.0, 10.0), day(1, 22.0, 12.0).copy(sky = Sky.RAIN)), listOf(h))
+        val s = WeekChart.build(listOf(Triple("a", "A", f)), today).series[0]
+        assertEquals(2, s.knownDays)
+        assertEquals(Sky.RAIN, s.sky[1]); assertEquals(33.0, s.windKmh[1]); assertEquals(8.0, s.uvMax[1]); assertEquals(null, s.windKmh[0])
+        assertEquals("🌧", SkyEmoji.of(Sky.RAIN)); assertEquals("", SkyEmoji.of(null))
+    }
+
+    @Test fun weatherIsFetchedForAWholeWeekByDefault() {
+        assertTrue("forecast_days=7" in OpenMeteo.forecastUrl(32.0, 34.8))
+    }
 }
