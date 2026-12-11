@@ -144,4 +144,14 @@ class RepoHygieneTest {
             for (name in listed) assertTrue(xml.contains("name=\"$name\""), "$name missing in $f")
         }
     }
+
+    @Test fun noUnescapedApostropheInStringResources() {
+        // aapt2 rejects a bare ' inside a string value (it broke CI more than once); write \\' instead
+        for (f in listOf("values", "values-en")) {
+            val bad = Regex("<string name=\"(\\w+)\"[^>]*>([^<]*)</string>").findAll(read("app/src/main/res/$f/strings.xml"))
+                .filter { m -> val v = m.groupValues[2]; !(v.startsWith("\"") && v.endsWith("\"")) && Regex("(?<!\\\\)'").containsMatchIn(v) }
+                .map { it.groupValues[1] }.toList()
+            assertTrue(bad.isEmpty(), "unescaped apostrophe in $f: $bad")
+        }
+    }
 }

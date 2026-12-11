@@ -17,5 +17,11 @@ dependencies {
 
 tasks.test {
     useJUnit()
+    // the repo-hygiene tests read docs, app sources/resources and workflows: declare them so edits there re-run the tests (and are never served from the cache)
+    inputs.dir(rootProject.layout.projectDirectory.dir("app/src")).optional()
+    inputs.dir(rootProject.layout.projectDirectory.dir("wear/src")).optional()
+    inputs.dir(rootProject.layout.projectDirectory.dir("docs")).optional()
+    inputs.dir(rootProject.layout.projectDirectory.dir(".github")).optional()
+    inputs.files(rootProject.layout.projectDirectory.files("README.md", "AGENT.md", "CLAUDE.md", "app/build.gradle.kts", "wear/build.gradle.kts"))
     testLogging { events("failed"); showStandardStreams = false; exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
 }

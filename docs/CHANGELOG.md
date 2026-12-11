@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.17.1
+- FIX (build): an unescaped apostrophe in an English string broke the release build; a hygiene test now catches it locally, and the :core test task declares docs/app/workflows as inputs so edits there can no longer be hidden by Gradle's test cache.
 - FIX: the week chart showed only two days because the app fetched a 3-day forecast (the cache could even start yesterday). The forecast is now fetched for 7 days (`OpenMeteo.DEFAULT_DAYS`, tested), and the week page refreshes an older short cache by itself and re-reads it while it arrives; if the server returns fewer days, the days it has are shown.
 - NEW: above every point of the chart the sky icon and the day's low/high ("16°/24°"; with more than three places only the numbers, staggered), and under the chart a table per place: day, sky, low - high, rain chance and millimetres, strongest wind and UV of the day (from the hourly data). Far-off days are dimmed in the table.
 

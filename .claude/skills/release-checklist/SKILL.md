@@ -55,7 +55,7 @@ gradle :core:test            # sandbox: all pure logic, docs file-map test, i18n
 # CI only (no Android SDK here): :app:testDebugUnitTest, lintDebug, ktlint/detekt, assembleDebug/Release, emulator UI tests + screenshots
 ```
 New logic => unit test with the code; new flow => UI test; fixed bug => regression test. Kotlin cannot be compiled for `:app` in the sandbox - read the diff by eye, push, read the CI log (`mcp__github__get_job_logs`, grep `e: `/`FAILED`), never claim success from eyeballing. After a `/simplify` pass that deletes "dead" Kotlin, grep every deleted name first.
-Known Kotlin gotchas: block comments nest (never write `/*` inside KDoc); unescaped apostrophe in strings.xml; KSP flake `Expected start of the object` = re-run; lint prints only a count (print the report file).
+Known Kotlin gotchas: block comments nest (never write `/*` inside KDoc); unescaped apostrophe in strings.xml (now caught locally by `RepoHygieneTest.noUnescapedApostropheInStringResources`; write `\'`, also when generating strings from Python); KSP flake `Expected start of the object` = re-run; lint prints only a count (print the report file).
 
 ## 6b. Updates, permissions, background - verify every release
 1. Same `applicationId`, same signing certificate (CI step compares with the published APK), higher `versionCode`.
