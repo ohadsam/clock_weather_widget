@@ -113,7 +113,7 @@ open class ClockWidgetProvider : AppWidgetProvider() {
 
     /** Clock kinds that have at least one placed widget whose effective clock style (global + its own override) is [style]. */
     private fun kindsWithStyle(context: Context, manager: AppWidgetManager, settings: com.clockweather.core.widget.WidgetSettings, style: ClockStyle): Set<WidgetKind> =
-        idsByKind(context, manager).filter { (k, ids) -> (k == WidgetKind.CLASSIC || k == WidgetKind.CLOCK) && ids.any { settings.forWidget(it).clockStyle == style } }.map { it.first }.toSet()
+        idsByKind(context, manager).filter { (k, ids) -> (k == WidgetKind.CLASSIC || k == WidgetKind.CLOCK || k == WidgetKind.TILE_CLOCK || k == WidgetKind.WIDE_CLOCK_WEATHER) && ids.any { settings.forWidget(it).clockStyle == style } }.map { it.first }.toSet()
 
     /** On the hour the pocket watch lid opens (1 s). Only for clock kinds with the pocket style, screen on, animations not calmed. */
     private fun playLidOpening(context: Context, manager: AppWidgetManager, settings: com.clockweather.core.widget.WidgetSettings, screenOn: Boolean, now: Instant) {
@@ -136,7 +136,7 @@ open class ClockWidgetProvider : AppWidgetProvider() {
         val f = settings.activePlaceId?.let { WeatherRepository.cached(context, it) } ?: return
         val sky = f.current?.sky ?: f.today(now)?.sky ?: return
         if (!WeatherAnim.has(WeatherAnim.key(sky, f.current?.isDay ?: true))) return
-        val weatherKinds = setOf(WidgetKind.CLASSIC, WidgetKind.WEATHER, WidgetKind.STRIP)
+        val weatherKinds = setOf(WidgetKind.CLASSIC, WidgetKind.WEATHER, WidgetKind.STRIP, WidgetKind.TILE_WEATHER, WidgetKind.WIDE_CLOCK_WEATHER)
         val targets = idsByKind(context, manager).filter { it.first in weatherKinds }
         if (targets.isEmpty()) return
         for (i in 0 until WeatherAnim.FRAMES) {
@@ -161,6 +161,12 @@ open class ClockWidgetProvider : AppWidgetProvider() {
             WeatherWidgetProvider::class.java to WidgetKind.WEATHER,
             AgendaWidgetProvider::class.java to WidgetKind.AGENDA,
             StripWidgetProvider::class.java to WidgetKind.STRIP,
+            TileClockWidgetProvider::class.java to WidgetKind.TILE_CLOCK,
+            TileWeatherWidgetProvider::class.java to WidgetKind.TILE_WEATHER,
+            TileDateWidgetProvider::class.java to WidgetKind.TILE_DATE,
+            TileNextWidgetProvider::class.java to WidgetKind.TILE_NEXT,
+            TileSunWidgetProvider::class.java to WidgetKind.TILE_SUN,
+            WideClockWeatherWidgetProvider::class.java to WidgetKind.WIDE_CLOCK_WEATHER,
         )
 
         private fun idsByKind(context: Context, manager: AppWidgetManager): List<Pair<WidgetKind, IntArray>> =
@@ -238,6 +244,9 @@ open class ClockWidgetProvider : AppWidgetProvider() {
         private fun musicAction(context: Context, action: String, code: Int): PendingIntent =
             PendingIntent.getBroadcast(context, code, Intent(context, MusicActionReceiver::class.java).setAction(action), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
 
+        /** Current size of one placed widget in dp (for the "too small" suggestion in settings). */
+        fun sizeOf(context: Context, id: Int): Pair<Int, Int> = sizeDp(AppWidgetManager.getInstance(context).getAppWidgetOptions(id), context)
+
         private fun sizeDp(o: Bundle, context: Context): Pair<Int, Int> {
             val portrait = context.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT
             val w = if (portrait) o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250) else o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, 250)
@@ -263,3 +272,21 @@ class AgendaWidgetProvider : ClockWidgetProvider() { override val kind = WidgetK
 
 /** One slim row: time, date, temperature. */
 class StripWidgetProvider : ClockWidgetProvider() { override val kind = WidgetKind.STRIP }
+
+/** Small clock widget. */
+class TileClockWidgetProvider : ClockWidgetProvider() { override val kind = WidgetKind.TILE_CLOCK }
+
+/** Small weather widget. */
+class TileWeatherWidgetProvider : ClockWidgetProvider() { override val kind = WidgetKind.TILE_WEATHER }
+
+/** Hebrew date widget. */
+class TileDateWidgetProvider : ClockWidgetProvider() { override val kind = WidgetKind.TILE_DATE }
+
+/** Alarm and event widget. */
+class TileNextWidgetProvider : ClockWidgetProvider() { override val kind = WidgetKind.TILE_NEXT }
+
+/** Sun and Shabbat widget. */
+class TileSunWidgetProvider : ClockWidgetProvider() { override val kind = WidgetKind.TILE_SUN }
+
+/** Clock and weather widget. */
+class WideClockWeatherWidgetProvider : ClockWidgetProvider() { override val kind = WidgetKind.WIDE_CLOCK_WEATHER }

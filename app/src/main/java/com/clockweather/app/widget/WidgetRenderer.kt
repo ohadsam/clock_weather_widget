@@ -141,8 +141,15 @@ object WidgetRenderer {
             when (s.clockStyle) {
                 ClockStyle.FLIP -> drawFlip(r)
                 ClockStyle.DIGITAL -> {
-                    val tf = numberTypeface(Typeface.create("sans-serif-thin", Typeface.NORMAL))
-                    if (!(s.goldenClock && r.width() >= r.height() * 1.05f)) drawBigText(r, timeText(), tf)
+                    val tf = digitalTypeface()
+                    if (s.digitalStyle == "stacked" && !s.goldenClock) drawStackedDigital(r, tf)
+                    else if (s.digitalStyle == "pill" && !s.goldenClock) {
+                        val pill = RectF(r.left + r.width() * 0.04f, r.top + r.height() * 0.1f, r.right - r.width() * 0.04f, r.bottom - r.height() * 0.1f)
+                        p.reset(); p.isAntiAlias = true; p.color = withAlpha(pal.cardTop, 200); p.setShadowLayer(dp(4f), 0f, dp(2f), 0x44000000)
+                        c.drawRoundRect(pill, pill.height() / 2f, pill.height() / 2f, p); p.clearShadowLayer()
+                        drawBigText(RectF(pill.left + pill.height() * 0.3f, pill.top + pill.height() * 0.08f, pill.right - pill.height() * 0.3f, pill.bottom - pill.height() * 0.08f), timeText(), tf)
+                    }
+                    else if (!(s.goldenClock && r.width() >= r.height() * 1.05f)) drawBigText(r, timeText(), tf)
                     else {
                         // a small decorative gold pocket watch (open, lid animates on the hour) beside the big digital time, at the end side
                         val side = minOf(r.height() * 0.34f, r.width() * 0.16f).coerceAtLeast(dp(28f))
@@ -162,6 +169,23 @@ object WidgetRenderer {
             val dg = digits()
             val hh = if (use24) "${dg[0]}${dg[1]}" else "${dg[0] * 10 + dg[1]}"
             return "$hh:${dg[2]}${dg[3]}"
+        }
+
+        /** Typeface of the digital clock for the chosen [WidgetSettings.digitalStyle] (an explicit number font still wins). */
+        fun digitalTypeface(): Typeface = when (s.digitalStyle) {
+            "bold" -> numberTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL))
+            "mono" -> numberTypeface(Typeface.create("monospace", Typeface.BOLD))
+            "pill" -> numberTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL))
+            else -> numberTypeface(Typeface.create("sans-serif-thin", Typeface.NORMAL))
+        }
+
+        /** Hours over minutes, two big lines (needs a tall area; falls back to one line in a wide, short one). */
+        fun drawStackedDigital(r: RectF, tf: Typeface) {
+            val d = digits()
+            if (r.height() < r.width() * 0.5f) { drawBigText(r, timeText(), tf); return }
+            val half = r.height() / 2f
+            drawBigText(RectF(r.left, r.top, r.right, r.top + half), (if (!use24 && d[0] == 0) "${d[1]}" else "${d[0]}${d[1]}"), tf)
+            drawBigText(RectF(r.left, r.top + half, r.right, r.bottom), "${d[2]}${d[3]}", tf)
         }
 
         fun drawBigText(r: RectF, text: String, tf: Typeface) {
@@ -267,17 +291,67 @@ object WidgetRenderer {
                 p.style = Paint.Style.FILL
             }
             p.color = pal.digit; p.strokeCap = Paint.Cap.ROUND
-            for (i in 0 until 12) {
-                val a = Math.toRadians(i * 30.0 - 90.0); val big = i % 3 == 0
-                p.strokeWidth = dp(if (big) 2.4f else 1.2f)
-                val r1 = rad * (if (big) 0.8f else 0.88f); val r2 = rad * 0.95f
-                c.drawLine(cx + cos(a).toFloat() * r1, cy + sin(a).toFloat() * r1, cx + cos(a).toFloat() * r2, cy + sin(a).toFloat() * r2, p)
-            }
+            drawDial(cx, cy, rad)
             val min = local.minute + local.second / 60f
             val hr = (local.hour % 12) + min / 60f
-            hand(cx, cy, rad * 0.5f, hr * 30f, dp(4.5f))
-            hand(cx, cy, rad * 0.78f, min * 6f, dp(3f))
+            drawHands(cx, cy, rad, hr * 30f, min * 6f)
             p.color = pal.accent; c.drawCircle(cx, cy, dp(4.5f), p)
+        }
+
+        /** Dial marks for the chosen [WidgetSettings.analogFace]. */
+        fun drawDial(cx: Float, cy: Float, rad: Float) {
+            val face = com.clockweather.core.widget.AnalogFace.byId(s.analogFace)
+            p.color = pal.digit; p.style = Paint.Style.FILL
+            for (i in 0 until 12) {
+                val a = Math.toRadians(i * 30.0 - 90.0); val big = i % 3 == 0
+                val ca = cos(a).toFloat(); val sa = sin(a).toFloat()
+                when (face) {
+                    com.clockweather.core.widget.AnalogFace.MODERN -> {
+                        if (big) { p.strokeWidth = dp(3f); c.drawLine(cx + ca * rad * 0.84f, cy + sa * rad * 0.84f, cx + ca * rad * 0.94f, cy + sa * rad * 0.94f, p) }
+                    }
+                    com.clockweather.core.widget.AnalogFace.MINIMAL -> if (big) { p.strokeWidth = dp(2.6f); c.drawLine(cx + ca * rad * 0.78f, cy + sa * rad * 0.78f, cx + ca * rad * 0.95f, cy + sa * rad * 0.95f, p) }
+                    com.clockweather.core.widget.AnalogFace.DOTS -> c.drawCircle(cx + ca * rad * 0.88f, cy + sa * rad * 0.88f, dp(if (big) 3.2f else 1.8f), p)
+                    com.clockweather.core.widget.AnalogFace.BAR -> { p.strokeWidth = dp(if (big) 4.5f else 2.2f); c.drawLine(cx + ca * rad * (if (big) 0.74f else 0.84f), cy + sa * rad * (if (big) 0.74f else 0.84f), cx + ca * rad * 0.95f, cy + sa * rad * 0.95f, p) }
+                    com.clockweather.core.widget.AnalogFace.NUMBERS, com.clockweather.core.widget.AnalogFace.ROMAN -> {
+                        val n = if (i == 0) 12 else i
+                        val label = if (face == com.clockweather.core.widget.AnalogFace.ROMAN) com.clockweather.core.widget.DialNumerals.roman(n) else "$n"
+                        p.reset(); p.isAntiAlias = true; p.color = pal.digit; p.textAlign = Paint.Align.CENTER
+                        p.typeface = if (face == com.clockweather.core.widget.AnalogFace.ROMAN) Typeface.create("serif", Typeface.BOLD) else Typeface.create("sans-serif-medium", Typeface.NORMAL)
+                        p.textSize = rad * (if (face == com.clockweather.core.widget.AnalogFace.ROMAN) 0.17f else 0.2f)
+                        val fm = p.fontMetrics
+                        c.drawText(label, cx + ca * rad * 0.76f, cy + sa * rad * 0.76f - (fm.ascent + fm.descent) / 2f, p)
+                        p.reset(); p.isAntiAlias = true; p.color = pal.digit; p.strokeCap = Paint.Cap.ROUND
+                    }
+                    else -> {
+                        p.strokeWidth = dp(if (big) 2.4f else 1.2f)
+                        val r1 = rad * (if (big) 0.8f else 0.88f); val r2 = rad * 0.95f
+                        c.drawLine(cx + ca * r1, cy + sa * r1, cx + ca * r2, cy + sa * r2, p)
+                    }
+                }
+            }
+        }
+
+        /** Hour and minute hand for the chosen [WidgetSettings.analogHands]. */
+        fun drawHands(cx: Float, cy: Float, rad: Float, hourDeg: Float, minDeg: Float) {
+            when (com.clockweather.core.widget.AnalogHands.byId(s.analogHands)) {
+                com.clockweather.core.widget.AnalogHands.ROUND -> { hand(cx, cy, rad * 0.5f, hourDeg, dp(4.5f)); hand(cx, cy, rad * 0.78f, minDeg, dp(3f)) }
+                com.clockweather.core.widget.AnalogHands.SLIM -> { hand(cx, cy, rad * 0.5f, hourDeg, dp(2.4f)); hand(cx, cy, rad * 0.8f, minDeg, dp(1.6f)) }
+                com.clockweather.core.widget.AnalogHands.BOLD -> { hand(cx, cy, rad * 0.46f, hourDeg, dp(7f)); hand(cx, cy, rad * 0.74f, minDeg, dp(5f)) }
+                com.clockweather.core.widget.AnalogHands.SWORD -> { sword(cx, cy, rad * 0.52f, hourDeg, dp(7f)); sword(cx, cy, rad * 0.82f, minDeg, dp(5.5f)) }
+            }
+        }
+
+        /** A tapered blade: wide near the centre, a point at the tip, and a short tail behind the pivot. */
+        fun sword(cx: Float, cy: Float, len: Float, deg: Float, width: Float) {
+            val a = Math.toRadians(deg - 90.0); val ca = cos(a).toFloat(); val sa = sin(a).toFloat()
+            val nx = -sa; val ny = ca
+            val path = android.graphics.Path()
+            path.moveTo(cx - ca * len * 0.14f, cy - sa * len * 0.14f)
+            path.lineTo(cx + nx * width / 2f + ca * len * 0.12f, cy + ny * width / 2f + sa * len * 0.12f)
+            path.lineTo(cx + ca * len, cy + sa * len)
+            path.lineTo(cx - nx * width / 2f + ca * len * 0.12f, cy - ny * width / 2f + sa * len * 0.12f)
+            path.close()
+            p.color = pal.digit; p.style = Paint.Style.FILL; c.drawPath(path, p)
         }
 
         fun hand(cx: Float, cy: Float, len: Float, deg: Float, width: Float, color: Int = pal.digit) {

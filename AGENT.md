@@ -1,5 +1,9 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.18.0 (2026-12-11, widget variants)
+- Done: 6 new `WidgetKind`s (+ providers, info XMLs, manifest receivers, strings), `WidgetFit` (pure, tested) shown per widget in Settings, procedural analog faces/hands + digital styles. Reviews: architecture (logic in core, renderer only draws), QA (every kind plans to a non-empty widget, tested), UI/RTL (chips reuse ChipRow), security (no new permission or host), performance (draw code only).
+- Not verifiable here: how tiles look at 2x1/2x2, label overlap on the numbers/roman dials, stacked/pill digital in odd sizes, the cell estimate (73 dp per cell) on other launchers.
+- Open: round 10 art (painted dials, tile previews) waits for the owner.
 ## Release check 0.17.2 (2026-12-11, candle lighting 20 min)
 - `Zmanim.candleMinutesFor`: 40 near Jerusalem, 20 elsewhere in Israel (bounding box), 18 abroad. Haifa's customary 30 not applied. Tests updated; CI is the only gate.
 

@@ -14,7 +14,19 @@ enum class WidgetKind(val id: String, val he: String, val en: String) {
     /** Today's events first (a list when tall), date and next alarm. */
     AGENDA("agenda", "יומן ושעון מעורר", "Agenda and alarm"),
     /** One wide thin row: time, date and temperature. */
-    STRIP("strip", "פס צר", "Slim strip");
+    STRIP("strip", "פס צר", "Slim strip"),
+    /** Small square (2x2): the clock and the date line only. */
+    TILE_CLOCK("tile_clock", "שעון קטן (2x2)", "Small clock (2x2)"),
+    /** Small tile (2x1 / 2x2): the weather panel only. */
+    TILE_WEATHER("tile_weather", "מזג אוויר קטן", "Small weather"),
+    /** Small tile: Gregorian and Hebrew date with the holiday. */
+    TILE_DATE("tile_date", "תאריך עברי ולועזי", "Hebrew and Gregorian date"),
+    /** Small tile: next alarm and the next event. */
+    TILE_NEXT("tile_next", "מעורר ואירוע הבא", "Next alarm and event"),
+    /** Small tile: sunrise, sunset and Shabbat times. */
+    TILE_SUN("tile_sun", "שקיעה וזמני שבת", "Sun and Shabbat times"),
+    /** Wide (4x2): the clock, the date and the weather panel. */
+    WIDE_CLOCK_WEATHER("wide_clock_weather", "שעון ומזג אוויר (4x2)", "Clock and weather (4x2)");
 
     fun shape(s: WidgetSettings): WidgetSettings = when (this) {
         CLASSIC -> s
@@ -22,6 +34,21 @@ enum class WidgetKind(val id: String, val he: String, val en: String) {
         WEATHER -> s.copy(showClock = false, showWeather = true, showAgenda = false, showMusic = false, showWorldClocks = false, showAlarm = false)
         AGENDA -> s.copy(showClock = false, showWeather = false, showAgenda = true, showWorldClocks = false, showSunTimes = false, showSteps = false)
         STRIP -> s
+        TILE_CLOCK -> s.copy(showClock = true, showWeather = false, showAgenda = false, showMusic = false, showWorldClocks = false, showAlarm = false, showSteps = false, showSunTimes = false, showShabbatTimes = false, showTimers = false, showParkingRow = false, showHebrewDate = false, showHolidays = false)
+        TILE_WEATHER -> s.copy(showClock = false, showWeather = true, showHourly = false, showAgenda = false, showMusic = false, showWorldClocks = false, showAlarm = false, showSteps = false, showSunTimes = false, showShabbatTimes = false, showTimers = false, showParkingRow = false, showGregorianDate = false, showHebrewDate = false, showHolidays = false)
+        TILE_DATE -> s.copy(showClock = false, showWeather = false, showAgenda = false, showMusic = false, showWorldClocks = false, showAlarm = false, showSteps = false, showSunTimes = false, showShabbatTimes = false, showTimers = false, showParkingRow = false, showGregorianDate = true, showHebrewDate = true, showHolidays = true)
+        TILE_NEXT -> s.copy(showClock = false, showWeather = false, showAgenda = true, showMusic = false, showWorldClocks = false, showAlarm = true, showSteps = false, showSunTimes = false, showShabbatTimes = false, showTimers = false, showParkingRow = false, showGregorianDate = false, showHebrewDate = false, showHolidays = false)
+        TILE_SUN -> s.copy(showClock = false, showWeather = false, showAgenda = false, showMusic = false, showWorldClocks = false, showAlarm = false, showSteps = false, showSunTimes = true, showShabbatTimes = true, showTimers = false, showParkingRow = false, showGregorianDate = false, showHebrewDate = false, showHolidays = false)
+        WIDE_CLOCK_WEATHER -> s.copy(showClock = true, showWeather = true, showAgenda = false, showMusic = false, showWorldClocks = false, showAlarm = false, showSteps = false, showSunTimes = false, showShabbatTimes = false, showTimers = false, showParkingRow = false)
+    }
+
+    /** The next bigger kind that holds more of what the owner asked for (null when this is already the full dashboard). */
+    fun upgrade(): WidgetKind? = when (this) {
+        TILE_CLOCK -> WIDE_CLOCK_WEATHER
+        TILE_WEATHER, TILE_DATE, TILE_NEXT, TILE_SUN -> CLASSIC
+        WIDE_CLOCK_WEATHER, CLOCK, WEATHER, AGENDA -> CLASSIC
+        STRIP -> CLOCK
+        CLASSIC -> null
     }
 }
 

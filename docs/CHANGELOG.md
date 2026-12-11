@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.18.0
+- NEW: six small widget types in the launcher picker: small clock (2x2), small weather, Hebrew + Gregorian date, next alarm and event, sun and Shabbat times (all 2x1/2x2), and a medium clock + weather (4x2). Each shows only what its name says (`WidgetKind.shape`), so a small home screen is not crowded.
+- NEW: "too small" help. Settings -> Widgets on my home screen tells, per placed widget, what its size hides (e.g. "Agenda, Sun and steps") and suggests either a taller size (in launcher cells) or the bigger widget type (`WidgetFit`, pure and tested; says when the width is the problem).
+- NEW: seven analog dials (classic, minimal, numbers, roman, dots, modern, bold bars), four hand styles (round, sword, slim, bold) and five digital designs (thin, bold, mono, hours over minutes, in a pill): `analogFace`, `analogHands`, `digitalStyle`. All drawn in code, so they work at every size.
+- DOCS: ChatGPT round 10 prompt (6 painted dials + 6 picker previews) registered as waiting.
+- Not verifiable here: how each tile and dial looks on a phone (CI proves it compiles and the pure logic).
 ## 0.17.2
 - CHANGE: candle lighting is 20 minutes before sunset in Israeli places (was 18); Jerusalem stays 40 and places abroad keep 18 (`Zmanim.DEFAULT_CANDLE_MINUTES`, `DIASPORA_CANDLE_MINUTES`; tested).
 

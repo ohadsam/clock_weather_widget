@@ -164,6 +164,12 @@ data class WidgetSettings(
     val elementColors: Map<String, String> = emptyMap(),
     /** With the digital clock: a small analog pocket watch beside the time. */
     val goldenClock: Boolean = false,
+    /** [AnalogFace.id]: dial of the analog clock. */
+    val analogFace: String = "classic",
+    /** [AnalogHands.id]: hands of the analog clock. */
+    val analogHands: String = "round",
+    /** [DigitalStyle.id]: layout of the digital clock. */
+    val digitalStyle: String = "thin",
 ) {
     fun sanitized(): WidgetSettings {
         val cleanPlaces = places.asSequence()
@@ -215,6 +221,9 @@ data class WidgetSettings(
             textPlatePct = textPlatePct.coerceIn(0, 100),
             textScalePct = textScalePct.coerceIn(70, 160),
             textFont = NumberFont.byId(textFont).id,
+            analogFace = AnalogFace.byId(analogFace).id,
+            analogHands = AnalogHands.byId(analogHands).id,
+            digitalStyle = DigitalStyle.byId(digitalStyle).id,
             elementColors = elementColors.filter { (k, v) -> k in TEXT_ELEMENTS && v in TEXT_COLORS }.toMap(),
             stepsDailyGoal = stepsDailyGoal.coerceIn(1000, 30000),
             parkedReminderHours = parkedReminderHours.coerceIn(0, 48),

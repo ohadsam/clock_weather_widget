@@ -68,6 +68,9 @@ Scope: **W** = affects the home-screen widget, **D** = the in-app dashboard, **S
 | `textFont` | `String` | `default` | Font of loose text on the wallpaper (same ids as `numberFont`). |
 | `elementColors` | `Map<String,String>` | `{}` | Colour per text line (`date`, `alarm`, `timers`, `world`, `times`, `footer`); a missing line follows `textColor`. |
 | `textPlatePct` | `Int` | `0` | Opacity of a soft plate behind that text (0 = none). |
+| `analogFace` | `String` | `"classic"` | Analog dial: classic, minimal, numbers, roman, dots, modern, bar. |
+| `analogHands` | `String` | `"round"` | Analog hands: round, sword, slim, bold. |
+| `digitalStyle` | `String` | `"thin"` | Digital clock design: thin, bold, mono, stacked (hours over minutes), pill. |
 | `goldenClock` | `Boolean` | `false` | Digital clock: a small analog pocket watch beside the time (wide widgets). |
 | `weeklyBackup` | `Boolean` | `false` | Write ClockWise-backup.txt to Downloads once a week (Android 10+, no permission). |
 | `parkedReminderHours` | `Int` | `0` | Notify once when a FindMyCar vehicle has been parked this many hours; 0 = off. |

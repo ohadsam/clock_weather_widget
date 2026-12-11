@@ -3,7 +3,7 @@
 What the app does, where the code is, which setting controls it and how it is tested. For the owner-facing description see `docs/USER_GUIDE.md`; for design see `docs/ARCHITECTURE.md`. **A repo test fails if a dashboard card id is missing from the table in section 2 - add a row in the same change as a new card.**
 
 ## 1. The home-screen widget
-Five widget types (picker entries): classic (everything), clock only, weather, agenda (events + alarm), strip (one slim row). All share `ClockWidgetProvider`; the type only changes `WidgetKind.shape(settings)`.
+Eleven widget types (picker entries): classic (everything), clock only, weather, agenda (events + alarm), strip (one slim row), plus small tiles (clock 2x2, weather, Hebrew/Gregorian date, next alarm + event, sun + Shabbat times) and a 4x2 clock + weather. Settings -> Widgets tells what a widget's size hides and suggests a taller size or the bigger type (`WidgetFit`). Analog dials, hands and digital designs are chosen in Look (`analogFace`, `analogHands`, `digitalStyle`). All share `ClockWidgetProvider`; the type only changes `WidgetKind.shape(settings)`.
 
 | Feature | Code | Settings | Tests |
 |---|---|---|---|

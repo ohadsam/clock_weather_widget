@@ -154,5 +154,77 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_strip_info" />
         </receiver>
+
+        <receiver
+            android:name=".widget.TileClockWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name_tile_clock">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_tile_clock_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.TileWeatherWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name_tile_weather">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_tile_weather_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.TileDateWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name_tile_date">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_tile_date_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.TileNextWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name_tile_next">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_tile_next_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.TileSunWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name_tile_sun">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_tile_sun_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.WideClockWeatherWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name_wide_clock_weather">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_wide_clock_weather_info" />
+        </receiver>
     </application>
 </manifest>

@@ -110,6 +110,12 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onSear
             if (s.elementColors.isNotEmpty()) androidx.compose.material3.TextButton(onClick = { onChange(s.copy(elementColors = emptyMap())) }) { Text(stringResource(R.string.text_color_reset)) }
             SliderRow(stringResource(R.string.text_plate), s.textPlatePct, 0..100, "${s.textPlatePct}%") { onChange(s.copy(textPlatePct = it)) }
             Text(stringResource(R.string.text_plate_hint), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.clock_face), style = MaterialTheme.typography.titleSmall)
+            ChipRow(com.clockweather.core.widget.AnalogFace.values().map { it to (if (hebrew) it.he else it.en) }, { it.id == s.analogFace }, { onChange(s.copy(analogFace = it.id)) })
+            Text(stringResource(R.string.clock_hands), style = MaterialTheme.typography.titleSmall)
+            ChipRow(com.clockweather.core.widget.AnalogHands.values().map { it to (if (hebrew) it.he else it.en) }, { it.id == s.analogHands }, { onChange(s.copy(analogHands = it.id)) })
+            Text(stringResource(R.string.digital_style), style = MaterialTheme.typography.titleSmall)
+            ChipRow(com.clockweather.core.widget.DigitalStyle.values().map { it to (if (hebrew) it.he else it.en) }, { it.id == s.digitalStyle }, { onChange(s.copy(digitalStyle = it.id)) })
             SwitchRow(stringResource(R.string.golden_clock), s.goldenClock) { onChange(s.copy(goldenClock = it)) }
             Text(stringResource(R.string.golden_clock_hint), style = MaterialTheme.typography.bodySmall)
             SliderRow(stringResource(R.string.panel_opacity), s.panelAlphaPct, 0..100, "${s.panelAlphaPct}%") { onChange(s.copy(panelAlphaPct = it)) }

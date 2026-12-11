@@ -149,6 +149,10 @@ Widget-first native Android app. The home-screen widget is the product: a big, b
 | `core/src/main/kotlin/com/clockweather/core/weather/WeatherModels.kt` | Sky enum (WMO mapping, labels), Place, Forecast, Day/Hour models |
 | `core/src/main/kotlin/com/clockweather/core/weather/WeatherOutlook.kt` | One-line outlook (sunny/rain expected) and temperature text |
 | `core/src/main/kotlin/com/clockweather/core/widget/Palettes.kt` | Colour palettes + contrast math |
+| `core/src/main/kotlin/com/clockweather/core/widget/WidgetFit.kt` | What a widget size hides and the size / kind that would show it |
+| `core/src/test/kotlin/com/clockweather/core/widget/WidgetFitTest.kt` | Tests for WidgetFit and the tile kinds |
+| `core/src/main/kotlin/com/clockweather/core/widget/ClockFaces.kt` | Analog dials, hands and digital designs (ids, names) |
+| `core/src/test/kotlin/com/clockweather/core/widget/ClockFacesTest.kt` | Tests for the dial / hands / digital ids and sanitising |
 | `core/src/main/kotlin/com/clockweather/core/widget/WidgetLayout.kt` | Which sections fit a widget size; card sizing |
 | `core/src/main/kotlin/com/clockweather/core/widget/WidgetSettings.kt` | All widget options, sanitiser, JSON |
 | `core/src/test/kotlin/com/clockweather/core/agenda/AgendaAlarmTest.kt` | Agenda, alarm indicator, untrusted text tests |
@@ -166,7 +170,7 @@ Widget-first native Android app. The home-screen widget is the product: a big, b
 | `core/src/test/kotlin/com/clockweather/core/sun/ZmanimTest.kt` | Nightfall / candle lighting tests |
 | `core/src/test/kotlin/com/clockweather/core/weather/OpenMeteoTest.kt` | Forecast/geocoding parsing, WMO, outlook tests |
 | `core/src/test/kotlin/com/clockweather/core/widget/WidgetTest.kt` | Layout, settings sanitising/JSON, palette contrast tests |
-| `core/src/main/kotlin/com/clockweather/core/widget/WidgetKind.kt` | Widget types (classic/clock/weather/agenda/strip) and one-tap look presets |
+| `core/src/main/kotlin/com/clockweather/core/widget/WidgetKind.kt` | Widget types (classic/clock/weather/agenda/strip + 6 small tiles / wide) and one-tap look presets |
 | `core/src/test/kotlin/com/clockweather/core/widget/KindsAndPresetsTest.kt` | Widget kinds, flex layout and presets tests |
 | `core/src/main/kotlin/com/clockweather/core/weather/WeatherAnim.kt` | Weather loop timing: which frame at which time (12 frames, 8 fps) |
 | `core/src/main/kotlin/com/clockweather/core/weather/WeatherAnimTable.kt` | GENERATED frame sequences per loop (scripts/make-art-assets.py anim) |

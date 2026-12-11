@@ -4,7 +4,7 @@
 Long-press an empty spot on the home screen -> Widgets -> ClockWise -> drag it. Or open the app and press **Add the widget to the home screen**. Resize it by long-pressing and dragging the handles: bigger widgets show more (weather, date line, alarm, events, extra clocks, sunrise/sunset).
 
 ## Widget types
-In the launcher's widget picker you will find: **Full dashboard**, **Clock**, **Weather**, **Agenda and alarm**, and **Slim strip**. Add as many as you like, in any size; all follow the Settings below. Settings -> Look -> "Ready-made looks" switches the whole design in one tap.
+In the launcher's widget picker you will find: **Full dashboard**, **Clock**, **Weather**, **Agenda and alarm**, **Slim strip**, and small tiles (**Small clock**, **Small weather**, **Hebrew date**, **Alarm and event**, **Sun and Shabbat**) and **Clock and weather** (4x2). If a widget is too small for what you asked it to show, Settings -> Widgets on my home screen says so and suggests a taller size or the bigger type. Choose the analog dial, hands and digital design in Look. Add as many as you like, in any size; all follow the Settings below. Settings -> Look -> "Ready-made looks" switches the whole design in one tap.
 
 ## The app
 **Home** shows a live preview exactly like the widget. Switch the preview size (small / medium / large) and wallpaper (dark / light) to see how it looks, and pick the clock style: flip cards, digital, analog or minimal.

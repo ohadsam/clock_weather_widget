@@ -35,12 +35,9 @@ object WidgetLayout {
         Section.PARKING -> 26
     }
 
-    fun plan(widthDp: Int, heightDp: Int, settings: WidgetSettings, kind: WidgetKind = WidgetKind.CLASSIC): LayoutPlan {
-        val w = widthDp.coerceAtLeast(40)
-        val h = heightDp.coerceAtLeast(40)
-        if (kind == WidgetKind.STRIP) return LayoutPlan(listOf(Section.STRIP), h, w, h, Section.STRIP)
-        val s = kind.shape(settings)
-        val wanted = buildList {
+
+    /** Every section the (kind-shaped) settings ask for at this width, in priority order, before the height decides what fits. */
+    fun wantedSections(s: WidgetSettings, w: Int): List<Section> = buildList {
             if (s.showWeather) add(Section.WEATHER_PANEL)
             if (s.showParkingRow && s.parkingRowActive) add(Section.PARKING) // an active parking is what the owner wants to see: it is placed right after the weather panel
             if (s.showWeather && s.showHourly && w >= MIN_WIDTH_FOR_HOURLY) add(Section.HOURLY)
@@ -53,7 +50,14 @@ object WidgetLayout {
             // after the footer in priority: the steps and sun-time row (which the owner asked for first) must never be pushed out by the times row
             if (s.showShabbatTimes && s.timesRowActive) add(Section.TIMES)
             if (s.showMusic && s.musicRowActive) add(Section.MUSIC_BANNER) // last = always the bottom row (its buttons sit at a fixed place)
-        }
+    }
+
+    fun plan(widthDp: Int, heightDp: Int, settings: WidgetSettings, kind: WidgetKind = WidgetKind.CLASSIC): LayoutPlan {
+        val w = widthDp.coerceAtLeast(40)
+        val h = heightDp.coerceAtLeast(40)
+        if (kind == WidgetKind.STRIP) return LayoutPlan(listOf(Section.STRIP), h, w, h, Section.STRIP)
+        val s = kind.shape(settings)
+        val wanted = wantedSections(s, w)
         if (!s.showClock) return planWithoutClock(w, h, wanted)
         val chosen = mutableListOf(Section.CLOCK)
         var used = 0

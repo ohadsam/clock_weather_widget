@@ -47,10 +47,43 @@ fun WidgetsSection(s: WidgetSettings, hebrew: Boolean, onChange: (WidgetSettings
                 Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { open = !open }, verticalAlignment = Alignment.CenterVertically) {
                     Text("${i + 1}. ${if (hebrew) kind.he else kind.en}" + if (own.isEmpty) "" else "  •  " + stringResource(R.string.customised), style = MaterialTheme.typography.titleSmall)
                 }
+                FitHint(id, kind, own.applyTo(s), hebrew)
                 if (open) WidgetEditor(s, id, own, hebrew, onChange)
             }
         }
     }
+}
+
+/** Tells what this widget cannot show at its current size and suggests a bigger size or a bigger widget type (pure logic: core WidgetFit). */
+@Composable
+private fun FitHint(id: Int, kind: com.clockweather.core.widget.WidgetKind, eff: WidgetSettings, hebrew: Boolean) {
+    val ctx = LocalContext.current
+    val (w, h) = remember(id) { ClockWidgetProvider.sizeOf(ctx, id) }
+    val fit = remember(w, h, eff, kind) { com.clockweather.core.widget.WidgetFit.analyze(w, h, eff, kind) }
+    if (fit.fits) { Text(stringResource(R.string.fit_size, w, h), style = MaterialTheme.typography.bodySmall); return }
+    val names = fit.dropped.joinToString(", ") { stringResource(fitName(it)) }
+    val msg = when {
+        fit.widthBlocks -> stringResource(R.string.fit_too_narrow)
+        fit.upgradeTo != null -> stringResource(R.string.fit_too_small, names, fit.needCellsHigh, if (hebrew) fit.upgradeTo!!.he else fit.upgradeTo!!.en)
+        else -> stringResource(R.string.fit_too_small_nokind, names, fit.needCellsHigh)
+    }
+    Text(msg, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+}
+
+private fun fitName(s: com.clockweather.core.widget.Section): Int = when (s) {
+    com.clockweather.core.widget.Section.CLOCK -> R.string.fit_sec_clock
+    com.clockweather.core.widget.Section.WEATHER_PANEL -> R.string.fit_sec_weather
+    com.clockweather.core.widget.Section.DATE_LINE -> R.string.fit_sec_date
+    com.clockweather.core.widget.Section.ALARM_CHIP -> R.string.fit_sec_alarm
+    com.clockweather.core.widget.Section.TIMERS -> R.string.fit_sec_timers
+    com.clockweather.core.widget.Section.AGENDA_BANNER -> R.string.fit_sec_agenda
+    com.clockweather.core.widget.Section.WORLD_CLOCKS -> R.string.fit_sec_world
+    com.clockweather.core.widget.Section.FOOTER -> R.string.fit_sec_footer
+    com.clockweather.core.widget.Section.MUSIC_BANNER -> R.string.fit_sec_music
+    com.clockweather.core.widget.Section.STRIP -> R.string.fit_sec_clock
+    com.clockweather.core.widget.Section.HOURLY -> R.string.fit_sec_hourly
+    com.clockweather.core.widget.Section.TIMES -> R.string.fit_sec_times
+    com.clockweather.core.widget.Section.PARKING -> R.string.fit_sec_parking
 }
 
 @Composable
