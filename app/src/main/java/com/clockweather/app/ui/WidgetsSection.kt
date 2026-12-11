@@ -61,7 +61,9 @@ private fun FitHint(id: Int, kind: com.clockweather.core.widget.WidgetKind, eff:
     val (w, h) = remember(id) { ClockWidgetProvider.sizeOf(ctx, id) }
     val fit = remember(w, h, eff, kind) { com.clockweather.core.widget.WidgetFit.analyze(w, h, eff, kind) }
     if (fit.fits) { Text(stringResource(R.string.fit_size, w, h), style = MaterialTheme.typography.bodySmall); return }
-    val names = fit.dropped.joinToString(", ") { stringResource(fitName(it)) }
+    val nameList = ArrayList<String>()
+    for (sec in fit.dropped) nameList += stringResource(fitName(sec))
+    val names = nameList.joinToString(", ")
     val msg = when {
         fit.widthBlocks -> stringResource(R.string.fit_too_narrow)
         fit.upgradeTo != null -> stringResource(R.string.fit_too_small, names, fit.needCellsHigh, if (hebrew) fit.upgradeTo!!.he else fit.upgradeTo!!.en)
