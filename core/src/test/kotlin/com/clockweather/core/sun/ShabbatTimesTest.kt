@@ -52,12 +52,14 @@ class ShabbatTimesTest {
         assertEquals(DayOfWeek.SUNDAY.let { true }, true)
     }
 
-    @Test fun jerusalemUsesFortyMinutesAndTelAvivEighteen() {
+    @Test fun jerusalemUsesFortyTelAvivTwentyAndAbroadEighteen() {
         val d = LocalDate.of(2026, 12, 11)
         val jer = Zmanim.of(d, 31.7683, 35.2137, zone)!!
         val tlv = Zmanim.of(d, 32.0853, 34.7818, zone)!!
         assertEquals(40L, java.time.Duration.between(jer.candleLighting, jer.sunset).toMinutes())
-        assertEquals(18L, java.time.Duration.between(tlv.candleLighting, tlv.sunset).toMinutes())
+        assertEquals(20L, java.time.Duration.between(tlv.candleLighting, tlv.sunset).toMinutes())
+        val ny = Zmanim.of(d, 40.7128, -74.0060, java.time.ZoneId.of("America/New_York"))!!
+        assertEquals(18L, java.time.Duration.between(ny.candleLighting, ny.sunset).toMinutes())
     }
 
     @Test fun roshChodeshIsNotHiddenByAnotherHoliday() {

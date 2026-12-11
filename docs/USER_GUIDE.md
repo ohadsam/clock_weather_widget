@@ -37,7 +37,7 @@ The date line also shows the next Rosh Chodesh, fast or holiday when it is withi
 From Wednesday the widget shows candle lighting and when Shabbat or the holiday ends; on a fast day, when the fast starts and ends. In Settings -> Places tick the places to show (none ticked: the active place); each uses its own time zone. The same lines are on the sun card and on the Wear OS tile, which also shows the next alarm and parked vehicles.
 
 ## Nightfall and candle lighting
-The line under the weather shows sunrise, sunset and nightfall; on a Friday or the eve of a holiday it also shows candle lighting (18 minutes before sunset). Switch it off in Settings.
+The line under the weather shows sunrise, sunset and nightfall; on a Friday or the eve of a holiday it also shows candle lighting (20 minutes before sunset in Israeli cities, 40 in Jerusalem, 18 abroad). Switch it off in Settings.
 
 ## Map and places around the world
 Open the map card (or "Add a place around the world"): search a city or press "Show map" and tap it. You see the weather and local time there, then save it as "my place" (used by the widget) or as a world place (shown on the dashboard).

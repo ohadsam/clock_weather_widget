@@ -17,7 +17,7 @@ class ZmanimTest {
         val night = assertNotNull(d.nightfall)
         val gap = java.time.Duration.between(d.sunset, night).toMinutes()
         assertTrue(gap in 20..40, "gap $gap")
-        assertEquals(18, java.time.Duration.between(d.candleLighting, d.sunset).toMinutes())
+        assertEquals(20, java.time.Duration.between(d.candleLighting, d.sunset).toMinutes())
     }
 
     @Test fun candleLightingDays() {

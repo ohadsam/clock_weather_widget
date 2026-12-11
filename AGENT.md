@@ -1,5 +1,8 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.17.2 (2026-12-11, candle lighting 20 min)
+- `Zmanim.candleMinutesFor`: 40 near Jerusalem, 20 elsewhere in Israel (bounding box), 18 abroad. Haifa's customary 30 not applied. Tests updated; CI is the only gate.
+
 ## Release check 0.17.1 (2026-12-11, week chart: 7 days, labels, table)
 - Root cause of "only two days": `forecastUrl` default was 3 days. Existing caches stay short until the next refresh; the week page triggers one. Not verifiable here: that Open-Meteo returns 7 daily + 168 hourly entries within the 512 KB cap (it is far below), label overlap with 4-5 places on a real screen.
 
