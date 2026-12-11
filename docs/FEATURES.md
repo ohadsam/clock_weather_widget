@@ -49,6 +49,7 @@ Five widget types (picker entries): classic (everything), clock only, weather, a
 | `steps` | today's steps (animated count) | `StepsTile` | - |
 | `world` | world clocks | `WorldTile` | - |
 | `special_events` | birthdays, anniversaries, memorials and other events from the Special Events app (next 60 days) | `SpecialEventsTile`, `SpecialEventsSource` | open the Special Events app |
+| `weather` (week chart) | the weather screen's first tab: seven days of up to five places on one animated graph with rain / heat / cold marks, tap-a-day numbers and advice; days 6-7 flagged less certain, old forecasts flagged | `WeekChartPage`, `WeekChart` | tap a day |
 | `parking` | where each vehicle is parked now, with the address, from the FindMyCar app (read-only provider, one-time permission); offers to download FindMyCar when it is missing | `ParkingTile`, `FindMyCarSource` | open FindMyCar; also an optional widget row (`showParking`) |
 | `bedside` | bedside clock mode: black screen, big dim time, date, next alarm, screen on at lowest brightness | `BedsideTile`, `BedsideScreen` | full-screen mode, tap to leave |
 | `world_places` | weather + local time for up to 10 places around the world | `WorldPlacesTile` | `WeatherScreen` |

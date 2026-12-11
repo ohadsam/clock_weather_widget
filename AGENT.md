@@ -1,5 +1,10 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.17.0 (2026-12-11, week chart)
+- Done: `WeekChart` (core, pure, tested: marks, shared axis, advice, staleness, low confidence) + `WeekChartPage` (animated Canvas, multi-place chips, tap-a-day numbers, RTL mirrored by hand, contentDescription = the advice). CI is the compile gate.
+- Reviews: architecture (core pure, time a parameter), QA (no forecast -> empty state + per-place note; forecast shorter than 7 days -> nulls, never invented), UI/RTL (axis, bars and lines mirrored in Hebrew), security/performance (no new permission or host; Canvas only).
+- Not verifiable here: how the chart looks and animates on the phone, tap accuracy per day column in RTL, readability with 5 places.
+
 ## Release check 0.14.0 (2026-12-10, owner bug list)
 - Fixed: footer (steps + sun times) pushed out by the new times row; Rosh Chodesh hidden by Hanukkah; Jerusalem candles 40 min; weather opens on today; pocket watch beside digital; FindMyCar permission help; midnight phantom alarm hidden; places hint; text size/colours.
 - STILL UNKNOWN: which app registers the phantom alarm (only a 00:00 one is hidden). Ask the owner to read the Settings -> Alarm diagnostic row and tell which app it names, then use "ignore this app".

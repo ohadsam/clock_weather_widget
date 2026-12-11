@@ -45,6 +45,8 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.clockweather.app.R
@@ -97,7 +99,7 @@ fun WeekChartPage(s: WidgetSettings) {
             item {
                 Card(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
                     Column(Modifier.padding(vertical = 8.dp)) {
-                        WeekCanvas(model, metric == "rain", s.fahrenheit, hebrew, today, selectedDay) { selectedDay = it }
+                        WeekCanvas(model, metric == "rain", s.fahrenheit, hebrew, today, selectedDay, WeekChart.advice(model, today, s.fahrenheit, hebrew).joinToString(". ")) { selectedDay = it }
                         // legend
                         Row(Modifier.padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             model.series.forEachIndexed { i, ser ->
@@ -153,14 +155,14 @@ fun WeekChartPage(s: WidgetSettings) {
 }
 
 @Composable
-private fun WeekCanvas(model: WeekModel, rain: Boolean, fahrenheit: Boolean, hebrew: Boolean, today: LocalDate, selected: Int, onSelect: (Int) -> Unit) {
+private fun WeekCanvas(model: WeekModel, rain: Boolean, fahrenheit: Boolean, hebrew: Boolean, today: LocalDate, selected: Int, description: String, onSelect: (Int) -> Unit) {
     val progress = remember(model, rain) { Animatable(0f) }
     LaunchedEffect(model, rain) { progress.snapTo(0f); progress.animateTo(1f, tween(1100, easing = FastOutSlowInEasing)) }
     val ink = MaterialTheme.colorScheme.onSurface
     val grid = ink.copy(alpha = 0.12f)
     val paint = remember { android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { textAlign = android.graphics.Paint.Align.CENTER } }
     val n = model.dates.size
-    Canvas(Modifier.fillMaxWidth().height(250.dp).pointerInput(n, hebrew) {
+    Canvas(Modifier.fillMaxWidth().height(250.dp).semantics { contentDescription = description }.pointerInput(n, hebrew) {
         detectTapGestures { pos ->
             val padL = 28.dp.toPx(); val padR = 28.dp.toPx(); val w = size.width - padL - padR
             val col = ((pos.x - padL) / (w / n)).toInt().coerceIn(0, n - 1)
