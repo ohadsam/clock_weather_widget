@@ -446,4 +446,15 @@
     <string name="palette_hint">בחירת מראה כאן מכבה את "מראה חג" ואת "מצב לילה אוטומטי", שהיו דורסים אותה (אפשר להדליק אותם שוב למטה).</string>
     <string name="card_color">צבע כרטיסי השעון</string>
     <string name="card_color_auto">לפי המראה</string>
+    <string name="week_chip">📈 גרף שבועי</string>
+    <string name="week_title">השבוע הקרוב במבט אחד</string>
+    <string name="week_places">מקומות להשוואה (עד 5)</string>
+    <string name="week_rain_chance">סיכוי לגשם</string>
+    <string name="week_no_data">אין עדיין תחזית שמורה למקומות שנבחרו. פתח את מסך מזג האוויר עם חיבור לרשת או לחץ רענן.</string>
+    <string name="week_no_data_place">אין תחזית שמורה</string>
+    <string name="week_no_forecast_day">אין תחזית ליום הזה</string>
+    <string name="week_less_certain">פחות מדויק</string>
+    <string name="week_advice">המלצות לפי התחזית</string>
+    <string name="week_stale">התחזית ישנה, לחץ רענן</string>
+    <string name="week_source">מקור: Open-Meteo. גשם הוא סיכוי ולא הבטחה, וימים רחוקים פחות מדויקים (מסומנים בעיגול ריק).</string>
 </resources>

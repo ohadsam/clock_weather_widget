@@ -78,10 +78,13 @@ fun WeatherScreen(s: WidgetSettings, startPlaceId: String?, onBack: () -> Unit) 
             EmptyWeather()
             return@Column
         }
-        val start = places.indexOfFirst { it.id == (startPlaceId ?: s.activePlaceId) }.coerceAtLeast(0)
-        val pager = rememberPagerState(initialPage = start) { places.size }
-        if (places.size > 1) ChipRow(places.mapIndexed { i, p -> i to p.name }, { it == pager.currentPage }, { scope.launch { pager.animateScrollToPage(it) } })
-        HorizontalPager(state = pager, modifier = Modifier.weight(1f).fillMaxWidth(), key = { places[it].id }) { page -> PlaceForecast(places[page], s) }
+        // page 0 = the week chart (all places on one graph); the places follow
+        val start = places.indexOfFirst { it.id == (startPlaceId ?: s.activePlaceId) }.coerceAtLeast(0) + 1
+        val pager = rememberPagerState(initialPage = start) { places.size + 1 }
+        ChipRow(listOf(0 to stringResource(R.string.week_chip)) + places.mapIndexed { i, p -> (i + 1) to p.name }, { it == pager.currentPage }, { scope.launch { pager.animateScrollToPage(it) } })
+        HorizontalPager(state = pager, modifier = Modifier.weight(1f).fillMaxWidth(), key = { if (it == 0) "week" else places[it - 1].id }) { page ->
+            if (page == 0) WeekChartPage(s) else PlaceForecast(places[page - 1], s)
+        }
     }
 }
 

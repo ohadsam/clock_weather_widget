@@ -446,4 +446,15 @@
     <string name="palette_hint">Picking a look here switches off the holiday look and the automatic night look, which would override it (turn them on again below).</string>
     <string name="card_color">Colour of the clock cards</string>
     <string name="card_color_auto">From the look</string>
+    <string name="week_chip">📈 Week chart</string>
+    <string name="week_title">The coming week at a glance</string>
+    <string name="week_places">Places to compare (up to 5)</string>
+    <string name="week_rain_chance">Chance of rain</string>
+    <string name="week_no_data">No saved forecast for the chosen places yet. Open the weather screen online or tap refresh.</string>
+    <string name="week_no_data_place">no saved forecast</string>
+    <string name="week_no_forecast_day">no forecast for this day</string>
+    <string name="week_less_certain">less certain</string>
+    <string name="week_advice">Advice from the forecast</string>
+    <string name="week_stale">forecast is old, tap refresh</string>
+    <string name="week_source">Source: Open-Meteo. Rain is a chance, not a promise, and later days are less certain (hollow dots).</string>
 </resources>

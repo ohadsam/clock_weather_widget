@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.0
+- NEW: a week chart inside the weather screen (first tab, "📈 Week chart"): the next seven days of one to five saved places on a shared axis, animated (the temperature band and its dashed low line are revealed day by day; rain-chance bars grow up). Days with rain, heat (35 C+, "heat wave" for three hot days in a row) or cold (5 C or below) are marked; tap a day for the exact low/high, rain chance and millimetres of every place; plain advice lists rainy days, heat waves, the best day out (dry and 18-30 C) and, with several places, which is warmest, coolest and rainiest.
+- ACCURACY: every number is straight from the saved Open-Meteo forecast (nothing is invented; a day the forecast does not reach stays empty), days 6-7 are drawn with hollow dots and flagged "less certain", a forecast older than six hours is flagged with a warning, and the source and "rain is a chance, not a promise" are stated on the page. Model, marks and advice are pure :core code with tests.
+
 ## 0.16.4
 - FIX: picking a colour look did nothing while "holiday look" (e.g. the blue Hanukkah cards) or "automatic night look" was on: they silently overrode the choice. Picking a look now switches both off, with a hint explaining it.
 - NEW: a colour for the flip cards themselves (`cardColor`, 18 colours and gradients, independent of the look; the digit colour follows automatically and is tested for contrast). It wins over the palette, holiday and night looks.
