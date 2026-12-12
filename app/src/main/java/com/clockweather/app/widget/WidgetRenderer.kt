@@ -617,16 +617,29 @@ object WidgetRenderer {
             if (st.timerLines.isNotEmpty()) loose("timers", st.timerLines.joinToString("    "), RectF(r.left, r.top, r.right, r.bottom), 12f, bold = true)
         }
 
+        /** Text colour with the banner fade applied (the pill stays; only the text fades between items). */
+        fun faded(color: Int): Int = (color and 0x00FFFFFF) or (((color ushr 24) * st.fade.coerceIn(0f, 1f)).toInt().coerceIn(0, 255) shl 24)
+
+        /** The small "2/3" at the end side of a rotating banner; returns the room left for the text. */
+        fun drawCounter(box: RectF, index: Int, count: Int): RectF {
+            val inner = RectF(box.left + dp(10f), box.top, box.right - dp(10f), box.bottom)
+            if (count <= 1) return inner
+            val w = dp(34f)
+            val counter = if (rtl) RectF(inner.left, inner.top, inner.left + w, inner.bottom) else RectF(inner.right - w, inner.top, inner.right, inner.bottom)
+            fitText(com.clockweather.core.widget.Rotation.counter(index, count), counter, faded(withAlpha(pal.panelText, 70)), 10f, bold = true, align = endAlign(), shadow = false)
+            return if (rtl) RectF(inner.left + w, inner.top, inner.right, inner.bottom) else RectF(inner.left, inner.top, inner.right - w, inner.bottom)
+        }
+
         fun drawAgenda(r: RectF) {
             val today = Agenda.forToday(st.agenda, st.now, st.zone, s.agendaIncludeAllDay)
             if (r.height() > dp(64f)) { drawAgendaList(r, today); return }
-            val e = Agenda.current(today, st.now, s.agendaRotateSeconds) ?: return
+            if (today.isEmpty()) return
+            val at = st.bannerNow ?: st.now
+            val i = com.clockweather.core.widget.Rotation.index(today.size, at.epochSecond)
             val box = RectF(r.left + dp(6f), r.top + dp(2f), r.right - dp(6f), r.bottom - dp(2f))
             pill(box)
-            var text = Agenda.bannerText(e, st.now, st.zone, use24, st.hebrew)
-            val more = Agenda.moreCount(today)
-            if (more > 0) text += "   +$more"
-            fitText(text, RectF(box.left + dp(10f), box.top, box.right - dp(10f), box.bottom), pal.panelText, 12f, shadow = false)
+            val text = Agenda.bannerText(today[i], st.now, st.zone, use24, st.hebrew)
+            fitText(text, drawCounter(box, i, today.size), faded(pal.panelText), 12f, shadow = false)
         }
 
         /**
@@ -634,19 +647,20 @@ object WidgetRenderer {
          * known), buttons on the end side (play/pause, next). The click zones in widget_clock.xml sit on the same spots
          * (40 dp per button from the end edge), so keep the numbers here and there in step.
          */
-        /** Parked vehicles (FindMyCar): name over place; with several vehicles they take turns every 20 s and "+N" says how many more. */
+        /** Parked vehicles (FindMyCar): name over place; with several vehicles they take turns every 30 s with a fade and a "2/3" counter. */
         fun drawParking(r: RectF) {
             val list = st.parked
             if (list.isEmpty()) return
-            val v = list[((st.now.epochSecond / 20) % list.size).toInt()]
+            val at = st.bannerNow ?: st.now
+            val idx = com.clockweather.core.widget.Rotation.index(list.size, at.epochSecond)
+            val v = list[idx]
             val box = RectF(r.left + dp(6f), r.top + dp(2f), r.right - dp(6f), r.bottom - dp(2f))
             pill(box)
-            val inner = RectF(box.left + dp(10f), box.top, box.right - dp(10f), box.bottom)
+            val inner = drawCounter(box, idx, list.size)
             val half = inner.height() / 2f
-            val more = if (list.size > 1) "   +${list.size - 1}" else ""
             val age = com.clockweather.core.parking.ParkedVehicles.age(v, st.now.toEpochMilli(), st.hebrew)
-            fitText(com.clockweather.core.parking.ParkedVehicles.title(v) + (if (age.isNotEmpty()) " · $age" else "") + more, RectF(inner.left, inner.top, inner.right, inner.top + half), pal.panelText, 10.5f, bold = true, align = startAlign(), shadow = false)
-            fitText(com.clockweather.core.parking.ParkedVehicles.where(v, st.hebrew), RectF(inner.left, inner.top + half, inner.right, inner.bottom), pal.panelText, 9f, align = startAlign(), shadow = false)
+            fitText(com.clockweather.core.parking.ParkedVehicles.title(v) + (if (age.isNotEmpty()) " · $age" else ""), RectF(inner.left, inner.top, inner.right, inner.top + half), faded(pal.panelText), 10.5f, bold = true, align = startAlign(), shadow = false)
+            fitText(com.clockweather.core.parking.ParkedVehicles.where(v, st.hebrew), RectF(inner.left, inner.top + half, inner.right, inner.bottom), faded(pal.panelText), 9f, align = startAlign(), shadow = false)
         }
 
         fun drawMusic(r: RectF) {

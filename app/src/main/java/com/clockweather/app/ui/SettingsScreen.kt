@@ -415,7 +415,6 @@ private fun CalendarSection(s: WidgetSettings, onChange: (WidgetSettings) -> Uni
                 }
             }
             SwitchRow(stringResource(R.string.include_all_day), s.agendaIncludeAllDay) { onChange(s.copy(agendaIncludeAllDay = it)) }
-            SliderRow(stringResource(R.string.rotate_every), s.agendaRotateSeconds, 3..30, "${s.agendaRotateSeconds} s") { onChange(s.copy(agendaRotateSeconds = it)) }
         }
     }
 }

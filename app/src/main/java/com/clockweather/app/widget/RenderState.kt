@@ -36,6 +36,10 @@ data class RenderState(
     val animMs: Long = -1L,
     /** Pocket watch lid: 0 = closed, 1 = fully open (default, the watch shows the time). */
     val lidOpen: Float = 1f,
+    /** Opacity of the rotating banner text during a fade (1 = normal). */
+    val fade: Float = 1f,
+    /** The moment the rotating banners pick their item from (during a fade-out it is the previous slot); null = [now]. */
+    val bannerNow: Instant? = null,
 )
 
 /** One extra place of the multi-place weather panel. */

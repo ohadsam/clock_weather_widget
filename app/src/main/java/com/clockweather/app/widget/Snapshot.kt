@@ -32,7 +32,7 @@ object Snapshot {
         else -> Locale.getDefault().language.let { it == "he" || it == "iw" }
     }
 
-    fun build(ctx: Context, now: Instant = Instant.now(), flipFrom: IntArray? = null, progress: Float = 1f, kind: WidgetKind = WidgetKind.CLASSIC, animMs: Long = -1L, lidOpen: Float = 1f, forDashboard: Boolean = false, widgetId: Int? = null): RenderState {
+    fun build(ctx: Context, now: Instant = Instant.now(), flipFrom: IntArray? = null, progress: Float = 1f, kind: WidgetKind = WidgetKind.CLASSIC, animMs: Long = -1L, lidOpen: Float = 1f, forDashboard: Boolean = false, widgetId: Int? = null, fade: Float = 1f, bannerNow: Instant? = null): RenderState {
         val s = SettingsStore.load(ctx).forWidget(widgetId)
         val zone = ZoneId.systemDefault()
         val forecast = s.activePlaceId?.let { WeatherRepository.cached(ctx, it) }
@@ -70,7 +70,7 @@ object Snapshot {
             timerLines = lines, timesLines = timesLines,
             settings = withTimers, kind = kind, now = now, zone = zone, hebrew = isHebrew(ctx, s.language), forecast = forecast, extraWeather = extraWeather,
             nextAlarm = alarm, agenda = agenda, steps = steps, music = music, parked = parked,
-            flipFrom = flipFrom, flipProgress = progress, animMs = animMs, lidOpen = lidOpen,
+            flipFrom = flipFrom, flipProgress = progress, animMs = animMs, lidOpen = lidOpen, fade = fade, bannerNow = bannerNow,
         )
     }
 

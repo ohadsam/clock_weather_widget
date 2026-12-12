@@ -16,5 +16,8 @@ object TickState {
 
     /** Seconds each of the last ticks ran after its minute boundary (oldest first). */
     fun lateness(ctx: Context): List<Long> = (ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("late", "") ?: "").split(',').mapNotNull { it.toLongOrNull() }
+    /** True while some widget shows a banner with several items (events, vehicles): the tick then also wakes at :30 to rotate it. */
+    fun rotating(ctx: Context): Boolean = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("rotating", false)
+    fun setRotating(ctx: Context, on: Boolean) { ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean("rotating", on).apply() }
     fun last(ctx: Context): Long = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong("last", 0L)
 }

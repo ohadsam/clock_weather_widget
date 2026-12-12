@@ -7,6 +7,15 @@ object TickMath {
     /** First minute boundary strictly after [nowMs] (epoch ms; minute boundaries are the same in every time zone and across DST). */
     fun nextMinuteMs(nowMs: Long): Long = (Math.floorDiv(nowMs, MINUTE_MS) + 1) * MINUTE_MS
 
+    const val HALF_MINUTE_MS = 30_000L
+
+    /** The next wake-up: the next minute boundary, or with [half] (a rotating banner is showing) the next half-minute boundary. */
+    fun nextTickMs(nowMs: Long, half: Boolean): Long =
+        if (half) (Math.floorDiv(nowMs, HALF_MINUTE_MS) + 1) * HALF_MINUTE_MS else nextMinuteMs(nowMs)
+
+    /** True when a tick that fires at [nowMs] is the mid-minute one (seconds 20..49: alarms may run late, never early). */
+    fun isHalfTick(nowMs: Long): Boolean = (Math.floorMod(nowMs, MINUTE_MS) / 1000L) in 20L..49L
+
     /** Milliseconds until the next boundary, 1..60000. */
     fun msUntilNextMinute(nowMs: Long): Long = nextMinuteMs(nowMs) - nowMs
 }

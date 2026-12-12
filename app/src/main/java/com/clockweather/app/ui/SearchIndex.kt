@@ -103,7 +103,6 @@ object SearchIndex {
         "in_israel" to "sec_weather_opts",
         "places_parallel" to "sec_places",
         "include_all_day" to "sec_calendar",
-        "rotate_every" to "sec_calendar",
         "show_music" to "sec_music",
         "auto_update_check" to "sec_updates",
         "share_title" to "sec_updates",

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.22.0
+- NEW: banners with more than one item (today's calendar events, parked vehicles) now take turns by themselves every 30 seconds: the text fades out, the next item fades in, and after the last one it starts again from the first. A small counter at the end of the banner ("2/3") says which item of how many is showing. The item is a pure function of the clock (`Rotation`, tested), so the widget and the app preview agree.
+- HOW: the widget's tick wakes at :00 and :30 only while such a banner has several items (`TickState.rotating`, `TickMath.nextTickMs`); with the screen off, calm animations or "remove animations" there is no fade (an instant change, or nothing at all when the screen is off). The :00 turn fades together with the flip of the clock.
+- CHANGE: the "change event every N seconds" slider is gone (a half-minute wake-up cannot honour 8 s); `agendaRotateSeconds` stays in the settings file only so old backups load. The "+N" suffix became the "2/3" counter.
+- Not verifiable here: how smooth the fade looks on a phone and how the launcher paces repeated widget updates.
+
 ## 0.21.0
 - NEW: desk mode and night clock with ten looks (Settings -> Desk mode and night clock, "Try it now"): five night looks (dim white, warm amber, deep red, calm blue, analog dial; lowest brightness, no bright colours) and six desk looks (sunrise, ocean, forest, flip cards, bright analog, light paper; brighter, with high-contrast text, tested). Four layouts: big time, time beside the details, flip cards, analog dial.
 - NEW: choose what the screen shows: current temperature with the sky symbol, today's high and low, Gregorian date, Hebrew date, next alarm, sunrise and sunset (`bedsideItems`). The weather comes from the saved forecast (nothing new is fetched); the screen stays on while open and a tap leaves.

@@ -18,7 +18,7 @@ object TickScheduler {
 
     fun scheduleNext(ctx: Context, nowMs: Long = System.currentTimeMillis()) {
         val am = ctx.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
-        val at = TickMath.nextMinuteMs(nowMs)
+        val at = TickMath.nextTickMs(nowMs, com.clockweather.app.data.TickState.rotating(ctx))
         val pi = pending(ctx)
         val exactOk = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || am.canScheduleExactAlarms()
         if (exactOk) am.setExactAndAllowWhileIdle(AlarmManager.RTC, at, pi)

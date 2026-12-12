@@ -1,5 +1,9 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.22.0 (2026-12-12, rotating banners)
+- Done: `Rotation` + `TickMath.nextTickMs/isHalfTick` (tested), :30 half tick (only while a banner has several items, only with the screen on), fade frames (3 out + 3 in) on the :00 and :30 turns, counter "n/m", slider removed. Reviews: architecture (pure core), QA (single item = no rotation and no extra wake-ups; screen off / calm / reduce-motion = no fade), battery (a second alarm per minute only when needed), UI/RTL (counter on the end side).
+- Not verifiable here: smoothness of the fade (each frame is a full bitmap push, 90 ms apart), exact-alarm availability (without it the half tick can be late and the :30 turn shifts), launcher throttling of widget updates, and whether the timers/times rows should rotate too (they show all lines at once, so they were left alone).
+
 ## Release check 0.21.0 (2026-12-12, desk / night looks, fold controls)
 - Done: `BedsideLooks` (10 looks, 4 layouts, contrast of desk looks tested), `bedsideItems`, new `BedsideScreen`, settings card with "Try it now", Home widget controls fold (pref `ui/widget_controls_open`). Reviews: architecture (data in :core), QA (empty item list shows just the time; no forecast just skips weather lines), UI/RTL (centred layouts; SPLIT row flips with the locale), performance (forecast re-read once a minute), security (no new permission or network).
 - Not verifiable here: look on a phone/tablet, burn-in on OLED for the bright looks (the bright desk looks are meant for a plugged-in phone), text overflow with all six lines on a small phone.

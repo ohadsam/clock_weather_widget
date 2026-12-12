@@ -158,6 +158,8 @@ Widget-first native Android app. The home-screen widget is the product: a big, b
 | `core/src/test/kotlin/com/clockweather/core/widget/WidgetWizardTest.kt` | Tests for the wizard logic |
 | `core/src/main/kotlin/com/clockweather/core/widget/BedsideLooks.kt` | Looks and shown lines of the desk / night screen |
 | `core/src/test/kotlin/com/clockweather/core/widget/BedsideLooksTest.kt` | Tests for the desk / night looks |
+| `core/src/main/kotlin/com/clockweather/core/widget/Rotation.kt` | 30 s turn-taking of multi-item banners: item index, "2/3" counter, fade curve |
+| `core/src/test/kotlin/com/clockweather/core/widget/RotationTest.kt` | Tests for Rotation and the half-minute tick |
 | `core/src/main/kotlin/com/clockweather/core/widget/WidgetLayout.kt` | Which sections fit a widget size; card sizing |
 | `core/src/main/kotlin/com/clockweather/core/widget/WidgetSettings.kt` | All widget options, sanitiser, JSON |
 | `core/src/test/kotlin/com/clockweather/core/agenda/AgendaAlarmTest.kt` | Agenda, alarm indicator, untrusted text tests |
