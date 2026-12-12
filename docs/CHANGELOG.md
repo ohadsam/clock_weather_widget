@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.20.0
+- NEW: an add-widget wizard. When a widget is placed, a short guided setup opens (5 steps, progress shown, skip any time; the widget is already placed and stays): 1 what this widget type is (with its picture and current size), 2 the look (clock style if it has a clock, colours), 3 what to show (only the switches this type can change: a "Small weather" has no clock switch), 4 permissions and other apps the chosen items need (location, calendar, steps, SoundLikeIt, FindMyCar), each with a state and an "Allow" button, or "open Our apps" when the other app is missing, 5 the right size: the verdict for the current size, the recommended size in cells, and a better widget type when the content fits one (for example only a clock -> "Small clock").
+- The choices are saved as this widget's own override (only what differs from the global settings), so other widgets keep following the global settings. `WidgetOverride` gained `showShabbatTimes`, `showSteps`, `showParkingRow`, `showMusic`.
+- All decisions are pure and tested (`WidgetWizard`: options per type, needs, size advice, best type, override); the screens are `WidgetWizard.kt` in :app. Not verifiable here: the wizard on a phone and what each launcher does when it opens a configure screen.
+
 ## 0.19.1
 - FIX: the automatic update check did not seem to work. It relied only on a daily background job, which battery saver can delay for many hours, and the Home banner was computed once and never refreshed. Now the check also runs every time the app opens (at most every 30 minutes, `Updater.runCheck`), the banner updates live when a newer version is found, and the result of the last check (time and outcome) is stored for diagnosis. A newer version is still announced once by a quiet notification.
 

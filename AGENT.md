@@ -1,5 +1,10 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.20.0 (2026-12-12, add-widget wizard)
+- Done: `WidgetConfigActivity` is now a Compose host for `WidgetWizard` (5 steps), logic in core `WidgetWizard` (tested). Reviews: architecture (logic in :core), QA (RESULT_OK before the UI so cancel keeps a working widget; invalid id finishes), UI/RTL (reuses ChipRow/SwitchRow, 48 dp buttons), security (no new permission; requests only existing ones, user taps each), privacy (nothing leaves the phone).
+- Not verifiable here: how each launcher presents the configure activity, back-button behaviour mid wizard, the permission dialogs returning into the step, preview image sizes.
+- The wizard's palette pick sets only the per-widget `paletteId` (the global holiday/auto-night look can still override it).
+
 ## Release check 0.19.0 (2026-12-12, round-10 art)
 - Done: 6 dials keyed with an anti-aliased circular mask (not colour key, so no magenta fringe), 6 previews wired into the new info XMLs, `dialArt` setting, ink colour by `DialArt.dark`, roomy/too-small advice. Art QC by eye on a montage: good, style consistent.
 - Not verifiable here: dial + hands legibility on a phone, painted dial radius vs hand length, the "roomy" threshold (>= 2 spare cells) feeling right.

@@ -60,6 +60,12 @@ private fun FitHint(id: Int, kind: com.clockweather.core.widget.WidgetKind, eff:
     val ctx = LocalContext.current
     val (w, h) = remember(id) { ClockWidgetProvider.sizeOf(ctx, id) }
     val fit = remember(w, h, eff, kind) { com.clockweather.core.widget.WidgetFit.analyze(w, h, eff, kind) }
+    FitMessage(fit, w, h, hebrew)
+}
+
+/** The one-line size verdict shared by Settings and the add-widget wizard. */
+@Composable
+internal fun FitMessage(fit: com.clockweather.core.widget.FitReport, w: Int, h: Int, hebrew: Boolean) {
     if (fit.fits) {
         Text(stringResource(R.string.fit_size, w, h), style = MaterialTheme.typography.bodySmall)
         if (fit.roomy) Text(stringResource(R.string.fit_roomy, com.clockweather.core.widget.WidgetFit.cellsFor(fit.minHeightDp)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.tertiary)

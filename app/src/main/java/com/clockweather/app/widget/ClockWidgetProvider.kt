@@ -244,6 +244,12 @@ open class ClockWidgetProvider : AppWidgetProvider() {
         private fun musicAction(context: Context, action: String, code: Int): PendingIntent =
             PendingIntent.getBroadcast(context, code, Intent(context, MusicActionReceiver::class.java).setAction(action), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
 
+        /** Which widget type a placed widget is (read from its provider), for the add-widget wizard. */
+        fun kindOf(context: Context, id: Int): WidgetKind {
+            val cn = AppWidgetManager.getInstance(context).getAppWidgetInfo(id)?.provider?.className
+            return PROVIDERS.firstOrNull { it.first.name == cn }?.second ?: WidgetKind.CLASSIC
+        }
+
         /** Current size of one placed widget in dp (for the "too small" suggestion in settings). */
         fun sizeOf(context: Context, id: Int): Pair<Int, Int> = sizeDp(AppWidgetManager.getInstance(context).getAppWidgetOptions(id), context)
 

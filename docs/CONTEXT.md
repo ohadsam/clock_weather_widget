@@ -55,7 +55,8 @@ Widget-first native Android app. The home-screen widget is the product: a big, b
 | `core/src/main/kotlin/com/clockweather/core/music/MusicBanner.kt` | Pure rules of the music banner: text cleaning, radio, next, visibility |
 | `core/src/test/kotlin/com/clockweather/core/music/MusicBannerTest.kt` | Tests of those rules |
 | `app/src/main/java/com/clockweather/app/MainActivity.kt` | App entry + state navigation |
-| `app/src/main/java/com/clockweather/app/WidgetConfigActivity.kt` | Launcher configure hook for the widget |
+| `app/src/main/java/com/clockweather/app/WidgetConfigActivity.kt` | Launcher configure hook: opens the add-widget wizard |
+| `app/src/main/java/com/clockweather/app/ui/WidgetWizard.kt` | The add-widget wizard screens (intro, look, content, permissions and apps, size) |
 | `app/src/main/java/com/clockweather/app/data/AlarmSource.kt` | System next alarm (getNextAlarmClock) |
 | `app/src/main/java/com/clockweather/app/data/CalendarSource.kt` | Read-only device calendar (Google Calendar sync) |
 | `app/src/main/java/com/clockweather/app/data/LocationSource.kt` | Coarse last-known location |
@@ -153,6 +154,8 @@ Widget-first native Android app. The home-screen widget is the product: a big, b
 | `core/src/test/kotlin/com/clockweather/core/widget/WidgetFitTest.kt` | Tests for WidgetFit and the tile kinds |
 | `core/src/main/kotlin/com/clockweather/core/widget/ClockFaces.kt` | Analog dials, hands and digital designs (ids, names) |
 | `core/src/test/kotlin/com/clockweather/core/widget/ClockFacesTest.kt` | Tests for the dial / hands / digital ids and sanitising |
+| `core/src/main/kotlin/com/clockweather/core/widget/WidgetWizard.kt` | Add-widget wizard logic: switches per widget type, needs (permissions / other apps), size advice, best type, override |
+| `core/src/test/kotlin/com/clockweather/core/widget/WidgetWizardTest.kt` | Tests for the wizard logic |
 | `core/src/main/kotlin/com/clockweather/core/widget/WidgetLayout.kt` | Which sections fit a widget size; card sizing |
 | `core/src/main/kotlin/com/clockweather/core/widget/WidgetSettings.kt` | All widget options, sanitiser, JSON |
 | `core/src/test/kotlin/com/clockweather/core/agenda/AgendaAlarmTest.kt` | Agenda, alarm indicator, untrusted text tests |

@@ -78,7 +78,8 @@
         <!-- Needed so the launcher can open the widget's settings when it is added. -->
         <activity
             android:name=".WidgetConfigActivity"
-            android:exported="true">
+            android:exported="true"
+            android:theme="@style/Theme.ClockWeather">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
             </intent-filter>
