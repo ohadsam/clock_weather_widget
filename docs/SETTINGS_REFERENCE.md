@@ -96,5 +96,5 @@ Scope: **W** = affects the home-screen widget, **D** = the in-app dashboard, **S
 | `weatherPlaceCount` | `Int` | `1` | 1..3 saved places shown side by side in the widget weather panel (active place first, then the next saved ones). |
 | `showTomorrow` | `Boolean` | `false` | Small "tomorrow" high/low in the weather panel. |
 | `numberFont` | `String` | `default` | `NumberFont` id: typeface of the clock digits and temperatures (system families, nothing bundled). |
-| `autoUpdateCheck` | `Boolean` | `true` | Daily check for a newer ClockWise (`UpdateCheckWorker`): banner on Home + one quiet notification; never installs by itself. |
+| `autoUpdateCheck` | `Boolean` | `true` | Check for a newer ClockWise (daily `UpdateCheckWorker` and on every app open, throttled 30 min): banner on Home + one quiet notification; never installs by itself. |
 | `ignoredAlarmPackages` | `List<String>` | `[]` | Alarm apps whose alarm is never shown (Settings -> Alarm -> "Ignore alarms from this app"). |

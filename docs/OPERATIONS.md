@@ -28,7 +28,7 @@ Pushing twice quickly cancels the older CI run (concurrency): that is expected, 
 
 ## 4. Signing and in-place updates
 `app/sideload.jks` is committed and used for debug **and** release, on purpose (personal sideloaded app): every build installs as an update over the previous one. Never rotate or delete it; never change `applicationId` (`com.clockweather.app`). The in-app updater only installs an APK with the same package, a higher versionCode and the same certificate.
-`version.json` (on release `latest`): `{versionName, versionCode, sha, sha256, apk, notes}`; the app fetches it only when "Check for updates" is pressed. The first updater-capable APK must be installed by hand once.
+`version.json` (on release `latest`): `{versionName, versionCode, sha, sha256, apk, notes}`; the app fetches it when "Check for updates" is pressed, once a day in the background (`UpdateCheckWorker`) and every time the app opens (at most every 30 min, `Updater.runCheck`; last result kept in prefs `update`: `last_check_ms`, `last_check_result`). The first updater-capable APK must be installed by hand once.
 
 ## 5. Runbook: something is wrong on the phone
 | Symptom | Check | Fix |
