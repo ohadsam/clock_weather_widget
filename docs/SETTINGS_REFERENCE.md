@@ -44,6 +44,7 @@ Scope: **W** = affects the home-screen widget, **D** = the in-app dashboard, **S
 | `alarmPackage` | `String` | `""` | Package whose next alarm is shown; empty = any alarm app (the system's next alarm). |
 | `alarmShowWithinHours` | `Int` | `24` | Show the alarm chip only when the alarm is within this many hours (0 = always). |
 | `agendaCalendarIds` | `List<Long>` | `emptyList()` | Calendar ids read for events (empty = all). |
+| `showBedsideButton` | `Boolean` | `true` | Small moon button in the widget corner (left of the gear) that opens the desk / night screen; shown from 150 x 90 dp. |
 | `showSettingsButton` | `Boolean` | `true` | Small gear in the widget corner that opens the app settings. |
 | `seasonalTheme` | `Boolean` | `false` | Festive palette on the holiday itself ([Season]). |
 | `autoDayNight` | `Boolean` | `false` | At night (after sunset) use [nightPaletteId] instead of the chosen palette. |

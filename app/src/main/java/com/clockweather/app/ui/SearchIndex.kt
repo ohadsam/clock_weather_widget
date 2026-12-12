@@ -47,6 +47,7 @@ object SearchIndex {
         "dial_art" to "sec_look",
         "bedside_look" to "sec_bedside",
         "bedside_items" to "sec_bedside",
+        "show_bedside_button" to "sec_bedside",
         "digital_style" to "sec_look",
         "panel_opacity" to "sec_look",
         "corner_radius" to "sec_look",

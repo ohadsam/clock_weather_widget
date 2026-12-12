@@ -156,6 +156,7 @@
     <string name="widget_controls">הגדרות הווידג\'ט (סגנון, מראות מוכנים, הוספה)</string>
     <string name="controls_show">הצג הגדרות</string>
     <string name="controls_hide">הסתר הגדרות</string>
+    <string name="show_bedside_button">כפתור ירח קטן בווידג\'ט שפותח מצב שולחן / לילה</string>
     <string name="presets">מראות מוכנים (בלחיצה אחת)</string>
     <string name="show_clock">שעון</string>
     <string name="show_steps">צעדים היום</string>
@@ -210,7 +211,7 @@
     <string name="whats_new_ok">הבנתי</string>
     <string name="sec_whats_new">מה חדש</string>
     <string name="sec_whats_new_sum">גרסה %1$s</string>
-    <string name="whats_new_body">0.21.0:\n• מצב שולחן ושעון לילה: עשרה מראות (חמישה ללילה, שישה לשולחן) ובחירה מה להציג: טמפרטורה, מקסימום ומינימום, תאריך לועזי ועברי, שעון מעורר, זריחה ושקיעה\n• במסך הבית אפשר לכווץ ולהרחיב את הגדרות הווידג\'ט שמתחת לתצוגה, כדי שהנתונים יעלו למעלה</string>
+    <string name="whats_new_body">0.21.0:\n• מצב שולחן ושעון לילה: עשרה מראות (חמישה ללילה, שישה לשולחן) ובחירה מה להציג: טמפרטורה, מקסימום ומינימום, תאריך לועזי ועברי, שעון מעורר, זריחה ושקיעה\n• במסך הבית אפשר לכווץ ולהרחיב את הגדרות הווידג\'ט שמתחת לתצוגה, כדי שהנתונים יעלו למעלה\n• כפתור ירח קטן בתוך הווידג\'ט פותח מצב שולחן / לילה בלחיצה</string>
     <string name="steps_unsupported">אין במכשיר הזה חיישן צעדים.</string>
     <string name="perm_steps">פעילות גופנית (צעדים)</string>
     <string name="perm_steps_why">לספירת הצעדים היום, מחיישן הצעדים של הטלפון. לא נשלח לשום מקום.</string>

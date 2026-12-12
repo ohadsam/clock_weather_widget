@@ -142,6 +142,7 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onSear
                 val next = com.clockweather.core.widget.BedsideItem.values().filter { (it in shown && it != item) || (on && it == item) }
                 onChange(s.copy(bedsideItems = next.joinToString(",") { it.id }))
             }
+            SwitchRow(stringResource(R.string.show_bedside_button), s.showBedsideButton) { onChange(s.copy(showBedsideButton = it)) }
             Button(onClick = { ctx.startActivity(android.content.Intent(ctx, com.clockweather.app.MainActivity::class.java).putExtra(com.clockweather.app.MainActivity.EXTRA_SCREEN, "bedside")) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.bedside_try)) }
         }
 

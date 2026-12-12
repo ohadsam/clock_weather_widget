@@ -215,6 +215,8 @@ open class ClockWidgetProvider : AppWidgetProvider() {
                 }
                 rv.setViewVisibility(R.id.tap_settings, if (st.settings.showSettingsButton) android.view.View.VISIBLE else android.view.View.GONE)
                 rv.setOnClickPendingIntent(R.id.tap_settings, open(context, "settings", id * 16 + 15))
+                rv.setViewVisibility(R.id.tap_bedside, if (st.settings.showBedsideButton && wDp >= 150 && hDp >= 90) android.view.View.VISIBLE else android.view.View.GONE)
+                rv.setOnClickPendingIntent(R.id.tap_bedside, open(context, "bedside", 900_000 + id))
                 wireMusic(context, rv, st, plan)
                 manager.updateAppWidget(id, rv)
             }

@@ -88,6 +88,8 @@ data class WidgetSettings(
     val agendaCalendarIds: List<Long> = emptyList(),
     /** Small gear in the widget corner that opens the app settings. */
     val showSettingsButton: Boolean = true,
+    /** A small moon button in the widget corner (next to the gear) that opens the desk / night screen. */
+    val showBedsideButton: Boolean = true,
     /** Festive palette on the holiday itself ([Season]). */
     val seasonalTheme: Boolean = false,
     /** At night (after sunset) use [nightPaletteId] instead of the chosen palette. */

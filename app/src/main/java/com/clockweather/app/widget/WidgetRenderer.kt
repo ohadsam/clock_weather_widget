@@ -107,6 +107,7 @@ object WidgetRenderer {
                 y += hh
             }
             if (s.showSettingsButton && wDp >= 150f && hDp >= 90f) drawGear()
+            if (s.showBedsideButton && wDp >= 150f && hDp >= 90f) drawMoon()
             if (s.seasonalTheme && wDp >= 150f && hDp >= 90f) drawOrnament()
         }
 
@@ -124,6 +125,17 @@ object WidgetRenderer {
         }
 
         /** A small, quiet gear in the top corner (the matching tap zone opens Settings). */
+        /** A small round moon button next to the gear: tapping it opens the desk / night screen (the tap zone is a view over this spot). */
+        fun drawMoon() {
+            val cxm = if (rtl) dp(38f) else c.width - dp(38f)
+            val cym = dp(12f)
+            p.reset(); p.isAntiAlias = true
+            p.color = withAlpha(ink, 28); c.drawCircle(cxm, cym, dp(11f), p)
+            p.color = withAlpha(ink, 90); p.textSize = dp(13f); p.textAlign = Paint.Align.CENTER
+            val fm = p.fontMetrics
+            c.drawText("\u263E", cxm, cym - (fm.ascent + fm.descent) / 2f, p)
+        }
+
         fun drawGear() {
             p.reset(); p.isAntiAlias = true
             p.color = withAlpha(ink, 55); p.textSize = dp(14f); p.textAlign = if (rtl) Paint.Align.LEFT else Paint.Align.RIGHT
