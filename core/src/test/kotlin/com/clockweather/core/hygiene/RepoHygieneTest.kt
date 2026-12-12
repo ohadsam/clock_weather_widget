@@ -154,4 +154,13 @@ class RepoHygieneTest {
             assertTrue(bad.isEmpty(), "unescaped apostrophe in $f: $bad")
         }
     }
+
+    @Test fun inAppWhatsNewMentionsTheCurrentVersion() {
+        // the "What's new" card and the after-update dialog read whats_new_body: it must be rewritten every release
+        val v = Regex("""val appVersionName = "([^"]+)"""").find(read("app/build.gradle.kts"))!!.groupValues[1]
+        for (f in listOf("values", "values-en")) {
+            val body = Regex("""<string name="whats_new_body">([^<]*)</string>""").find(read("app/src/main/res/$f/strings.xml"))!!.groupValues[1]
+            assertTrue(body.startsWith("$v:"), "update whats_new_body in $f for $v (it must start with \"$v:\")")
+        }
+    }
 }

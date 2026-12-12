@@ -38,6 +38,7 @@ Also run `/simplify` and `/code-review` on the diff. Fix findings **before** mov
 
 ## 2. Version + What's New
 `versionName` bumped per release (feature -> minor, fix -> patch) in `app/build.gradle.kts`; `versionCode = 100 + git commit count`. Add `## x.y.z` to `docs/CHANGELOG.md` (a `:core` test fails without it); the in-app What's New dialog shows that section (he + en) after an update.
+**In-app What's New (owner, 2026-12-12):** every release rewrite `whats_new_body` in `values/strings.xml` AND `values-en/strings.xml` (it must start with `<versionName>:` then 3-5 bullets; `RepoHygieneTest.inAppWhatsNewMentionsTheCurrentVersion` fails otherwise). Settings -> What's new and the one-time dialog after an update (`WhatsNewOnce` in HomeScreen) read it. Also set the store whatsNew (he + en lists).
 
 ## 3. User guide - always current
 Every user-visible change updates `docs/USER_GUIDE.md` **and** the in-app guide (he + en; a test checks both languages have every title and every screenshot file exists). Screenshots come from the emulator UI tests (`ui-tests.yml`), never by hand. New setting/screen/feature => guide text, even one sentence.

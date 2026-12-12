@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.18.1
+- FIX: the in-app "What's new" was stale (an old text). It now shows the current version's list (Settings -> What's new) and a one-time dialog appears on the Home screen after an update (a first install only records the version). `whats_new_body` must start with the version; a hygiene test fails otherwise, and the release-checklist now requires rewriting it every release.
+
 ## 0.18.0
 - NEW: six small widget types in the launcher picker: small clock (2x2), small weather, Hebrew + Gregorian date, next alarm and event, sun and Shabbat times (all 2x1/2x2), and a medium clock + weather (4x2). Each shows only what its name says (`WidgetKind.shape`), so a small home screen is not crowded.
 - NEW: "too small" help. Settings -> Widgets on my home screen tells, per placed widget, what its size hides (e.g. "Agenda, Sun and steps") and suggests either a taller size (in launcher cells) or the bigger widget type (`WidgetFit`, pure and tested; says when the width is the problem).

@@ -53,6 +53,7 @@ fun HomeScreen(
     onChange: (WidgetSettings) -> Unit,
 ) {
     val ctx = LocalContext.current
+    WhatsNewOnce()
     var tick by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(Unit) { while (true) { delay(15_000); tick = System.currentTimeMillis() } }
     val parkingPermission = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { tick = System.currentTimeMillis() }
@@ -118,4 +119,23 @@ fun HomeScreen(
             }
         }
     }
+}
+
+/** After an update the owner sees the new version's "What's new" once (a first install just records the version). */
+@Composable
+private fun WhatsNewOnce() {
+    val ctx = LocalContext.current
+    val version = remember { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName ?: "" }
+    val prefs = remember { ctx.getSharedPreferences("whatsnew", android.content.Context.MODE_PRIVATE) }
+    var show by remember {
+        val last = prefs.getString("seen", null)
+        mutableStateOf(last != null && last != version)
+    }
+    LaunchedEffect(Unit) { if (prefs.getString("seen", null) == null) prefs.edit().putString("seen", version).apply() }
+    if (show) androidx.compose.material3.AlertDialog(
+        onDismissRequest = { prefs.edit().putString("seen", version).apply(); show = false },
+        title = { Text(stringResource(R.string.whats_new_title, version)) },
+        text = { Text(stringResource(R.string.whats_new_body)) },
+        confirmButton = { androidx.compose.material3.TextButton(onClick = { prefs.edit().putString("seen", version).apply(); show = false }) { Text(stringResource(R.string.whats_new_ok)) } },
+    )
 }
