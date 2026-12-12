@@ -107,7 +107,37 @@ object Updater {
     }
     fun setPending(ctx: Context, remote: RemoteVersion?) {
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt("avail_code", remote?.versionCode ?: 0).putString("avail_name", remote?.versionName).apply()
+        live.value = pendingVersion(ctx)
     }
+
+    /** The waiting version as observable state, so the Home banner appears as soon as a check (on start, daily, or manual) finds one. */
+    val live = androidx.compose.runtime.mutableStateOf<String?>(null)
+
+    /**
+     * The whole automatic check: ask the manifest, remember a newer version for the banner and announce it once by notification.
+     * Called by the daily worker and, throttled to [MIN_GAP_MS], every time the app is opened (a periodic job alone can be delayed
+     * for many hours by battery saver, which looked like "auto check does not work"). Blocks: call from a background thread.
+     */
+    fun runCheck(ctx: Context, force: Boolean = false): Check? {
+        val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val now = System.currentTimeMillis()
+        if (!force && now - p.getLong("last_check_ms", 0L) < MIN_GAP_MS) { live.value = pendingVersion(ctx); return null }
+        val r = check(ctx)
+        p.edit().putLong("last_check_ms", now).putString("last_check_result", when (r) { is Check.Available -> "available " + r.remote.versionName; is Check.UpToDate -> "up_to_date"; is Check.Failed -> "failed " + r.reason }).apply()
+        when (r) {
+            is Check.Available -> {
+                setPending(ctx, r.remote)
+                if (firstTimeSeen(ctx, r.remote)) {
+                    Notifier.post(ctx, "update", 4711, ctx.getString(com.clockweather.app.R.string.update_notif_title), ctx.getString(com.clockweather.app.R.string.update_notif_text, r.remote.versionName),
+                        screen = "settings", channelName = com.clockweather.app.R.string.channel_update, importance = android.app.NotificationManager.IMPORTANCE_DEFAULT)
+                }
+            }
+            is Check.UpToDate -> setPending(ctx, null)
+            is Check.Failed -> live.value = pendingVersion(ctx)
+        }
+        return r
+    }
+    private const val MIN_GAP_MS = 30 * 60_000L
     /** True once per version: the caller notifies only when this returns true. */
     fun firstTimeSeen(ctx: Context, remote: RemoteVersion): Boolean {
         val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)

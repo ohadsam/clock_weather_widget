@@ -31,6 +31,13 @@ import com.clockweather.core.widget.WidgetSettings
 
 /** The app: Home (live widget preview) -> Settings / Weather details. One activity, simple state-based navigation. */
 class MainActivity : ComponentActivity() {
+    override fun onStart() {
+        super.onStart()
+        // every time the app opens (throttled to 30 min inside): look for a newer ClockWise, so the banner does not depend on the daily job
+        val app = applicationContext
+        if (com.clockweather.app.data.SettingsStore.load(app).autoUpdateCheck) Thread { runCatching { com.clockweather.app.data.Updater.runCheck(app) } }.start()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val start = intent.getStringExtra(EXTRA_SCREEN) ?: "home"

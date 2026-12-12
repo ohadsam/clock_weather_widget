@@ -106,7 +106,8 @@ fun UpdatesSection(hebrew: Boolean, settings: com.clockweather.core.widget.Widge
 @Composable
 fun UpdateBanner(onOpenSettings: () -> Unit) {
     val ctx = LocalContext.current
-    val pending = remember { Updater.pendingVersion(ctx) } ?: return
+    androidx.compose.runtime.LaunchedEffect(Unit) { Updater.live.value = Updater.pendingVersion(ctx) }
+    val pending = Updater.live.value ?: return
     androidx.compose.material3.Card(onClick = onOpenSettings, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
         Text(stringResource(R.string.update_banner, pending), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(12.dp))
     }

@@ -179,7 +179,7 @@
     <string name="whats_new_ok">הבנתי</string>
     <string name="sec_whats_new">מה חדש</string>
     <string name="sec_whats_new_sum">גרסה %1$s</string>
-    <string name="whats_new_body">0.19.0:\n• שישה רקעים מצוירים ללוח השעון האנלוגי: עץ, שיש, אמייל, פחמן, מתכת וגילושה (הגדרות, מראה)\n• תצוגה מקדימה נכונה לכל ווידג\'ט חדש בבורר הווידג\'טים\n• המלצה גם להקטין ווידג\'ט שיש בו הרבה מקום פנוי, לא רק להגדיל</string>
+    <string name="whats_new_body">0.19.1:\n• תיקון: בדיקת העדכונים האוטומטית רצה עכשיו גם בכל פתיחת האפליקציה (לא רק פעם ביום), והבאנר במסך הבית מתעדכן מיד כשיש גרסה חדשה</string>
     <string name="steps_unsupported">אין במכשיר הזה חיישן צעדים.</string>
     <string name="perm_steps">פעילות גופנית (צעדים)</string>
     <string name="perm_steps_why">לספירת הצעדים היום, מחיישן הצעדים של הטלפון. לא נשלח לשום מקום.</string>

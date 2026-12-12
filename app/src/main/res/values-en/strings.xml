@@ -179,7 +179,7 @@
     <string name="whats_new_ok">Got it</string>
     <string name="sec_whats_new">What\'s new</string>
     <string name="sec_whats_new_sum">Version %1$s</string>
-    <string name="whats_new_body">0.19.0:\n• Six painted analog dial backgrounds: wood, marble, enamel, carbon, sunburst metal and guilloche (Settings, Look)\n• A correct preview for every new widget in the widget picker\n• Size advice now also says when a widget can be smaller, not only bigger</string>
+    <string name="whats_new_body">0.19.1:\n• Fix: the automatic update check now also runs every time the app opens (not only once a day), and the Home banner appears as soon as a newer version is found</string>
     <string name="steps_unsupported">This device has no step counter.</string>
     <string name="perm_steps">Physical activity (steps)</string>
     <string name="perm_steps_why">To count today\'s steps from the phone\'s step counter. Never sent anywhere.</string>

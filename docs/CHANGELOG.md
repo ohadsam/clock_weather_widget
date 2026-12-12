@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.19.1
+- FIX: the automatic update check did not seem to work. It relied only on a daily background job, which battery saver can delay for many hours, and the Home banner was computed once and never refreshed. Now the check also runs every time the app opens (at most every 30 minutes, `Updater.runCheck`), the banner updates live when a newer version is found, and the result of the last check (time and outcome) is stored for diagnosis. A newer version is still announced once by a quiet notification.
+
 ## 0.19.0
 - NEW: the round-10 art is in. Six painted analog dial backgrounds (walnut wood, marble, ivory enamel, carbon fibre, sunburst metal, gold guilloche; `dialArt`, `dial_<id>.webp` keyed to a clean circle). The marks and hands switch to light on the dark dials (wood, carbon) and dark on the others, and every dial/hand style combines with every painted dial.
 - NEW: the widget picker now shows the right preview for each new type (small clock, small weather, date, alarm + event, sun + Shabbat, clock + weather 4x2), replacing the reused pictures.

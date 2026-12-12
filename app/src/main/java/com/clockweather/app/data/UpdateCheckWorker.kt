@@ -20,17 +20,7 @@ class UpdateCheckWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, pa
     override fun doWork(): Result {
         val ctx = applicationContext
         if (!SettingsStore.load(ctx).autoUpdateCheck) return Result.success()
-        when (val r = Updater.check(ctx)) {
-            is Updater.Check.Available -> {
-                Updater.setPending(ctx, r.remote)
-                if (Updater.firstTimeSeen(ctx, r.remote)) {
-                    Notifier.post(ctx, "update", 4711, ctx.getString(R.string.update_notif_title), ctx.getString(R.string.update_notif_text, r.remote.versionName),
-                        screen = "settings", channelName = R.string.channel_update, importance = NotificationManager.IMPORTANCE_DEFAULT)
-                }
-            }
-            is Updater.Check.UpToDate -> Updater.setPending(ctx, null)
-            is Updater.Check.Failed -> return Result.success() // try again tomorrow; a missing network is not an error
-        }
+        Updater.runCheck(ctx, force = true)
         return Result.success()
     }
 
