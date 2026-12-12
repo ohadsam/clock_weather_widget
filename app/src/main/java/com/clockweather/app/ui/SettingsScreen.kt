@@ -130,6 +130,21 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onSear
             ChipRow(listOf("system" to R.string.lang_system, "he" to R.string.lang_he, "en" to R.string.lang_en).map { it.first to stringResource(it.second) }, { it == s.language }, { onChange(s.copy(language = it)) })
         }
 
+        SectionCard(stringResource(R.string.sec_bedside), stringResource(R.string.sec_bedside_sum, com.clockweather.core.widget.BedsideLooks.byId(s.bedsideLook).let { if (hebrew) it.he else it.en })) {
+            Text(stringResource(R.string.bedside_look), style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.bedside_look_night), style = MaterialTheme.typography.bodySmall)
+            ChipRow(com.clockweather.core.widget.BedsideLooks.ALL.filter { it.night }.map { it.id to (if (hebrew) it.he else it.en) }, { it == s.bedsideLook }, { onChange(s.copy(bedsideLook = it)) })
+            Text(stringResource(R.string.bedside_look_desk), style = MaterialTheme.typography.bodySmall)
+            ChipRow(com.clockweather.core.widget.BedsideLooks.ALL.filter { !it.night }.map { it.id to (if (hebrew) it.he else it.en) }, { it == s.bedsideLook }, { onChange(s.copy(bedsideLook = it)) })
+            Text(stringResource(R.string.bedside_items), style = MaterialTheme.typography.titleSmall)
+            val shown = com.clockweather.core.widget.BedsideItem.parse(s.bedsideItems)
+            for (item in com.clockweather.core.widget.BedsideItem.values()) SwitchRow(if (hebrew) item.he else item.en, item in shown) { on ->
+                val next = com.clockweather.core.widget.BedsideItem.values().filter { (it in shown && it != item) || (on && it == item) }
+                onChange(s.copy(bedsideItems = next.joinToString(",") { it.id }))
+            }
+            Button(onClick = { ctx.startActivity(android.content.Intent(ctx, com.clockweather.app.MainActivity::class.java).putExtra(com.clockweather.app.MainActivity.EXTRA_SCREEN, "bedside")) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.bedside_try)) }
+        }
+
         SectionCard(stringResource(R.string.sec_show), stringResource(R.string.sec_show_sum)) {
             SwitchRow(stringResource(R.string.show_clock), s.showClock) { onChange(s.copy(showClock = it)) }
             SwitchRow(stringResource(R.string.show_weather), s.showWeather) { onChange(s.copy(showWeather = it)) }

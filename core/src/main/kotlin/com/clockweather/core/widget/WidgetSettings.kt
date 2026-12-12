@@ -170,6 +170,10 @@ data class WidgetSettings(
     val analogHands: String = "round",
     /** [DialArt.id]: painted dial background of the analog clock. */
     val dialArt: String = "none",
+    /** [BedsideLook.id]: the look of the bedside / desk screen. */
+    val bedsideLook: String = BedsideLooks.DEFAULT,
+    /** Comma list of [BedsideItem.id] the bedside screen shows (default: temperature, high/low, date, alarm). */
+    val bedsideItems: String = "temp,hilo,date,alarm",
     /** [DigitalStyle.id]: layout of the digital clock. */
     val digitalStyle: String = "thin",
 ) {
@@ -226,6 +230,8 @@ data class WidgetSettings(
             analogFace = AnalogFace.byId(analogFace).id,
             analogHands = AnalogHands.byId(analogHands).id,
             dialArt = DialArt.byId(dialArt).id,
+            bedsideLook = BedsideLooks.valid(bedsideLook),
+            bedsideItems = BedsideItem.parse(bedsideItems).joinToString(",") { it.id },
             digitalStyle = DigitalStyle.byId(digitalStyle).id,
             elementColors = elementColors.filter { (k, v) -> k in TEXT_ELEMENTS && v in TEXT_COLORS }.toMap(),
             stepsDailyGoal = stepsDailyGoal.coerceIn(1000, 30000),

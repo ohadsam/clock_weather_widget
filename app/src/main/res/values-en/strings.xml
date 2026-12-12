@@ -146,6 +146,16 @@
     <string name="wiz_size_recommend">Recommended size for your choices: %1$d×%2$d cells. Long-press the widget and drag the handles to resize it.</string>
     <string name="wiz_kind_suggest">What you chose fits the "%1$s" type better. Add it from the widget picker and remove this one, or keep it as it is.</string>
     <string name="wiz_done_note">These choices are saved for this widget only. All other widgets keep following the global settings.</string>
+    <string name="sec_bedside">Desk mode and night clock</string>
+    <string name="sec_bedside_sum">Look: %1$s</string>
+    <string name="bedside_look">Screen look</string>
+    <string name="bedside_look_night">Night clock: dim, for next to the bed</string>
+    <string name="bedside_look_desk">Desk mode: bright and colourful, for a phone standing on a desk</string>
+    <string name="bedside_items">What the screen shows</string>
+    <string name="bedside_try">Try it now</string>
+    <string name="widget_controls">Widget settings (style, presets, add)</string>
+    <string name="controls_show">Show settings</string>
+    <string name="controls_hide">Hide settings</string>
     <string name="presets">Ready-made looks (one tap)</string>
     <string name="show_clock">Clock</string>
     <string name="show_steps">Steps today</string>
@@ -200,7 +210,7 @@
     <string name="whats_new_ok">Got it</string>
     <string name="sec_whats_new">What\'s new</string>
     <string name="sec_whats_new_sum">Version %1$s</string>
-    <string name="whats_new_body">0.20.0:\n• Add-widget wizard: placing a widget opens a guided setup (look, what to show, permissions and apps, and the right size)\n• Size and widget-type advice based on what you chose\n• The choices are saved only for the widget you added</string>
+    <string name="whats_new_body">0.21.0:\n• Desk mode and night clock: ten looks (five for night, six for the desk) and a choice of what shows: temperature, high and low, Gregorian and Hebrew date, alarm, sunrise and sunset\n• On the Home screen you can fold and unfold the widget settings under the preview, so the data comes first</string>
     <string name="steps_unsupported">This device has no step counter.</string>
     <string name="perm_steps">Physical activity (steps)</string>
     <string name="perm_steps_why">To count today\'s steps from the phone\'s step counter. Never sent anywhere.</string>

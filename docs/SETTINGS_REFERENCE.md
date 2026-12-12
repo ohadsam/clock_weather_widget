@@ -70,6 +70,8 @@ Scope: **W** = affects the home-screen widget, **D** = the in-app dashboard, **S
 | `textPlatePct` | `Int` | `0` | Opacity of a soft plate behind that text (0 = none). |
 | `analogFace` | `String` | `"classic"` | Analog dial: classic, minimal, numbers, roman, dots, modern, bar. |
 | `dialArt` | `String` | `"none"` | Painted dial background of the analog clock: none, wood, marble, enamel, carbon, sunburst, guilloche (art `dial_<id>`; marks and hands turn light on the dark ones). |
+| `bedsideLook` | `String` | `"night_white"` | Look of the desk / night screen: night (white, amber, red, blue, analog) or desk (sunrise, ocean, forest, flip cards, bright analog, light paper). Night looks use the lowest brightness. |
+| `bedsideItems` | `String` | `"temp,hilo,date,alarm"` | Comma list of what the desk / night screen shows: temp, hilo, date, hebrew, alarm, sun. |
 | `analogHands` | `String` | `"round"` | Analog hands: round, sword, slim, bold. |
 | `digitalStyle` | `String` | `"thin"` | Digital clock design: thin, bold, mono, stacked (hours over minutes), pill. |
 | `goldenClock` | `Boolean` | `false` | Digital clock: a small analog pocket watch beside the time (wide widgets). |

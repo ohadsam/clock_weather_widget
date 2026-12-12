@@ -4,6 +4,7 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -77,6 +78,15 @@ fun WidgetTile(settings: WidgetSettings, tick: Long, onChange: (WidgetSettings) 
         }
         ChipRow(sizes.mapIndexed { i, t -> i to stringResource(t.first) }, { it == size }, { size = it })
         ChipRow(listOf(true to stringResource(R.string.wall_dark), false to stringResource(R.string.wall_light)), { it == darkWall }, { darkWall = it })
+        // everything below the preview is settings, not data: it folds away (and the choice is remembered) so the data cards come up
+        val prefs = remember { ctx.getSharedPreferences("ui", android.content.Context.MODE_PRIVATE) }
+        var open by remember { mutableStateOf(prefs.getBoolean("widget_controls_open", true)) }
+        androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(onClickLabel = stringResource(if (open) R.string.controls_hide else R.string.controls_show)) { open = !open; prefs.edit().putBoolean("widget_controls_open", open).apply() },
+            verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.widget_controls), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            Text(if (open) "▴" else "▾", style = MaterialTheme.typography.titleLarge)
+        }
+        androidx.compose.animation.AnimatedVisibility(open) { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(stringResource(R.string.clock_style), style = MaterialTheme.typography.titleMedium)
         ChipRow(
             listOf(ClockStyle.FLIP to R.string.style_flip, ClockStyle.DIGITAL to R.string.style_digital, ClockStyle.ANALOG to R.string.style_analog, ClockStyle.MINIMAL to R.string.style_minimal, ClockStyle.POCKET to R.string.style_pocket)
@@ -96,5 +106,6 @@ fun WidgetTile(settings: WidgetSettings, tick: Long, onChange: (WidgetSettings) 
             Text(stringResource(R.string.add_widget_hint), style = MaterialTheme.typography.bodyMedium)
         }
         Text(stringResource(R.string.widget_types_hint), style = MaterialTheme.typography.bodySmall)
+        } }
     }
 }

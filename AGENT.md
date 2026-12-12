@@ -1,5 +1,9 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.21.0 (2026-12-12, desk / night looks, fold controls)
+- Done: `BedsideLooks` (10 looks, 4 layouts, contrast of desk looks tested), `bedsideItems`, new `BedsideScreen`, settings card with "Try it now", Home widget controls fold (pref `ui/widget_controls_open`). Reviews: architecture (data in :core), QA (empty item list shows just the time; no forecast just skips weather lines), UI/RTL (centred layouts; SPLIT row flips with the locale), performance (forecast re-read once a minute), security (no new permission or network).
+- Not verifiable here: look on a phone/tablet, burn-in on OLED for the bright looks (the bright desk looks are meant for a plugged-in phone), text overflow with all six lines on a small phone.
+
 ## Release check 0.20.0 (2026-12-12, add-widget wizard)
 - Done: `WidgetConfigActivity` is now a Compose host for `WidgetWizard` (5 steps), logic in core `WidgetWizard` (tested). Reviews: architecture (logic in :core), QA (RESULT_OK before the UI so cancel keeps a working widget; invalid id finishes), UI/RTL (reuses ChipRow/SwitchRow, 48 dp buttons), security (no new permission; requests only existing ones, user taps each), privacy (nothing leaves the phone).
 - Not verifiable here: how each launcher presents the configure activity, back-button behaviour mid wizard, the permission dialogs returning into the step, preview image sizes.

@@ -146,6 +146,16 @@
     <string name="wiz_size_recommend">הגודל המומלץ לבחירה שלך: %1$d×%2$d משבצות. לחיצה ארוכה על הווידג\'ט ואז גרירת הידיות משנה את הגודל.</string>
     <string name="wiz_kind_suggest">התוכן שבחרת מתאים יותר לסוג "%1$s". אפשר להוסיף אותו מבורר הווידג\'טים ולמחוק את הנוכחי, או להשאיר כך.</string>
     <string name="wiz_done_note">הבחירות נשמרות רק לווידג\'ט הזה. שאר הווידג\'טים ממשיכים לפי ההגדרות הכלליות.</string>
+    <string name="sec_bedside">מצב שולחן ושעון לילה</string>
+    <string name="sec_bedside_sum">מראה: %1$s</string>
+    <string name="bedside_look">מראה המסך</string>
+    <string name="bedside_look_night">שעון לילה: עמום, בלי אור כחול חזק, לליד המיטה</string>
+    <string name="bedside_look_desk">מצב שולחן: בהיר וצבעוני, לטלפון שעומד על שולחן</string>
+    <string name="bedside_items">מה להציג במסך</string>
+    <string name="bedside_try">נסה עכשיו</string>
+    <string name="widget_controls">הגדרות הווידג\'ט (סגנון, מראות מוכנים, הוספה)</string>
+    <string name="controls_show">הצג הגדרות</string>
+    <string name="controls_hide">הסתר הגדרות</string>
     <string name="presets">מראות מוכנים (בלחיצה אחת)</string>
     <string name="show_clock">שעון</string>
     <string name="show_steps">צעדים היום</string>
@@ -200,7 +210,7 @@
     <string name="whats_new_ok">הבנתי</string>
     <string name="sec_whats_new">מה חדש</string>
     <string name="sec_whats_new_sum">גרסה %1$s</string>
-    <string name="whats_new_body">0.20.0:\n• אשף הוספת ווידג\'ט: כשמוסיפים ווידג\'ט נפתחת הגדרה מונחית (מראה, מה להציג, הרשאות ואפליקציות, וגודל מתאים)\n• המלצה על גודל וסוג ווידג\'ט לפי התוכן שבחרת\n• הבחירות נשמרות רק לווידג\'ט שהוספת</string>
+    <string name="whats_new_body">0.21.0:\n• מצב שולחן ושעון לילה: עשרה מראות (חמישה ללילה, שישה לשולחן) ובחירה מה להציג: טמפרטורה, מקסימום ומינימום, תאריך לועזי ועברי, שעון מעורר, זריחה ושקיעה\n• במסך הבית אפשר לכווץ ולהרחיב את הגדרות הווידג\'ט שמתחת לתצוגה, כדי שהנתונים יעלו למעלה</string>
     <string name="steps_unsupported">אין במכשיר הזה חיישן צעדים.</string>
     <string name="perm_steps">פעילות גופנית (צעדים)</string>
     <string name="perm_steps_why">לספירת הצעדים היום, מחיישן הצעדים של הטלפון. לא נשלח לשום מקום.</string>
