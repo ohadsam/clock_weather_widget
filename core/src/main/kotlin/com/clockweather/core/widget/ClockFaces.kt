@@ -13,6 +13,19 @@ enum class AnalogFace(val id: String, val he: String, val en: String) {
     companion object { fun byId(id: String): AnalogFace = values().firstOrNull { it.id == id } ?: CLASSIC }
 }
 
+/** Painted dial background (art files `dial_<id>`); [dark] tells the code to draw light marks and hands on it. */
+enum class DialArt(val id: String, val he: String, val en: String, val dark: Boolean) {
+    NONE("none", "ללא (שקוף)", "None (transparent)", false),
+    WOOD("wood", "עץ אגוז", "Walnut wood", true),
+    MARBLE("marble", "שיש", "Marble", false),
+    ENAMEL("enamel", "אמייל שנהב", "Ivory enamel", false),
+    CARBON("carbon", "סיבי פחמן", "Carbon fibre", true),
+    SUNBURST("sunburst", "מתכת שמש", "Sunburst metal", false),
+    GUILLOCHE("guilloche", "גילושה זהב", "Gold guilloche", false);
+
+    companion object { fun byId(id: String): DialArt = values().firstOrNull { it.id == id } ?: NONE }
+}
+
 /** Hands of the analog clock. */
 enum class AnalogHands(val id: String, val he: String, val en: String) {
     ROUND("round", "עגולות", "Round"),

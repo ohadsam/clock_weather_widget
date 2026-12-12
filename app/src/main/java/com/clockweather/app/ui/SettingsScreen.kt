@@ -112,6 +112,8 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onSear
             Text(stringResource(R.string.text_plate_hint), style = MaterialTheme.typography.bodySmall)
             Text(stringResource(R.string.clock_face), style = MaterialTheme.typography.titleSmall)
             ChipRow(com.clockweather.core.widget.AnalogFace.values().map { it to (if (hebrew) it.he else it.en) }, { it.id == s.analogFace }, { onChange(s.copy(analogFace = it.id)) })
+            Text(stringResource(R.string.dial_art), style = MaterialTheme.typography.titleSmall)
+            ChipRow(com.clockweather.core.widget.DialArt.values().map { it to (if (hebrew) it.he else it.en) }, { it.id == s.dialArt }, { onChange(s.copy(dialArt = it.id)) })
             Text(stringResource(R.string.clock_hands), style = MaterialTheme.typography.titleSmall)
             ChipRow(com.clockweather.core.widget.AnalogHands.values().map { it to (if (hebrew) it.he else it.en) }, { it.id == s.analogHands }, { onChange(s.copy(analogHands = it.id)) })
             Text(stringResource(R.string.digital_style), style = MaterialTheme.typography.titleSmall)

@@ -277,11 +277,22 @@ object WidgetRenderer {
             c.drawLine(box.left, box.centerY(), box.right, box.centerY(), p)
         }
 
+        var dialInk = pal.digit
+
         fun drawAnalog(r: RectF) {
             val rad = (minOf(r.width(), r.height()) / 2f) * 0.92f * (s.scalePct.coerceIn(50, 150) / 100f).coerceAtMost(1.08f)
             val cx = r.centerX(); val cy = r.centerY()
+            val art = com.clockweather.core.widget.DialArt.byId(s.dialArt)
+            val artBmp = if (art == com.clockweather.core.widget.DialArt.NONE) null else ArtCache.get(ctx, "dial_" + art.id)
+            dialInk = if (artBmp != null) (if (art.dark) 0xFFF4F1EA.toInt() else 0xFF2B2B2B.toInt()) else pal.digit
             p.reset(); p.isAntiAlias = true; p.color = withAlpha(pal.cardTop, 92); p.setShadowLayer(dp(5f), 0f, dp(2f), 0x55000000)
-            c.drawCircle(cx, cy, rad, p); p.clearShadowLayer()
+            if (artBmp == null) c.drawCircle(cx, cy, rad, p)
+            else {
+                p.color = 0xFF000000.toInt(); p.setShadowLayer(dp(5f), 0f, dp(2f), 0x55000000); c.drawCircle(cx, cy, rad - dp(0.5f), p); p.clearShadowLayer()
+                p.reset(); p.isAntiAlias = true; p.isFilterBitmap = true
+                c.drawBitmap(artBmp, null, RectF(cx - rad, cy - rad, cx + rad, cy + rad), p)
+            }
+            p.clearShadowLayer()
             // the daylight arc (sunrise -> sunset) just inside the rim; the dial shows at a glance how much of the day is left
             val today = st.forecast?.today(st.now)
             com.clockweather.core.widget.SunArc.of(today?.sunrise?.toLocalTime(), today?.sunset?.toLocalTime())?.let { arc ->
@@ -290,7 +301,7 @@ object WidgetRenderer {
                 c.drawArc(RectF(cx - ar, cy - ar, cx + ar, cy + ar), arc.startDeg - 90f, arc.sweepDeg, false, p)
                 p.style = Paint.Style.FILL
             }
-            p.color = pal.digit; p.strokeCap = Paint.Cap.ROUND
+            p.color = dialInk; p.strokeCap = Paint.Cap.ROUND
             drawDial(cx, cy, rad)
             val min = local.minute + local.second / 60f
             val hr = (local.hour % 12) + min / 60f
@@ -301,7 +312,7 @@ object WidgetRenderer {
         /** Dial marks for the chosen [WidgetSettings.analogFace]. */
         fun drawDial(cx: Float, cy: Float, rad: Float) {
             val face = com.clockweather.core.widget.AnalogFace.byId(s.analogFace)
-            p.color = pal.digit; p.style = Paint.Style.FILL
+            p.color = dialInk; p.style = Paint.Style.FILL
             for (i in 0 until 12) {
                 val a = Math.toRadians(i * 30.0 - 90.0); val big = i % 3 == 0
                 val ca = cos(a).toFloat(); val sa = sin(a).toFloat()
@@ -315,12 +326,12 @@ object WidgetRenderer {
                     com.clockweather.core.widget.AnalogFace.NUMBERS, com.clockweather.core.widget.AnalogFace.ROMAN -> {
                         val n = if (i == 0) 12 else i
                         val label = if (face == com.clockweather.core.widget.AnalogFace.ROMAN) com.clockweather.core.widget.DialNumerals.roman(n) else "$n"
-                        p.reset(); p.isAntiAlias = true; p.color = pal.digit; p.textAlign = Paint.Align.CENTER
+                        p.reset(); p.isAntiAlias = true; p.color = dialInk; p.textAlign = Paint.Align.CENTER
                         p.typeface = if (face == com.clockweather.core.widget.AnalogFace.ROMAN) Typeface.create("serif", Typeface.BOLD) else Typeface.create("sans-serif-medium", Typeface.NORMAL)
                         p.textSize = rad * (if (face == com.clockweather.core.widget.AnalogFace.ROMAN) 0.17f else 0.2f)
                         val fm = p.fontMetrics
                         c.drawText(label, cx + ca * rad * 0.76f, cy + sa * rad * 0.76f - (fm.ascent + fm.descent) / 2f, p)
-                        p.reset(); p.isAntiAlias = true; p.color = pal.digit; p.strokeCap = Paint.Cap.ROUND
+                        p.reset(); p.isAntiAlias = true; p.color = dialInk; p.strokeCap = Paint.Cap.ROUND
                     }
                     else -> {
                         p.strokeWidth = dp(if (big) 2.4f else 1.2f)
@@ -351,10 +362,10 @@ object WidgetRenderer {
             path.lineTo(cx + ca * len, cy + sa * len)
             path.lineTo(cx - nx * width / 2f + ca * len * 0.12f, cy - ny * width / 2f + sa * len * 0.12f)
             path.close()
-            p.color = pal.digit; p.style = Paint.Style.FILL; c.drawPath(path, p)
+            p.color = dialInk; p.style = Paint.Style.FILL; c.drawPath(path, p)
         }
 
-        fun hand(cx: Float, cy: Float, len: Float, deg: Float, width: Float, color: Int = pal.digit) {
+        fun hand(cx: Float, cy: Float, len: Float, deg: Float, width: Float, color: Int = dialInk) {
             val a = Math.toRadians(deg - 90.0)
             p.color = color; p.strokeWidth = width; p.strokeCap = Paint.Cap.ROUND
             c.drawLine(cx, cy, cx + cos(a).toFloat() * len, cy + sin(a).toFloat() * len, p)

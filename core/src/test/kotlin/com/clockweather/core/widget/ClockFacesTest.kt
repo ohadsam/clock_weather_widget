@@ -16,4 +16,9 @@ class ClockFacesTest {
         assertEquals(AnalogHands.values().size, AnalogHands.values().map { it.id }.toSet().size)
     }
     @Test fun roman() { assertEquals("IV", DialNumerals.roman(4)); assertEquals("XII", DialNumerals.roman(12)); assertEquals("I", DialNumerals.roman(0)) }
+    @Test fun dialArtIds() {
+        assertEquals("none", WidgetSettings(dialArt = "x").sanitized().dialArt)
+        assertEquals("wood", WidgetSettings(dialArt = "wood").sanitized().dialArt)
+        assertEquals(DialArt.values().size, DialArt.values().map { it.id }.toSet().size)
+    }
 }

@@ -123,6 +123,8 @@
     <string name="fit_sec_hourly">Hourly forecast</string>
     <string name="fit_sec_times">Shabbat times</string>
     <string name="fit_sec_parking">Parking</string>
+    <string name="dial_art">Painted background of the analog dial</string>
+    <string name="fit_roomy">This widget has plenty of spare room: %1$d cells of height are enough for everything you chose. Make it smaller or add more items.</string>
     <string name="presets">Ready-made looks (one tap)</string>
     <string name="show_clock">Clock</string>
     <string name="show_steps">Steps today</string>
@@ -177,7 +179,7 @@
     <string name="whats_new_ok">Got it</string>
     <string name="sec_whats_new">What\'s new</string>
     <string name="sec_whats_new_sum">Version %1$s</string>
-    <string name="whats_new_body">0.18.1:\n• New small widgets: small clock, small weather, Hebrew date, alarm and event, sun and Shabbat times, and a 4x2 clock + weather\n• If a widget is too small for what you chose, Settings suggests a taller size or a bigger widget type\n• 7 analog dials, 4 hand styles and 5 digital clock designs (Settings, Look)\n• Candle lighting 20 minutes before sunset in Israel</string>
+    <string name="whats_new_body">0.19.0:\n• Six painted analog dial backgrounds: wood, marble, enamel, carbon, sunburst metal and guilloche (Settings, Look)\n• A correct preview for every new widget in the widget picker\n• Size advice now also says when a widget can be smaller, not only bigger</string>
     <string name="steps_unsupported">This device has no step counter.</string>
     <string name="perm_steps">Physical activity (steps)</string>
     <string name="perm_steps_why">To count today\'s steps from the phone\'s step counter. Never sent anywhere.</string>

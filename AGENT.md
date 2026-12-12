@@ -1,5 +1,9 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.19.0 (2026-12-12, round-10 art)
+- Done: 6 dials keyed with an anti-aliased circular mask (not colour key, so no magenta fringe), 6 previews wired into the new info XMLs, `dialArt` setting, ink colour by `DialArt.dark`, roomy/too-small advice. Art QC by eye on a montage: good, style consistent.
+- Not verifiable here: dial + hands legibility on a phone, painted dial radius vs hand length, the "roomy" threshold (>= 2 spare cells) feeling right.
+
 ## Release check 0.18.0 (2026-12-11, widget variants)
 - Done: 6 new `WidgetKind`s (+ providers, info XMLs, manifest receivers, strings), `WidgetFit` (pure, tested) shown per widget in Settings, procedural analog faces/hands + digital styles. Reviews: architecture (logic in core, renderer only draws), QA (every kind plans to a non-empty widget, tested), UI/RTL (chips reuse ChipRow), security (no new permission or host), performance (draw code only).
 - Not verifiable here: how tiles look at 2x1/2x2, label overlap on the numbers/roman dials, stacked/pill digital in odd sizes, the cell estimate (73 dp per cell) on other launchers.

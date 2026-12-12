@@ -168,6 +168,8 @@ data class WidgetSettings(
     val analogFace: String = "classic",
     /** [AnalogHands.id]: hands of the analog clock. */
     val analogHands: String = "round",
+    /** [DialArt.id]: painted dial background of the analog clock. */
+    val dialArt: String = "none",
     /** [DigitalStyle.id]: layout of the digital clock. */
     val digitalStyle: String = "thin",
 ) {
@@ -223,6 +225,7 @@ data class WidgetSettings(
             textFont = NumberFont.byId(textFont).id,
             analogFace = AnalogFace.byId(analogFace).id,
             analogHands = AnalogHands.byId(analogHands).id,
+            dialArt = DialArt.byId(dialArt).id,
             digitalStyle = DigitalStyle.byId(digitalStyle).id,
             elementColors = elementColors.filter { (k, v) -> k in TEXT_ELEMENTS && v in TEXT_COLORS }.toMap(),
             stepsDailyGoal = stepsDailyGoal.coerceIn(1000, 30000),

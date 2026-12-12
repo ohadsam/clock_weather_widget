@@ -44,6 +44,7 @@ object SearchIndex {
         "golden_clock" to "sec_look",
         "clock_face" to "sec_look",
         "clock_hands" to "sec_look",
+        "dial_art" to "sec_look",
         "digital_style" to "sec_look",
         "panel_opacity" to "sec_look",
         "corner_radius" to "sec_look",

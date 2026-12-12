@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.19.0
+- NEW: the round-10 art is in. Six painted analog dial backgrounds (walnut wood, marble, ivory enamel, carbon fibre, sunburst metal, gold guilloche; `dialArt`, `dial_<id>.webp` keyed to a clean circle). The marks and hands switch to light on the dark dials (wood, carbon) and dark on the others, and every dial/hand style combines with every painted dial.
+- NEW: the widget picker now shows the right preview for each new type (small clock, small weather, date, alarm + event, sun + Shabbat, clock + weather 4x2), replacing the reused pictures.
+- NEW: size advice goes both ways. Too small -> "make it N cells tall or use the bigger type" (as before); a widget with lots of spare room -> "N cells are enough for what you chose: make it smaller or add more items" (`FitReport.roomy`, tested).
+- Art check: 12 images, dials 512 px on exact #FF00FF, previews 640x360; originals in `design/dials/originals` and `design/previews/originals`. Not verifiable here: how the painted dials look under the hands on a phone.
+
 ## 0.18.1
 - FIX: the in-app "What's new" was stale (an old text). It now shows the current version's list (Settings -> What's new) and a one-time dialog appears on the Home screen after an update (a first install only records the version). `whats_new_body` must start with the version; a hygiene test fails otherwise, and the release-checklist now requires rewriting it every release.
 

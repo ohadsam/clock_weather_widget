@@ -11,8 +11,13 @@ data class FitReport(
     val widthBlocks: Boolean,
     /** A bigger kind worth switching to when this one is a small tile and sections are dropped; null otherwise. */
     val upgradeTo: WidgetKind?,
+    /** Smallest height (dp) that still shows everything asked for. */
+    val minHeightDp: Int = needHeightDp,
+    /** Launcher cells of height the widget has beyond what its content needs (>= 2 means "this could be smaller"). */
+    val spareCells: Int = 0,
 ) {
     val fits get() = dropped.isEmpty()
+    val roomy get() = fits && spareCells >= 2
 }
 
 /**
@@ -31,11 +36,15 @@ object WidgetFit {
         val wanted = WidgetLayout.wantedSections(shaped, widthDp)
         val plan = WidgetLayout.plan(widthDp, heightDp, settings, kind)
         val dropped = wanted.filter { it !in plan }
-        if (dropped.isEmpty()) return FitReport(emptyList(), heightDp, cellsFor(heightDp), false, null)
+        if (dropped.isEmpty()) {
+            var min = 40
+            while (min < heightDp && wanted.any { it !in WidgetLayout.plan(widthDp, min, settings, kind) }) min += 4
+            return FitReport(emptyList(), heightDp, cellsFor(heightDp), false, null, min, (cellsFor(heightDp) - cellsFor(min)).coerceAtLeast(0))
+        }
         val widthBlocks = dropped.any { (it == Section.WEATHER_PANEL && widthDp < WidgetLayout.MIN_WIDTH_FOR_PANEL) || (it == Section.WORLD_CLOCKS && widthDp < WidgetLayout.MIN_WIDTH_FOR_WORLD) }
         var need = heightDp
         while (need < 900 && wanted.any { it !in WidgetLayout.plan(widthDp, need, settings, kind) && !blockedByWidth(it, widthDp) }) need += 4
-        return FitReport(dropped, need, cellsFor(need), widthBlocks, kind.upgrade())
+        return FitReport(dropped, need, cellsFor(need), widthBlocks, kind.upgrade(), need, 0)
     }
 
     private fun blockedByWidth(s: Section, w: Int) = (s == Section.WEATHER_PANEL && w < WidgetLayout.MIN_WIDTH_FOR_PANEL) || (s == Section.WORLD_CLOCKS && w < WidgetLayout.MIN_WIDTH_FOR_WORLD)

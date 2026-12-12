@@ -55,4 +55,12 @@ class WidgetFitTest {
     }
 
     @Test fun cellMath() { assertEquals(1, WidgetFit.cellsFor(40)); assertEquals(2, WidgetFit.cellsFor(130)); assertEquals(4, WidgetFit.cellsFor(270)) }
+
+    @Test fun roomyWidgetSuggestsSmaller() {
+        val few = WidgetSettings(showWeather = false, showAlarm = false, showAgenda = false, showSunTimes = false, showWorldClocks = false)
+        val r = WidgetFit.analyze(250, 420, few, WidgetKind.CLASSIC)
+        assertTrue(r.fits); assertTrue(r.roomy, "spare=${r.spareCells}")
+        val tight = WidgetFit.analyze(250, r.minHeightDp, few, WidgetKind.CLASSIC)
+        assertFalse(tight.roomy)
+    }
 }
