@@ -131,7 +131,7 @@ object SearchIndex {
         "show_settings_button" to "sec_widgets"
     )
 
-    val SECTIONS = listOf("sec_look", "sec_show", "sec_places", "sec_clocks", "sec_alarm", "sec_weather_opts", "sec_calendar", "sec_music", "sec_widgets", "sec_dashboard", "sec_backup", "sec_permissions", "sec_apps", "sec_updates", "sec_health", "sec_privacy", "sec_guide", "sec_whats_new")
+    val SECTIONS = listOf("sec_look", "sec_bedside", "sec_show", "sec_places", "sec_clocks", "sec_alarm", "sec_weather_opts", "sec_calendar", "sec_music", "sec_widgets", "sec_dashboard", "sec_backup", "sec_permissions", "sec_apps", "sec_updates", "sec_health", "sec_privacy", "sec_guide", "sec_whats_new")
 
     private fun str(ctx: Context, name: String): String? = ctx.resources.getIdentifier(name, "string", ctx.packageName).takeIf { it != 0 }?.let { ctx.getString(it) }
 

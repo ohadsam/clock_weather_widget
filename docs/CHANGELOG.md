@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.24.1
+- FIX (crash): opening Settings or Search showed "Key sec_bedside is missing in the map" and closed. The desk / night section had search labels but was missing from the section list (`SearchIndex.SECTIONS`) since 0.21.0. Added, plus a hygiene test that every label's section is in the list.
+
 ## 0.24.0
 - FIX: tapping the "new version" banner on Home only opened Settings at the top, so nothing visibly happened. It now opens Settings at the Updates section, which checks, downloads, verifies and, when installing from this app is allowed, hands the file to the system installer (you confirm there); otherwise it shows the "allow installs" button. The buttons in the section still work step by step.
 - NEW: calendar reminders show their urgency. A timed event turns yellow in the last 15 minutes before it starts, red for 15 minutes from its start, and is hidden 2 hours after its start (`Agenda.urgency`, `Agenda.forToday(hideAfterMin)`). All three times are sliders in Settings -> Calendar (`agendaWarnMin`, `agendaRedMin`, `agendaHideAfterMin`; 0 turns a colour off, 0 for hiding keeps the event until it ends). Colours adapt to light and dark panels. All-day events are unchanged.

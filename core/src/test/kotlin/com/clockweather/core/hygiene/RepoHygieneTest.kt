@@ -145,6 +145,14 @@ class RepoHygieneTest {
         }
     }
 
+    @Test fun everySearchLabelPointsToAKnownSection() {
+        // a label whose section is missing from SECTIONS crashed Settings and Search (0.21.0 - 0.24.0)
+        val index = read("app/src/main/java/com/clockweather/app/ui/SearchIndex.kt")
+        val sections = Regex("val SECTIONS = listOf\\(([^)]*)\\)").find(index)!!.groupValues[1].split(",").map { it.trim().trim('"') }.toSet()
+        val used = Regex("\"\\w+\" to \"(sec_\\w+)\"").findAll(index).map { it.groupValues[1] }.toSet()
+        assertTrue((used - sections).isEmpty(), "add to SearchIndex.SECTIONS: ${used - sections}")
+    }
+
     @Test fun noUnescapedApostropheInStringResources() {
         // aapt2 rejects a bare ' inside a string value (it broke CI more than once); write \\' instead
         for (f in listOf("values", "values-en")) {

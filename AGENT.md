@@ -1,5 +1,9 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.24.1 (2026-12-13, crash fix)
+- Done: `sec_bedside` added to `SearchIndex.SECTIONS`; new hygiene test. Root cause: 0.21.0 added labels for a new section without listing the section; no test covered the pairing and CI cannot open the screens.
+- Not verifiable here: opening Settings and Search on the phone after the update.
+
 ## Release check 0.24.0 (2026-12-13, reminder colours)
 - Done: yellow / red / hide for timed calendar events, three sliders, colours picked for light or dark panel ink; tests for the timing edges, zero = off, all-day exempt, clamping.
 - Not verifiable here: legibility of the yellow and red on every palette and photo background, and that the minute tick redraws exactly at the boundaries (it re-renders each minute, so up to one minute late).

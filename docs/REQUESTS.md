@@ -103,6 +103,7 @@ Status: DONE (verified as noted) · CODE (written, needs CI/phone proof) · ART 
 | R96 | (owner, 2026-12-10) Tighter rows when the hourly row is off, hourly row half size, font and a colour per text line, small animated pocket watch on the digital clock, wrong Shabbat times for "My location" | CODE 0.15.0; phone check pending |
 | R97 | (owner, 2026-12-10) Weekly portion before candle times, both only from Friday; an option to see the active parkings in the widget itself | CODE 0.15.1; phone check pending |
 | R98 | (owner, 2026-12-10) Parking not visible in the widget; global search for everything in the app; more colours and gradients for the card clock and backgrounds | CODE 0.16.0 (parking row now on by default); phone check pending |
+| R109 | (owner, 2026-12-13) Bug: Settings and Search crash with "Key sec_bedside is missing in the map" | CODE 0.24.1 (section added, hygiene test `everySearchLabelPointsToAKnownSection`) |
 | R108 | (owner, 2026-12-13) Bug: tapping the in-app new-version banner did nothing and did not open the update | CODE 0.24.0 (banner starts check -> download -> install, `SearchNav.autoUpdate`) |
 | R107 | (owner, 2026-12-13) Calendar reminders: yellow 15 min before, red for 15 min from the time, hidden 2 h after; all settable in Settings | CODE 0.24.0 (`Agenda.urgency`, three sliders) |
 | R106 | (owner, 2026-12-13) Settings choice: widget button for night clock, for desk mode, or both; each opens its mode and keeps its own screen and brightness handling | CODE 0.23.0 (`BedsideButtons`, `deskLook`, `desk` screen) |

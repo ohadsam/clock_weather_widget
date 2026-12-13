@@ -228,7 +228,7 @@
     <string name="whats_new_ok">הבנתי</string>
     <string name="sec_whats_new">מה חדש</string>
     <string name="sec_whats_new_sum">גרסה %1$s</string>
-    <string name="whats_new_body">0.24.0:\n• תזכורת מהיומן הופכת צהובה 15 דקות לפני, אדומה ל‑15 דקות מרגע מועדה, ונעלמת שעתיים אחריו\n• את שלושת הזמנים אפשר לשנות בהגדרות, בקטע היומן\n• תוקן: לחיצה על הודעת הגרסה החדשה בראשי פותחת עכשיו את העדכון: בדיקה, הורדה והתקנה</string>
+    <string name="whats_new_body">0.24.1:\n• תוקנה קריסה בלחיצה על הגדרות או חיפוש ("sec_bedside is missing")</string>
     <string name="steps_unsupported">אין במכשיר הזה חיישן צעדים.</string>
     <string name="perm_steps">פעילות גופנית (צעדים)</string>
     <string name="perm_steps_why">לספירת הצעדים היום, מחיישן הצעדים של הטלפון. לא נשלח לשום מקום.</string>
