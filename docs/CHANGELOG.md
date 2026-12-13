@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.24.2
+- FIX: the desk "flip cards" look overflowed an upright phone: the hour card was wider than the screen and its two digits wrapped on top of each other. The cards, the time of every desk / night look and the analog layout now scale to the screen width (`BedsideLooks.fitSp`); on a narrow screen the split and analog looks stack the time above the lines (`BedsideLooks.narrow`); time text never wraps.
+
 ## 0.24.1
 - FIX (crash): opening Settings or Search showed "Key sec_bedside is missing in the map" and closed. The desk / night section had search labels but was missing from the section list (`SearchIndex.SECTIONS`) since 0.21.0. Added, plus a hygiene test that every label's section is in the list.
 

@@ -118,36 +118,49 @@ fun BedsideScreen(settings: WidgetSettings, nightMode: Boolean, onBack: () -> Un
         }
     }
 
-    Box(
+    androidx.compose.foundation.layout.BoxWithConstraints(
         Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(look.top), Color(look.bottom)))).clickable(onClickLabel = stringResource(R.string.bedside_exit)) { onBack() },
         contentAlignment = Alignment.Center,
     ) {
+        val w = maxWidth.value
+        val narrow = BedsideLooks.narrow(w)
+        val chars = timeText.length.toFloat()
         when (look.layout) {
             BedsideLayout.BIG -> Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                Text(timeText, color = ink, fontSize = 130.sp, fontWeight = FontWeight.Light, textAlign = TextAlign.Center)
+                Text(timeText, color = ink, fontSize = BedsideLooks.fitSp(w - 32f, chars, 130f).sp, fontWeight = FontWeight.Light, textAlign = TextAlign.Center, maxLines = 1, softWrap = false)
                 Lines(Alignment.CenterHorizontally, 22)
             }
-            BedsideLayout.SPLIT -> Row(Modifier.padding(24.dp), horizontalArrangement = Arrangement.spacedBy(28.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(timeText, color = ink, fontSize = 110.sp, fontWeight = FontWeight.Light)
+            BedsideLayout.SPLIT -> if (narrow) Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Text(timeText, color = ink, fontSize = BedsideLooks.fitSp(w - 48f, chars, 110f).sp, fontWeight = FontWeight.Light, maxLines = 1, softWrap = false)
+                Box(Modifier.size(width = 120.dp, height = 3.dp).clip(RoundedCornerShape(2.dp)).background(accent))
+                Lines(Alignment.CenterHorizontally, 20)
+            } else Row(Modifier.padding(24.dp), horizontalArrangement = Arrangement.spacedBy(28.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(timeText, color = ink, fontSize = 110.sp, fontWeight = FontWeight.Light, maxLines = 1, softWrap = false)
                 Box(Modifier.size(width = 3.dp, height = 140.dp).clip(RoundedCornerShape(2.dp)).background(accent))
                 Lines(Alignment.Start, 20)
             }
             BedsideLayout.CARDS -> Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(18.dp)) {
                 val parts = timeText.split(":")
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                // two cards of digits plus padding and the colon must fit the width (they overflowed and wrapped on a phone upright)
+                val fs = BedsideLooks.fitSp(w - 56f, chars + 3f, 100f)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     for ((i, p) in parts.withIndex()) {
-                        if (i > 0) Text(":", color = accent, fontSize = 72.sp)
-                        Box(Modifier.clip(RoundedCornerShape(18.dp)).background(Color(0xFF0E1218)).padding(horizontal = 22.dp, vertical = 10.dp), contentAlignment = Alignment.Center) {
-                            Text(p, color = ink, fontSize = 100.sp, fontWeight = FontWeight.Medium, fontFamily = FontFamily.SansSerif)
+                        if (i > 0) Text(":", color = accent, fontSize = (fs * 0.72f).sp)
+                        Box(Modifier.clip(RoundedCornerShape(18.dp)).background(Color(0xFF0E1218)).padding(horizontal = (fs * 0.2f).dp, vertical = (fs * 0.1f).dp), contentAlignment = Alignment.Center) {
+                            Text(p, color = ink, fontSize = fs.sp, fontWeight = FontWeight.Medium, fontFamily = FontFamily.SansSerif, maxLines = 1, softWrap = false)
                         }
                     }
                 }
                 Lines(Alignment.CenterHorizontally, 22)
             }
-            BedsideLayout.ANALOG -> Row(Modifier.padding(24.dp), horizontalArrangement = Arrangement.spacedBy(28.dp), verticalAlignment = Alignment.CenterVertically) {
+            BedsideLayout.ANALOG -> if (narrow) Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                AnalogDial(local.hour % 12 + local.minute / 60f, local.minute + local.second / 60f, ink, accent, Modifier.size(minOf(260f, w - 64f).dp))
+                Text(timeText, color = ink, fontSize = 48.sp, fontWeight = FontWeight.Light, maxLines = 1, softWrap = false)
+                Lines(Alignment.CenterHorizontally, 18)
+            } else Row(Modifier.padding(24.dp), horizontalArrangement = Arrangement.spacedBy(28.dp), verticalAlignment = Alignment.CenterVertically) {
                 AnalogDial(local.hour % 12 + local.minute / 60f, local.minute + local.second / 60f, ink, accent, Modifier.size(230.dp))
                 Column(horizontalAlignment = Alignment.Start, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(timeText, color = ink, fontSize = 48.sp, fontWeight = FontWeight.Light)
+                    Text(timeText, color = ink, fontSize = 48.sp, fontWeight = FontWeight.Light, maxLines = 1, softWrap = false)
                     Lines(Alignment.Start, 18)
                 }
             }

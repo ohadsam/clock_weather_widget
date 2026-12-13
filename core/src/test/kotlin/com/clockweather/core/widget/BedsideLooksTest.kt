@@ -47,4 +47,13 @@ class BedsideLooksTest {
         assertEquals("desk_forest", WidgetSettings(deskLook = "desk_forest").sanitized().deskLook)
         assertEquals("desk_sunrise", WidgetSettings(deskLook = "night_red").sanitized().deskLook)
     }
+
+    @Test fun timeNeverOverflowsAPhoneWidth() {
+        // 360 dp wide, "20:18" (5 chars): the cards look needs 8 em-widths; the size must shrink, never exceed the cap
+        val cards = BedsideLooks.fitSp(360f - 56f, 5f + 3f, 100f)
+        assertTrue(cards < 100f && cards * 8 * 0.58f <= 304.5f)
+        assertEquals(130f, BedsideLooks.fitSp(2000f, 5f, 130f))
+        assertTrue(BedsideLooks.narrow(360f) && !BedsideLooks.narrow(900f))
+        assertTrue(BedsideLooks.fitSp(10f, 5f, 130f) >= 24f)
+    }
 }

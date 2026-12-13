@@ -1,5 +1,9 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.24.2 (2026-12-13, desk layout fit)
+- Done: all desk / night looks fit the width (size from `fitSp`), no wrapping, narrow screens stack split / analog looks. Root cause: fixed 100 sp digits in 22 dp padded cards need about 380 dp.
+- Not verifiable here: how each look and each look in landscape and at large font scales appears on the phone (the font scale still enlarges sp text).
+
 ## Release check 0.24.1 (2026-12-13, crash fix)
 - Done: `sec_bedside` added to `SearchIndex.SECTIONS`; new hygiene test. Root cause: 0.21.0 added labels for a new section without listing the section; no test covered the pairing and CI cannot open the screens.
 - Not verifiable here: opening Settings and Search on the phone after the update.

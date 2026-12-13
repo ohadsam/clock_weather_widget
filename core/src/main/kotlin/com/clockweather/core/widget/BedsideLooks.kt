@@ -26,6 +26,10 @@ object BedsideLooks {
         BedsideLook("desk_analog", "שולחן: שעון מחוגים בהיר", "Desk: bright analog", false, BedsideLayout.ANALOG, 0xFFF4EBD8.toInt(), 0xFFFFD9A8.toInt(), 0xFF22304A.toInt(), 0xFFC2410C.toInt(), 0.7f),
         BedsideLook("desk_paper", "שולחן: נייר בהיר", "Desk: light paper", false, BedsideLayout.SPLIT, 0xFFF7F3EA.toInt(), 0xFFEDE6D6.toInt(), 0xFF1F2933.toInt(), 0xFFC2410C.toInt(), 0.7f),
     )
+    /** Biggest font size (sp) so that [chars] digit-wide glyphs fit in [availableDp] (a digit is about 0.58 em wide), never above [maxSp]. */
+    fun fitSp(availableDp: Float, chars: Float, maxSp: Float): Float = minOf(maxSp, availableDp / (chars * 0.58f)).coerceAtLeast(24f)
+    /** Narrow screens (phone upright) stack the time above the lines instead of putting them side by side. */
+    fun narrow(widthDp: Float): Boolean = widthDp < 600f
     const val DEFAULT = "night_white"
     const val DESK_DEFAULT = "desk_sunrise"
     /** A night look id (anything else becomes the default night look). */

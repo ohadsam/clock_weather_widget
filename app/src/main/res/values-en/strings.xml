@@ -228,7 +228,7 @@
     <string name="whats_new_ok">Got it</string>
     <string name="sec_whats_new">What\'s new</string>
     <string name="sec_whats_new_sum">Version %1$s</string>
-    <string name="whats_new_body">0.24.1:\n• Fixed a crash when opening Settings or Search ("sec_bedside is missing")</string>
+    <string name="whats_new_body">0.24.2:\n• Fixed the desk "flip cards" look: digits were cut off and piled up. All desk and night looks now fit the screen width</string>
     <string name="steps_unsupported">This device has no step counter.</string>
     <string name="perm_steps">Physical activity (steps)</string>
     <string name="perm_steps_why">To count today\'s steps from the phone\'s step counter. Never sent anywhere.</string>
