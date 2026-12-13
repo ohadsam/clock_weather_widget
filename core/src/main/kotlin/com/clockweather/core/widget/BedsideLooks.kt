@@ -27,6 +27,13 @@ object BedsideLooks {
         BedsideLook("desk_paper", "שולחן: נייר בהיר", "Desk: light paper", false, BedsideLayout.SPLIT, 0xFFF7F3EA.toInt(), 0xFFEDE6D6.toInt(), 0xFF1F2933.toInt(), 0xFFC2410C.toInt(), 0.7f),
     )
     const val DEFAULT = "night_white"
+    const val DESK_DEFAULT = "desk_sunrise"
+    /** A night look id (anything else becomes the default night look). */
+    fun validNight(id: String): String = ALL.firstOrNull { it.id == id && it.night }?.id ?: DEFAULT
+    /** A desk look id (anything else becomes the default desk look). */
+    fun validDesk(id: String): String = ALL.firstOrNull { it.id == id && !it.night }?.id ?: DESK_DEFAULT
+    /** The look of a mode: night mode uses [night], desk mode uses [desk]. */
+    fun forMode(nightMode: Boolean, night: String, desk: String): BedsideLook = byId(if (nightMode) validNight(night) else validDesk(desk))
     fun byId(id: String): BedsideLook = ALL.firstOrNull { it.id == id } ?: ALL.first()
     fun valid(id: String): String = byId(id).id
 }
@@ -41,4 +48,14 @@ enum class BedsideItem(val id: String, val he: String, val en: String) {
     SUN("sun", "זריחה ושקיעה", "Sunrise and sunset");
 
     companion object { fun parse(csv: String): Set<BedsideItem> = csv.split(',').mapNotNull { id -> values().firstOrNull { it.id == id.trim() } }.toSet() }
+}
+
+/** Which small buttons the widget shows to open the night clock and / or the desk clock. */
+object BedsideButtons {
+    const val NONE = "none"; const val NIGHT = "night"; const val DESK = "desk"; const val BOTH = "both"
+    val ALL = listOf(NONE, NIGHT, DESK, BOTH)
+    fun valid(v: String): String = if (v in ALL) v else NIGHT
+    fun night(v: String): Boolean = valid(v).let { it == NIGHT || it == BOTH }
+    fun desk(v: String): Boolean = valid(v).let { it == DESK || it == BOTH }
+    fun count(v: String): Int = (if (night(v)) 1 else 0) + (if (desk(v)) 1 else 0)
 }

@@ -57,23 +57,28 @@ import kotlin.math.sin
 
 /**
  * Bedside / desk screen: the phone stays awake showing the time, and the lines the owner chose (temperature, date, Hebrew date, alarm,
- * sunrise and sunset). The look (settings.bedsideLook) is either a dim night look on black at the lowest brightness, or a brighter, coloured
- * desk look. Tap anywhere to leave.
+ * sunrise and sunset). Night mode shows settings.bedsideLook (dim, on black, lowest brightness); desk mode shows settings.deskLook (a
+ * brighter, coloured look). Both keep the screen on and hide the system bars while open; the brightness and bars are restored on leaving.
+ * Tap anywhere to leave.
  */
 @Composable
-fun BedsideScreen(settings: WidgetSettings, onBack: () -> Unit) {
+fun BedsideScreen(settings: WidgetSettings, nightMode: Boolean, onBack: () -> Unit) {
     val ctx = LocalContext.current
-    val look = remember(settings.bedsideLook) { BedsideLooks.byId(settings.bedsideLook) }
+    val look = remember(nightMode, settings.bedsideLook, settings.deskLook) { BedsideLooks.forMode(nightMode, settings.bedsideLook, settings.deskLook) }
     val items = remember(settings.bedsideItems) { BedsideItem.parse(settings.bedsideItems) }
     val hebrew = Snapshot.isHebrew(ctx, settings.language)
     val activity = ctx as? ComponentActivity
-    DisposableEffect(look.id) {
+    DisposableEffect(look.id, nightMode) {
         val window = activity?.window
         val before = window?.attributes?.screenBrightness ?: WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
         fun setBrightness(v: Float) { window?.let { w -> val lp = w.attributes; lp.screenBrightness = v; w.attributes = lp } }
+        val bars = window?.let { androidx.core.view.WindowCompat.getInsetsController(it, it.decorView) }
         window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         setBrightness(look.bright)
+        bars?.systemBarsBehavior = androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        bars?.hide(androidx.core.view.WindowInsetsCompat.Type.systemBars())
         onDispose {
+            bars?.show(androidx.core.view.WindowInsetsCompat.Type.systemBars())
             window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             setBrightness(before)
         }

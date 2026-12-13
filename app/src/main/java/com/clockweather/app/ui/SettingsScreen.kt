@@ -131,19 +131,28 @@ fun SettingsScreen(s: WidgetSettings, onChange: (WidgetSettings) -> Unit, onSear
         }
 
         SectionCard(stringResource(R.string.sec_bedside), stringResource(R.string.sec_bedside_sum, com.clockweather.core.widget.BedsideLooks.byId(s.bedsideLook).let { if (hebrew) it.he else it.en })) {
-            Text(stringResource(R.string.bedside_look), style = MaterialTheme.typography.titleSmall)
-            Text(stringResource(R.string.bedside_look_night), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.bedside_look_night), style = MaterialTheme.typography.titleSmall)
             ChipRow(com.clockweather.core.widget.BedsideLooks.ALL.filter { it.night }.map { it.id to (if (hebrew) it.he else it.en) }, { it == s.bedsideLook }, { onChange(s.copy(bedsideLook = it)) })
-            Text(stringResource(R.string.bedside_look_desk), style = MaterialTheme.typography.bodySmall)
-            ChipRow(com.clockweather.core.widget.BedsideLooks.ALL.filter { !it.night }.map { it.id to (if (hebrew) it.he else it.en) }, { it == s.bedsideLook }, { onChange(s.copy(bedsideLook = it)) })
+            Text(stringResource(R.string.bedside_look_desk), style = MaterialTheme.typography.titleSmall)
+            ChipRow(com.clockweather.core.widget.BedsideLooks.ALL.filter { !it.night }.map { it.id to (if (hebrew) it.he else it.en) }, { it == s.deskLook }, { onChange(s.copy(deskLook = it)) })
             Text(stringResource(R.string.bedside_items), style = MaterialTheme.typography.titleSmall)
             val shown = com.clockweather.core.widget.BedsideItem.parse(s.bedsideItems)
             for (item in com.clockweather.core.widget.BedsideItem.values()) SwitchRow(if (hebrew) item.he else item.en, item in shown) { on ->
                 val next = com.clockweather.core.widget.BedsideItem.values().filter { (it in shown && it != item) || (on && it == item) }
                 onChange(s.copy(bedsideItems = next.joinToString(",") { it.id }))
             }
-            SwitchRow(stringResource(R.string.show_bedside_button), s.showBedsideButton) { onChange(s.copy(showBedsideButton = it)) }
-            Button(onClick = { ctx.startActivity(android.content.Intent(ctx, com.clockweather.app.MainActivity::class.java).putExtra(com.clockweather.app.MainActivity.EXTRA_SCREEN, "bedside")) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.bedside_try)) }
+            Text(stringResource(R.string.show_bedside_button), style = MaterialTheme.typography.titleSmall)
+            ChipRow(listOf(
+                com.clockweather.core.widget.BedsideButtons.NONE to stringResource(R.string.bedside_btn_none),
+                com.clockweather.core.widget.BedsideButtons.NIGHT to stringResource(R.string.bedside_btn_night),
+                com.clockweather.core.widget.BedsideButtons.DESK to stringResource(R.string.bedside_btn_desk),
+                com.clockweather.core.widget.BedsideButtons.BOTH to stringResource(R.string.bedside_btn_both),
+            ), { it == s.bedsideButtons }, { onChange(s.copy(bedsideButtons = it)) })
+            Text(stringResource(R.string.bedside_btn_note), style = MaterialTheme.typography.bodySmall)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = { ctx.startActivity(android.content.Intent(ctx, com.clockweather.app.MainActivity::class.java).putExtra(com.clockweather.app.MainActivity.EXTRA_SCREEN, "bedside")) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.bedside_try_night)) }
+                Button(onClick = { ctx.startActivity(android.content.Intent(ctx, com.clockweather.app.MainActivity::class.java).putExtra(com.clockweather.app.MainActivity.EXTRA_SCREEN, "desk")) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.bedside_try_desk)) }
+            }
         }
 
         SectionCard(stringResource(R.string.sec_show), stringResource(R.string.sec_show_sum)) {

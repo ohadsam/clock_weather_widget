@@ -28,4 +28,23 @@ class BedsideLooksTest {
             assertTrue(maxOf(a, b) / minOf(a, b) >= 4.5 && maxOf(a, b2) / minOf(a, b2) >= 4.5, "contrast ${l.id}")
         }
     }
+
+    @Test fun buttonsAndModeLooks() {
+        assertEquals("night", BedsideButtons.valid("zzz"))
+        assertTrue(BedsideButtons.night("both") && BedsideButtons.desk("both") && BedsideButtons.count("both") == 2)
+        assertTrue(!BedsideButtons.night("desk") && BedsideButtons.desk("desk") && BedsideButtons.count("none") == 0)
+        // each mode only ever shows its own kind of look
+        assertTrue(BedsideLooks.forMode(true, "desk_ocean", "desk_ocean").night)
+        assertTrue(!BedsideLooks.forMode(false, "night_red", "night_red").night)
+        assertEquals("night_red", BedsideLooks.forMode(true, "night_red", "desk_forest").id)
+        assertEquals("desk_forest", BedsideLooks.forMode(false, "night_red", "desk_forest").id)
+    }
+
+    @Test fun oldDeskLookInBedsideLookMovesToDeskLook() {
+        val s = WidgetSettings(bedsideLook = "desk_ocean").sanitized()
+        assertEquals("night_white", s.bedsideLook)
+        assertEquals("desk_ocean", s.deskLook)
+        assertEquals("desk_forest", WidgetSettings(deskLook = "desk_forest").sanitized().deskLook)
+        assertEquals("desk_sunrise", WidgetSettings(deskLook = "night_red").sanitized().deskLook)
+    }
 }

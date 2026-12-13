@@ -51,7 +51,7 @@ Rotating banners (events, parked vehicles): every 10-60 s as chosen (default 30)
 | `special_events` | birthdays, anniversaries, memorials and other events from the Special Events app (next 60 days) | `SpecialEventsTile`, `SpecialEventsSource` | open the Special Events app |
 | `weather` (week chart) | the weather screen's first tab: seven days of up to five places on one animated graph with rain / heat / cold marks, tap-a-day numbers and advice; days 6-7 flagged less certain, old forecasts flagged | `WeekChartPage`, `WeekChart` | tap a day |
 | `parking` | where each vehicle is parked now, with the address, from the FindMyCar app (read-only provider, one-time permission); offers to download FindMyCar when it is missing | `ParkingTile`, `FindMyCarSource` | open FindMyCar; also an optional widget row (`showParking`) |
-| `bedside` | bedside clock mode: black screen, big dim time, date, next alarm, screen on at lowest brightness | `BedsideTile`, `BedsideScreen` | full-screen mode, tap to leave |
+| `bedside` | night clock (and its sibling screen `desk`, desk clock with its own bright look): big time, chosen lines, screen on, bars hidden, brightness per mode; opened from the widget buttons (`bedsideButtons`) | `BedsideTile`, `BedsideScreen` | full-screen mode, tap to leave |
 | `world_places` | weather + local time for up to 10 places around the world | `WorldPlacesTile` | `WeatherScreen` |
 | `map` | summary + "open map" | `MapTile` | `PlacePickerScreen` |
 

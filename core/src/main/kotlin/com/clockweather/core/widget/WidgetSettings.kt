@@ -88,8 +88,8 @@ data class WidgetSettings(
     val agendaCalendarIds: List<Long> = emptyList(),
     /** Small gear in the widget corner that opens the app settings. */
     val showSettingsButton: Boolean = true,
-    /** A small moon button in the widget corner (next to the gear) that opens the desk / night screen. */
-    val showBedsideButton: Boolean = true,
+    /** [BedsideButtons]: which small buttons the widget corner shows (next to the gear): night clock, desk clock, both or none. */
+    val bedsideButtons: String = BedsideButtons.NIGHT,
     /** Festive palette on the holiday itself ([Season]). */
     val seasonalTheme: Boolean = false,
     /** At night (after sunset) use [nightPaletteId] instead of the chosen palette. */
@@ -174,6 +174,8 @@ data class WidgetSettings(
     val dialArt: String = "none",
     /** [BedsideLook.id]: the look of the bedside / desk screen. */
     val bedsideLook: String = BedsideLooks.DEFAULT,
+    /** [BedsideLook.id] of a desk look: the look of desk mode (night mode uses [bedsideLook]). */
+    val deskLook: String = BedsideLooks.DESK_DEFAULT,
     /** Comma list of [BedsideItem.id] the bedside screen shows (default: temperature, high/low, date, alarm). */
     val bedsideItems: String = "temp,hilo,date,alarm",
     /** [DigitalStyle.id]: layout of the digital clock. */
@@ -232,7 +234,10 @@ data class WidgetSettings(
             analogFace = AnalogFace.byId(analogFace).id,
             analogHands = AnalogHands.byId(analogHands).id,
             dialArt = DialArt.byId(dialArt).id,
-            bedsideLook = BedsideLooks.valid(bedsideLook),
+            // before 0.23.0 bedsideLook held either kind: a desk look there moves to deskLook
+            bedsideLook = BedsideLooks.validNight(bedsideLook),
+            deskLook = BedsideLooks.byId(bedsideLook).let { if (!it.night) it.id else BedsideLooks.validDesk(deskLook) },
+            bedsideButtons = BedsideButtons.valid(bedsideButtons),
             bedsideItems = BedsideItem.parse(bedsideItems).joinToString(",") { it.id },
             digitalStyle = DigitalStyle.byId(digitalStyle).id,
             elementColors = elementColors.filter { (k, v) -> k in TEXT_ELEMENTS && v in TEXT_COLORS }.toMap(),

@@ -107,7 +107,12 @@ object WidgetRenderer {
                 y += hh
             }
             if (s.showSettingsButton && wDp >= 150f && hDp >= 90f) drawGear()
-            if (s.showBedsideButton && wDp >= 150f && hDp >= 90f) drawMoon()
+            if (wDp >= 150f && hDp >= 90f) {
+                val night = com.clockweather.core.widget.BedsideButtons.night(s.bedsideButtons)
+                val desk = com.clockweather.core.widget.BedsideButtons.desk(s.bedsideButtons)
+                if (night) drawBedsideGlyph("\u263E", 0)
+                if (desk) drawBedsideGlyph("\u263C", if (night) 1 else 0)
+            }
             if (s.seasonalTheme && wDp >= 150f && hDp >= 90f) drawOrnament()
         }
 
@@ -126,14 +131,16 @@ object WidgetRenderer {
 
         /** A small, quiet gear in the top corner (the matching tap zone opens Settings). */
         /** A small round moon button next to the gear: tapping it opens the desk / night screen (the tap zone is a view over this spot). */
-        fun drawMoon() {
-            val cxm = if (rtl) dp(38f) else c.width - dp(38f)
+        /** Small round button glyph in the top corner: slot 0 is next to the gear, slot 1 one button further. */
+        fun drawBedsideGlyph(glyph: String, slot: Int) {
+            val off = 38f + 34f * slot
+            val cxm = if (rtl) dp(off) else c.width - dp(off)
             val cym = dp(12f)
             p.reset(); p.isAntiAlias = true
             p.color = withAlpha(ink, 28); c.drawCircle(cxm, cym, dp(11f), p)
             p.color = withAlpha(ink, 90); p.textSize = dp(13f); p.textAlign = Paint.Align.CENTER
             val fm = p.fontMetrics
-            c.drawText("\u263E", cxm, cym - (fm.ascent + fm.descent) / 2f, p)
+            c.drawText(glyph, cxm, cym - (fm.ascent + fm.descent) / 2f, p)
         }
 
         fun drawGear() {

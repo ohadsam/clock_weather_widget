@@ -1,5 +1,9 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.23.0 (2026-12-13, night / desk buttons)
+- Done: `bedsideButtons` (none/night/desk/both), per-mode looks, `desk` screen route, second widget button slot (`tap_desk`), system bars hidden while a mode is open. Tests: button helpers, look per mode, legacy migration.
+- Not verifiable here: the two buttons side by side next to the gear on a real launcher (34 dp targets), bar hiding on each Android version, brightness restore after leaving by the back gesture.
+
 ## Release check 0.22.1 (2026-12-13, banner period setting back)
 - Done: `agendaRotateSeconds` is live again (10/15/20/30/60 chips, red battery note for 10/15 s), the tick wakes at that period while a banner rotates (`TickMath.nextTickMs(now, sec)`, `isRotationTick`), `TickState.rotating` now stores the period. Tests: allowed set divides 60, sanitising, wake-up arithmetic, battery flag.
 - Not verifiable here: real battery cost of 10 s, whether the OS delays exact alarms at that rate (Doze), fade smoothness at 10 s.

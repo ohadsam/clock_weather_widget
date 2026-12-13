@@ -44,7 +44,7 @@ Scope: **W** = affects the home-screen widget, **D** = the in-app dashboard, **S
 | `alarmPackage` | `String` | `""` | Package whose next alarm is shown; empty = any alarm app (the system's next alarm). |
 | `alarmShowWithinHours` | `Int` | `24` | Show the alarm chip only when the alarm is within this many hours (0 = always). |
 | `agendaCalendarIds` | `List<Long>` | `emptyList()` | Calendar ids read for events (empty = all). |
-| `showBedsideButton` | `Boolean` | `true` | Small moon button in the widget corner (left of the gear) that opens the desk / night screen; shown from 150 x 90 dp. |
+| `bedsideButtons` | `String` | `"night"` | Which small buttons the widget corner shows left of the gear: `none`, `night` (moon, opens night clock), `desk` (sun, opens desk clock) or `both`; shown from 150 x 90 dp. Replaces the old on/off `showBedsideButton`. |
 | `showSettingsButton` | `Boolean` | `true` | Small gear in the widget corner that opens the app settings. |
 | `seasonalTheme` | `Boolean` | `false` | Festive palette on the holiday itself ([Season]). |
 | `autoDayNight` | `Boolean` | `false` | At night (after sunset) use [nightPaletteId] instead of the chosen palette. |
@@ -71,7 +71,8 @@ Scope: **W** = affects the home-screen widget, **D** = the in-app dashboard, **S
 | `textPlatePct` | `Int` | `0` | Opacity of a soft plate behind that text (0 = none). |
 | `analogFace` | `String` | `"classic"` | Analog dial: classic, minimal, numbers, roman, dots, modern, bar. |
 | `dialArt` | `String` | `"none"` | Painted dial background of the analog clock: none, wood, marble, enamel, carbon, sunburst, guilloche (art `dial_<id>`; marks and hands turn light on the dark ones). |
-| `bedsideLook` | `String` | `"night_white"` | Look of the desk / night screen: night (white, amber, red, blue, analog) or desk (sunrise, ocean, forest, flip cards, bright analog, light paper). Night looks use the lowest brightness. |
+| `bedsideLook` | `String` | `"night_white"` | Look of night mode: night white, amber, red, blue or analog (a desk look stored here by an older version moves to `deskLook`). |
+| `deskLook` | `String` | `"desk_sunrise"` | Look of desk mode: sunrise, ocean, forest, flip cards, bright analog or light paper. |
 | `bedsideItems` | `String` | `"temp,hilo,date,alarm"` | Comma list of what the desk / night screen shows: temp, hilo, date, hebrew, alarm, sun. |
 | `analogHands` | `String` | `"round"` | Analog hands: round, sword, slim, bold. |
 | `digitalStyle` | `String` | `"thin"` | Digital clock design: thin, bold, mono, stacked (hours over minutes), pill. |

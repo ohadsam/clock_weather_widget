@@ -54,7 +54,7 @@ private fun AppRoot(start: String) {
     val ctx = LocalContext.current
     var settings by remember { mutableStateOf(SettingsStore.load(ctx)) }
     val startTile = if (start.startsWith("detail:")) DashTile.byId(start.removePrefix("detail:")) else null
-    var screen by remember { mutableStateOf(if (startTile != null) "detail" else if (start in setOf("settings", "weather", "bedside")) start else "home") }
+    var screen by remember { mutableStateOf(if (startTile != null) "detail" else if (start in setOf("settings", "weather", "bedside", "desk")) start else "home") }
     var detail by remember { mutableStateOf(startTile) }
     var weatherPlace by remember { mutableStateOf<String?>(null) }
 
@@ -91,7 +91,8 @@ private fun AppRoot(start: String) {
                     }
                 }
             }
-            "bedside" -> BedsideScreen(settings) { screen = "home" }
+            "bedside" -> BedsideScreen(settings, nightMode = true) { screen = "home" }
+            "desk" -> BedsideScreen(settings, nightMode = false) { screen = "home" }
             "map" -> PlacePickerScreen(settings, ::update) { screen = "home" }
             "weather" -> WeatherScreen(settings, weatherPlace) { screen = "home" }
             "detail" -> detail?.let { DashDetailScreen(it, settings) { screen = "home" } } ?: run { screen = "home" }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.23.0
+- NEW: Settings -> Desk / night clock chooses which small buttons the widget shows: none, night (moon), desk (sun) or both. Each opens its own mode: night mode shows the chosen night look (dim, lowest brightness), desk mode shows its own chosen desk look (bright). Both keep the screen on, hide the status and navigation bars and restore brightness and bars when you leave. Two "Try" buttons open either mode from Settings.
+- CHANGE: the look is now stored per mode (`bedsideLook` = night, new `deskLook` = desk); an older desk look stored in `bedsideLook` moves to `deskLook`. `showBedsideButton` became `bedsideButtons` (default night only, as before).
+
 ## 0.22.1
 - CHANGE: the "switch banner item every" choice is back in Settings -> Calendar, now for every banner with several items (events, parked vehicles). Only periods the widget can really keep are offered: 10, 15, 20, 30 (default) and 60 seconds (all divide a minute, so every turn lands on a tick; `Rotation.ALLOWED`, tested). 10 and 15 s are marked in red with a note that they wake the phone often and cost battery; 30 s and more are easy on it. At 60 s no extra wake-ups are needed.
 - The widget tick now wakes at the chosen period only while a banner has several items (`TickMath.nextTickMs`, `isRotationTick`); an old stored value (such as 8) becomes 30.

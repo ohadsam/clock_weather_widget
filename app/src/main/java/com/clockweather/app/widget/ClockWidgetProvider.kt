@@ -266,8 +266,15 @@ open class ClockWidgetProvider : AppWidgetProvider() {
                 }
                 rv.setViewVisibility(R.id.tap_settings, if (st.settings.showSettingsButton) android.view.View.VISIBLE else android.view.View.GONE)
                 rv.setOnClickPendingIntent(R.id.tap_settings, open(context, "settings", id * 16 + 15))
-                rv.setViewVisibility(R.id.tap_bedside, if (st.settings.showBedsideButton && wDp >= 150 && hDp >= 90) android.view.View.VISIBLE else android.view.View.GONE)
-                rv.setOnClickPendingIntent(R.id.tap_bedside, open(context, "bedside", 900_000 + id))
+                val roomy = wDp >= 150 && hDp >= 90
+                val nightBtn = com.clockweather.core.widget.BedsideButtons.night(st.settings.bedsideButtons)
+                val deskBtn = com.clockweather.core.widget.BedsideButtons.desk(st.settings.bedsideButtons)
+                // first slot (next to the gear): night when shown, else desk; second slot: desk, only when both are shown
+                rv.setViewVisibility(R.id.tap_bedside, if (roomy && (nightBtn || deskBtn)) android.view.View.VISIBLE else android.view.View.GONE)
+                rv.setOnClickPendingIntent(R.id.tap_bedside, if (nightBtn) open(context, "bedside", 900_000 + id) else open(context, "desk", 910_000 + id))
+                rv.setContentDescription(R.id.tap_bedside, context.getString(if (nightBtn) R.string.open_bedside else R.string.open_desk))
+                rv.setViewVisibility(R.id.tap_desk, if (roomy && nightBtn && deskBtn) android.view.View.VISIBLE else android.view.View.GONE)
+                rv.setOnClickPendingIntent(R.id.tap_desk, open(context, "desk", 910_000 + id))
                 wireMusic(context, rv, st, plan)
                 manager.updateAppWidget(id, rv)
             }

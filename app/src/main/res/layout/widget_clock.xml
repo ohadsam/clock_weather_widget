@@ -158,6 +158,14 @@
     </LinearLayout>
 
     <FrameLayout
+        android:id="@+id/tap_desk"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:layout_gravity="top|end"
+        android:layout_marginEnd="55dp"
+        android:contentDescription="@string/open_desk" />
+
+    <FrameLayout
         android:id="@+id/tap_bedside"
         android:layout_width="34dp"
         android:layout_height="34dp"
