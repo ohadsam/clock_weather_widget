@@ -56,7 +56,7 @@ class WidgetTest {
         ).sanitized()
         assertEquals(Palettes.DEFAULT.id, bad.paletteId)
         assertEquals(100, bad.backgroundAlphaPct); assertEquals(50, bad.scalePct); assertEquals(0, bad.cornerRadiusDp)
-        assertEquals("system", bad.language); assertEquals(168, bad.alarmShowWithinHours); assertEquals(3, bad.agendaRotateSeconds)
+        assertEquals("system", bad.language); assertEquals(168, bad.alarmShowWithinHours); assertEquals(30, bad.agendaRotateSeconds)
         assertEquals(WidgetSettings.MAX_PLACES, bad.places.size)
         assertEquals("p0", bad.activePlaceId)
         assertEquals(listOf("Asia/Tokyo"), bad.worldClocks.map { it.zoneId })

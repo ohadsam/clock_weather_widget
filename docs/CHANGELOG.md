@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.22.1
+- CHANGE: the "switch banner item every" choice is back in Settings -> Calendar, now for every banner with several items (events, parked vehicles). Only periods the widget can really keep are offered: 10, 15, 20, 30 (default) and 60 seconds (all divide a minute, so every turn lands on a tick; `Rotation.ALLOWED`, tested). 10 and 15 s are marked in red with a note that they wake the phone often and cost battery; 30 s and more are easy on it. At 60 s no extra wake-ups are needed.
+- The widget tick now wakes at the chosen period only while a banner has several items (`TickMath.nextTickMs`, `isRotationTick`); an old stored value (such as 8) becomes 30.
+
 ## 0.22.0
 - NEW: banners with more than one item (today's calendar events, parked vehicles) now take turns by themselves every 30 seconds: the text fades out, the next item fades in, and after the last one it starts again from the first. A small counter at the end of the banner ("2/3") says which item of how many is showing. The item is a pure function of the clock (`Rotation`, tested), so the widget and the app preview agree.
 - HOW: the widget's tick wakes at :00 and :30 only while such a banner has several items (`TickState.rotating`, `TickMath.nextTickMs`); with the screen off, calm animations or "remove animations" there is no fade (an instant change, or nothing at all when the screen is off). The :00 turn fades together with the flip of the clock.

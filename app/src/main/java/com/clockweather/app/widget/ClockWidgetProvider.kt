@@ -81,7 +81,8 @@ open class ClockWidgetProvider : AppWidgetProvider() {
         val manager = AppWidgetManager.getInstance(context)
         if (allIds(context).isEmpty()) return
         val now = Instant.now()
-        if (com.clockweather.core.clock.TickMath.isHalfTick(now.toEpochMilli())) { halfTick(context, manager, now); return }
+        val rotateSec = TickState.rotating(context)
+        if (com.clockweather.core.clock.TickMath.isRotationTick(now.toEpochMilli(), rotateSec)) { halfTick(context, manager, now, rotateSec); return }
         TickState.mark(context)
         val settings = SettingsStore.load(context)
         val zone = java.time.ZoneId.systemDefault()
@@ -103,9 +104,11 @@ open class ClockWidgetProvider : AppWidgetProvider() {
         val flipKinds = if (screenOn && !calm) kindsWithStyle(context, manager, settings, ClockStyle.FLIP) else emptySet()
         // banners with several items (events, parked vehicles) take turns every 30 s: the minute tick is one of those turns and fades like the half-minute one
         val rotating = bannersRotate(context, now)
-        TickState.setRotating(context, rotating)
+        val period = com.clockweather.core.widget.Rotation.valid(settings.agendaRotateSeconds)
+        // a period of 60 s needs no wake-up between minute ticks; shorter ones do
+        TickState.setRotating(context, if (rotating && period < 60) period else 0)
         val rotKinds = if (rotating && screenOn && !calm) ROTATING_KINDS else emptySet()
-        val old = now.minusSeconds(com.clockweather.core.widget.Rotation.PERIOD_SEC)
+        val old = now.minusSeconds(period.toLong())
         for ((k, ids) in idsByKind(context, manager)) if (k !in flipKinds && k !in rotKinds) pushAll(context, manager, ids, k, now)
         if (flipKinds.isNotEmpty()) {
             val burst = FlipMath.burst()
@@ -119,20 +122,20 @@ open class ClockWidgetProvider : AppWidgetProvider() {
                 if (p < 1f) Thread.sleep(FlipMath.DURATION_MS / FlipMath.FRAMES.toLong())
             }
         }
-        playBannerFade(context, manager, rotKinds - flipKinds, now)
+        playBannerFade(context, manager, rotKinds - flipKinds, now, period)
         playLidOpening(context, manager, settings, screenOn && !calm, now)
         playWeatherLoop(context, manager, settings, screenOn && !calm, now)
     }
 
     /** The mid-minute tick: only the rotating banners change (the clock minute did not), fading from one item to the next. */
-    private fun halfTick(context: Context, manager: AppWidgetManager, now: Instant) {
-        if (!TickState.rotating(context)) return
+    private fun halfTick(context: Context, manager: AppWidgetManager, now: Instant, period: Int) {
+        if (period <= 0) return
         val settings = SettingsStore.load(context)
         val screenOn = (context.getSystemService(Context.POWER_SERVICE) as? PowerManager)?.isInteractive != false
         if (!screenOn) return
         val reduceMotion = android.provider.Settings.Global.getFloat(context.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
         if (settings.calmAnimations || reduceMotion) { for ((k, ids) in idsByKind(context, manager)) if (k in ROTATING_KINDS) pushAll(context, manager, ids, k, now); return }
-        playBannerFade(context, manager, ROTATING_KINDS, now)
+        playBannerFade(context, manager, ROTATING_KINDS, now, period)
     }
 
     /** True when the events or parked vehicles banner has more than one item, so it needs the half-minute turn. */
@@ -143,12 +146,12 @@ open class ClockWidgetProvider : AppWidgetProvider() {
     }
 
     /** Fade the old banner item out and the new one in (3 frames each, about half a second) on the given kinds; the last frame is the normal picture. */
-    private fun playBannerFade(context: Context, manager: AppWidgetManager, kinds: Set<WidgetKind>, now: Instant) {
+    private fun playBannerFade(context: Context, manager: AppWidgetManager, kinds: Set<WidgetKind>, now: Instant, period: Int) {
         if (kinds.isEmpty()) return
         val targets = idsByKind(context, manager).filter { it.first in kinds }
         if (targets.isEmpty()) return
         val steps = 3
-        val old = now.minusSeconds(com.clockweather.core.widget.Rotation.PERIOD_SEC)
+        val old = now.minusSeconds(period.toLong())
         for (f in 0 until 2 * steps) {
             val fade = com.clockweather.core.widget.Rotation.fadeAlpha(f, steps)
             for ((k, ids) in targets) pushAll(context, manager, ids, k, now, fade = fade, bannerNow = if (f < steps) old else null)

@@ -94,7 +94,7 @@ Scope: **W** = affects the home-screen widget, **D** = the in-app dashboard, **S
 | `perWidget` | `Map<String, WidgetOverride>` | `emptyMap()` | Per placed widget (key = appWidgetId): own clock style, palette, transparency, scale, 24h, and which sections show; null fields follow the global value (`forWidget(id)`). Edited in Settings -> Widgets on my home screen. |
 | `dashboardOrder` | `List<String>` | `emptyList()` | In-app dashboard: card order and hidden cards ([com.clockweather.core.dashboard.DashTile] ids); empty = defaults. |
 | `dashboardHidden` | `List<String>` | `emptyList()` | Dashboard cards the owner hid. |
-| `agendaRotateSeconds` | `Int` | `8` | No longer used: banners with several items now rotate every 30 s with a fade and a "2/3" counter (`Rotation`); kept so old backups load. |
+| `agendaRotateSeconds` | `Int` | `30` | Seconds each item stays in a banner with several items (events, parked vehicles): 10, 15, 20, 30 or 60 (`Rotation.ALLOWED`; any other stored value becomes 30). Shown with a fade and a "2/3" counter; 10 and 15 s wake the phone often and settings warn about battery. |
 | `agendaIncludeAllDay` | `Boolean` | `true` | Include all-day events. |
 | `weatherPlaceCount` | `Int` | `1` | 1..3 saved places shown side by side in the widget weather panel (active place first, then the next saved ones). |
 | `showTomorrow` | `Boolean` | `false` | Small "tomorrow" high/low in the weather panel. |

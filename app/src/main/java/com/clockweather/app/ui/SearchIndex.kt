@@ -45,6 +45,7 @@ object SearchIndex {
         "clock_face" to "sec_look",
         "clock_hands" to "sec_look",
         "dial_art" to "sec_look",
+        "rotate_every" to "sec_calendar",
         "bedside_look" to "sec_bedside",
         "bedside_items" to "sec_bedside",
         "show_bedside_button" to "sec_bedside",

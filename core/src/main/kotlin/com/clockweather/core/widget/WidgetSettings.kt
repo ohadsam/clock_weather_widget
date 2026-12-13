@@ -132,7 +132,7 @@ data class WidgetSettings(
     /** In-app dashboard: card order and hidden cards ([com.clockweather.core.dashboard.DashTile] ids); empty = defaults. */
     val dashboardOrder: List<String> = emptyList(),
     val dashboardHidden: List<String> = emptyList(),
-    val agendaRotateSeconds: Int = 8,
+    val agendaRotateSeconds: Int = Rotation.DEFAULT_SEC,
     val agendaIncludeAllDay: Boolean = true,
     /** How many saved places the widget's weather panel shows side by side (1..3; the active place first, then the next saved ones). */
     val weatherPlaceCount: Int = 1,
@@ -222,7 +222,7 @@ data class WidgetSettings(
             weatherAppPackage = weatherAppPackage.take(200).filter { it.isLetterOrDigit() || it == '.' || it == '_' },
             dashboardOrder = dashboardOrder.filter { com.clockweather.core.dashboard.DashTile.byId(it) != null }.distinct(),
             dashboardHidden = dashboardHidden.filter { com.clockweather.core.dashboard.DashTile.byId(it) != null }.distinct(),
-            agendaRotateSeconds = agendaRotateSeconds.coerceIn(3, 60),
+            agendaRotateSeconds = Rotation.valid(agendaRotateSeconds),
             weatherPlaceCount = weatherPlaceCount.coerceIn(1, MAX_WEATHER_PLACES),
             jewishEventsDays = jewishEventsDays.coerceIn(1, 14),
             textColor = if (textColor in TEXT_COLORS) textColor else "auto",

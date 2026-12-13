@@ -1,5 +1,9 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.22.1 (2026-12-13, banner period setting back)
+- Done: `agendaRotateSeconds` is live again (10/15/20/30/60 chips, red battery note for 10/15 s), the tick wakes at that period while a banner rotates (`TickMath.nextTickMs(now, sec)`, `isRotationTick`), `TickState.rotating` now stores the period. Tests: allowed set divides 60, sanitising, wake-up arithmetic, battery flag.
+- Not verifiable here: real battery cost of 10 s, whether the OS delays exact alarms at that rate (Doze), fade smoothness at 10 s.
+
 ## Release check 0.22.0 (2026-12-12, rotating banners)
 - Done: `Rotation` + `TickMath.nextTickMs/isHalfTick` (tested), :30 half tick (only while a banner has several items, only with the screen on), fade frames (3 out + 3 in) on the :00 and :30 turns, counter "n/m", slider removed. Reviews: architecture (pure core), QA (single item = no rotation and no extra wake-ups; screen off / calm / reduce-motion = no fade), battery (a second alarm per minute only when needed), UI/RTL (counter on the end side).
 - Not verifiable here: smoothness of the fade (each frame is a full bitmap push, 90 ms apart), exact-alarm availability (without it the half tick can be late and the :30 turn shifts), launcher throttling of widget updates, and whether the timers/times rows should rotate too (they show all lines at once, so they were left alone).

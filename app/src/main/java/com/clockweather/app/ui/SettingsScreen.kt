@@ -414,6 +414,13 @@ private fun CalendarSection(s: WidgetSettings, onChange: (WidgetSettings) -> Uni
                     }
                 }
             }
+            Text(stringResource(R.string.rotate_every), style = MaterialTheme.typography.titleSmall)
+            ChipRow(com.clockweather.core.widget.Rotation.ALLOWED.map { it to stringResource(R.string.rotate_sec, it) }, { it == s.agendaRotateSeconds }, { onChange(s.copy(agendaRotateSeconds = it)) })
+            Text(
+                stringResource(if (com.clockweather.core.widget.Rotation.costsBattery(s.agendaRotateSeconds)) R.string.rotate_battery_warn else R.string.rotate_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = if (com.clockweather.core.widget.Rotation.costsBattery(s.agendaRotateSeconds)) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             SwitchRow(stringResource(R.string.include_all_day), s.agendaIncludeAllDay) { onChange(s.copy(agendaIncludeAllDay = it)) }
         }
     }

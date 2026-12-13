@@ -24,8 +24,25 @@ class RotationTest {
         assertTrue(a.all { it in 0f..1f })
     }
     @Test fun tickBoundaries() {
-        assertEquals(30_000L, TickMath.nextTickMs(1L, true)); assertEquals(60_000L, TickMath.nextTickMs(30_000L, true))
-        assertEquals(60_000L, TickMath.nextTickMs(1L, false))
-        assertTrue(TickMath.isHalfTick(60_000L + 31_000L)); assertFalse(TickMath.isHalfTick(60_000L + 2_000L)); assertFalse(TickMath.isHalfTick(60_000L * 7 + 55_000L))
+        assertEquals(30_000L, TickMath.nextTickMs(1L, 30)); assertEquals(60_000L, TickMath.nextTickMs(30_000L, 30))
+        assertEquals(10_000L, TickMath.nextTickMs(1L, 10)); assertEquals(20_000L, TickMath.nextTickMs(10_000L, 10))
+        assertEquals(60_000L, TickMath.nextTickMs(1L, 0)); assertEquals(60_000L, TickMath.nextTickMs(1L, 60))
+        assertTrue(TickMath.isRotationTick(60_000L + 31_000L, 30)); assertFalse(TickMath.isRotationTick(60_000L + 2_000L, 30)); assertFalse(TickMath.isRotationTick(60_000L * 7 + 14_000L, 30))
+        assertFalse(TickMath.isRotationTick(61_000L, 10)); assertTrue(TickMath.isRotationTick(60_000L + 12_000L, 10)); assertFalse(TickMath.isRotationTick(70_000L, 0))
+    }
+
+    @Test fun onlyPeriodsThatDivideAMinuteAreAllowed() {
+        for (p in Rotation.ALLOWED) assertEquals(0, 60 % p, "$p")
+        assertEquals(30, Rotation.valid(8)); assertEquals(30, Rotation.valid(0)); assertEquals(15, Rotation.valid(15))
+        assertEquals(20, WidgetSettings(agendaRotateSeconds = 20).sanitized().agendaRotateSeconds)
+        assertEquals(30, WidgetSettings(agendaRotateSeconds = 7).sanitized().agendaRotateSeconds)
+    }
+    @Test fun batteryNoteForShortPeriods() {
+        assertTrue(Rotation.costsBattery(10) && Rotation.costsBattery(15)); assertFalse(Rotation.costsBattery(20)); assertFalse(Rotation.costsBattery(30))
+        assertEquals(0, Rotation.extraWakeupsPerHour(60)); assertEquals(60, Rotation.extraWakeupsPerHour(30)); assertEquals(300, Rotation.extraWakeupsPerHour(10))
+    }
+    @Test fun indexFollowsThePeriod() {
+        assertEquals(0, Rotation.index(3, 0L, 10)); assertEquals(1, Rotation.index(3, 10L, 10)); assertEquals(2, Rotation.index(3, 25L, 10)); assertEquals(0, Rotation.index(3, 30L, 10))
+        assertEquals(0, Rotation.index(3, 29L, 30)); assertEquals(1, Rotation.index(3, 30L, 30))
     }
 }

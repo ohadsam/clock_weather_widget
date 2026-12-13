@@ -16,8 +16,9 @@ object TickState {
 
     /** Seconds each of the last ticks ran after its minute boundary (oldest first). */
     fun lateness(ctx: Context): List<Long> = (ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("late", "") ?: "").split(',').mapNotNull { it.toLongOrNull() }
-    /** True while some widget shows a banner with several items (events, vehicles): the tick then also wakes at :30 to rotate it. */
-    fun rotating(ctx: Context): Boolean = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("rotating", false)
-    fun setRotating(ctx: Context, on: Boolean) { ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean("rotating", on).apply() }
+    /** The wake-up period in seconds while some widget shows a banner with several items (events, vehicles); 0 = only the minute tick. */
+    fun rotating(ctx: Context): Int = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt("rotate_sec", 0)
+    /** [sec] = the rotation period (10..30) while a banner rotates between ticks, else 0 (the plain minute tick is enough). */
+    fun setRotating(ctx: Context, sec: Int) { ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt("rotate_sec", sec).apply() }
     fun last(ctx: Context): Long = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong("last", 0L)
 }

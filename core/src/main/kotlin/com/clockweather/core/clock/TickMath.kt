@@ -7,14 +7,22 @@ object TickMath {
     /** First minute boundary strictly after [nowMs] (epoch ms; minute boundaries are the same in every time zone and across DST). */
     fun nextMinuteMs(nowMs: Long): Long = (Math.floorDiv(nowMs, MINUTE_MS) + 1) * MINUTE_MS
 
-    const val HALF_MINUTE_MS = 30_000L
+    /**
+     * The next wake-up: the next minute boundary, or, while a banner rotates every [rotateSec] seconds (a divisor of 60 below 60),
+     * the next multiple of that period (which is also a minute boundary every [60 / rotateSec] ticks). 0 = nothing rotates.
+     */
+    fun nextTickMs(nowMs: Long, rotateSec: Int): Long {
+        if (rotateSec !in 1..59) return nextMinuteMs(nowMs)
+        val p = rotateSec * 1000L
+        return (Math.floorDiv(nowMs, p) + 1) * p
+    }
 
-    /** The next wake-up: the next minute boundary, or with [half] (a rotating banner is showing) the next half-minute boundary. */
-    fun nextTickMs(nowMs: Long, half: Boolean): Long =
-        if (half) (Math.floorDiv(nowMs, HALF_MINUTE_MS) + 1) * HALF_MINUTE_MS else nextMinuteMs(nowMs)
-
-    /** True when a tick that fires at [nowMs] is the mid-minute one (seconds 20..49: alarms may run late, never early). */
-    fun isHalfTick(nowMs: Long): Boolean = (Math.floorMod(nowMs, MINUTE_MS) / 1000L) in 20L..49L
+    /**
+     * True when a tick that fires at [nowMs] is a rotation-only turn and not the minute tick: it is more than half a period past the minute
+     * boundary (alarms run late, never early, so the minute tick is always inside the first half period).
+     */
+    fun isRotationTick(nowMs: Long, rotateSec: Int): Boolean =
+        rotateSec in 1..59 && Math.floorMod(nowMs, MINUTE_MS) >= rotateSec * 500L
 
     /** Milliseconds until the next boundary, 1..60000. */
     fun msUntilNextMinute(nowMs: Long): Long = nextMinuteMs(nowMs) - nowMs

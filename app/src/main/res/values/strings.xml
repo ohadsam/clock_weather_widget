@@ -73,7 +73,7 @@
     <string name="calendar_hint">האירועים נקראים מלוח השנה של המכשיר, שאליו Google Calendar (Gmail) מסנכרן. קריאה בלבד.</string>
     <string name="allow_calendar">אפשר גישה ללוח השנה</string>
     <string name="include_all_day">כולל אירועי \"כל היום\"</string>
-    <string name="rotate_every">החלפת אירוע כל</string>
+    <string name="rotate_every">החלפת פריט בבאנר (אירועים, חניות) כל</string>
     <string name="sec_weather_opts">מזג אוויר ותאריכים</string>
     <string name="sec_weather_opts_sum">יחידות, סף גשם, שקיעה וחגים</string>
     <string name="fahrenheit">פרנהייט במקום צלזיוס</string>
@@ -157,6 +157,9 @@
     <string name="controls_show">הצג הגדרות</string>
     <string name="controls_hide">הסתר הגדרות</string>
     <string name="show_bedside_button">כפתור ירח קטן בווידג\'ט שפותח מצב שולחן / לילה</string>
+    <string name="rotate_sec">%1$d שנ׳</string>
+    <string name="rotate_note">כשיש כמה פריטים הבאנר מחליף ביניהם לבד, עם דהייה ומספור. 30 שניות ומעלה חסכוניים בסוללה.</string>
+    <string name="rotate_battery_warn">זמן קצר כמו 10 או 15 שניות מעיר את הטלפון הרבה יותר ומרוקן סוללה מהר יותר. מומלץ 30 שניות ומעלה.</string>
     <string name="presets">מראות מוכנים (בלחיצה אחת)</string>
     <string name="show_clock">שעון</string>
     <string name="show_steps">צעדים היום</string>
@@ -211,7 +214,7 @@
     <string name="whats_new_ok">הבנתי</string>
     <string name="sec_whats_new">מה חדש</string>
     <string name="sec_whats_new_sum">גרסה %1$s</string>
-    <string name="whats_new_body">0.22.0:\n• באנרים עם כמה פריטים (אירועי יומן, חניות) מתחלפים לבד כל חצי דקה עם דהייה חלקה, ומספור קטן "2/3" שמראה כמה מתוך כמה\n• הוסר הסליידר "החלפת אירוע כל": ההחלפה קבועה, כל 30 שניות</string>
+    <string name="whats_new_body">0.22.1:\n• חזרה ההגדרה "החלפת פריט בבאנר כל": 10, 15, 20, 30 או 60 שניות (ברירת מחדל 30)\n• לזמנים הקצרים (10 ו-15 שניות) יש הערה אדומה: הם מעירים את הטלפון הרבה ומרוקנים סוללה</string>
     <string name="steps_unsupported">אין במכשיר הזה חיישן צעדים.</string>
     <string name="perm_steps">פעילות גופנית (צעדים)</string>
     <string name="perm_steps_why">לספירת הצעדים היום, מחיישן הצעדים של הטלפון. לא נשלח לשום מקום.</string>

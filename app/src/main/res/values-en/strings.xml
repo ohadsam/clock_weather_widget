@@ -73,7 +73,7 @@
     <string name="calendar_hint">Events are read from the device calendar that Google Calendar (your Gmail account) syncs into. Read-only.</string>
     <string name="allow_calendar">Allow calendar access</string>
     <string name="include_all_day">Include all-day events</string>
-    <string name="rotate_every">Switch event every</string>
+    <string name="rotate_every">Switch banner item (events, vehicles) every</string>
     <string name="sec_weather_opts">Weather and dates</string>
     <string name="sec_weather_opts_sum">Units, rain threshold, sunset and holidays</string>
     <string name="fahrenheit">Fahrenheit instead of Celsius</string>
@@ -157,6 +157,9 @@
     <string name="controls_show">Show settings</string>
     <string name="controls_hide">Hide settings</string>
     <string name="show_bedside_button">Small moon button in the widget that opens desk / night mode</string>
+    <string name="rotate_sec">%1$d s</string>
+    <string name="rotate_note">With several items the banner switches between them by itself, with a fade and a counter. 30 seconds or more is easy on the battery.</string>
+    <string name="rotate_battery_warn">A short time like 10 or 15 seconds wakes the phone much more often and drains the battery faster. 30 seconds or more is recommended.</string>
     <string name="presets">Ready-made looks (one tap)</string>
     <string name="show_clock">Clock</string>
     <string name="show_steps">Steps today</string>
@@ -211,7 +214,7 @@
     <string name="whats_new_ok">Got it</string>
     <string name="sec_whats_new">What\'s new</string>
     <string name="sec_whats_new_sum">Version %1$s</string>
-    <string name="whats_new_body">0.22.0:\n• Banners with several items (calendar events, parked vehicles) now take turns by themselves every half minute with a smooth fade and a small "2/3" counter\n• The "change event every" slider is gone: the turn is fixed at 30 seconds</string>
+    <string name="whats_new_body">0.22.1:\n• The "switch banner item every" setting is back: 10, 15, 20, 30 or 60 seconds (default 30)\n• The short times (10 and 15 seconds) carry a red note: they wake the phone a lot and drain the battery</string>
     <string name="steps_unsupported">This device has no step counter.</string>
     <string name="perm_steps">Physical activity (steps)</string>
     <string name="perm_steps_why">To count today\'s steps from the phone\'s step counter. Never sent anywhere.</string>

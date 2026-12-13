@@ -635,7 +635,7 @@ object WidgetRenderer {
             if (r.height() > dp(64f)) { drawAgendaList(r, today); return }
             if (today.isEmpty()) return
             val at = st.bannerNow ?: st.now
-            val i = com.clockweather.core.widget.Rotation.index(today.size, at.epochSecond)
+            val i = com.clockweather.core.widget.Rotation.index(today.size, at.epochSecond, s.agendaRotateSeconds)
             val box = RectF(r.left + dp(6f), r.top + dp(2f), r.right - dp(6f), r.bottom - dp(2f))
             pill(box)
             val text = Agenda.bannerText(today[i], st.now, st.zone, use24, st.hebrew)
@@ -652,7 +652,7 @@ object WidgetRenderer {
             val list = st.parked
             if (list.isEmpty()) return
             val at = st.bannerNow ?: st.now
-            val idx = com.clockweather.core.widget.Rotation.index(list.size, at.epochSecond)
+            val idx = com.clockweather.core.widget.Rotation.index(list.size, at.epochSecond, s.agendaRotateSeconds)
             val v = list[idx]
             val box = RectF(r.left + dp(6f), r.top + dp(2f), r.right - dp(6f), r.bottom - dp(2f))
             pill(box)
