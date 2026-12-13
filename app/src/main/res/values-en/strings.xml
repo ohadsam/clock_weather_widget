@@ -73,6 +73,12 @@
     <string name="calendar_hint">Events are read from the device calendar that Google Calendar (your Gmail account) syncs into. Read-only.</string>
     <string name="allow_calendar">Allow calendar access</string>
     <string name="include_all_day">Include all-day events</string>
+    <string name="agenda_warn_min">Reminder turns yellow before its time</string>
+    <string name="agenda_red_min">Reminder is red from its time for</string>
+    <string name="agenda_hide_min">Hide a reminder after its time</string>
+    <string name="agenda_hide_never">Never hide</string>
+    <string name="agenda_colors_note">A calendar reminder turns yellow shortly before it starts, red when its time comes, and disappears after the chosen time (all-day events are unchanged).</string>
+    <string name="minutes_short">%1$d min</string>
     <string name="rotate_every">Switch banner item (events, vehicles) every</string>
     <string name="sec_weather_opts">Weather and dates</string>
     <string name="sec_weather_opts_sum">Units, rain threshold, sunset and holidays</string>
@@ -222,7 +228,7 @@
     <string name="whats_new_ok">Got it</string>
     <string name="sec_whats_new">What\'s new</string>
     <string name="sec_whats_new_sum">Version %1$s</string>
-    <string name="whats_new_body">0.23.0:\n• Settings now choose which widget buttons appear: night ☾, desk ☼, both or none\n• Each button opens its own mode with its own look: screen stays on, status bar hidden, brightness matched</string>
+    <string name="whats_new_body">0.24.0:\n• A calendar reminder turns yellow 15 minutes before, red for 15 minutes from its time, and disappears 2 hours after\n• All three times can be changed in Settings, Calendar section\n• Fixed: tapping the new-version message on Home now starts the update: check, download and install</string>
     <string name="steps_unsupported">This device has no step counter.</string>
     <string name="perm_steps">Physical activity (steps)</string>
     <string name="perm_steps_why">To count today\'s steps from the phone\'s step counter. Never sent anywhere.</string>

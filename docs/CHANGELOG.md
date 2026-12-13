@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.24.0
+- FIX: tapping the "new version" banner on Home only opened Settings at the top, so nothing visibly happened. It now opens Settings at the Updates section, which checks, downloads, verifies and, when installing from this app is allowed, hands the file to the system installer (you confirm there); otherwise it shows the "allow installs" button. The buttons in the section still work step by step.
+- NEW: calendar reminders show their urgency. A timed event turns yellow in the last 15 minutes before it starts, red for 15 minutes from its start, and is hidden 2 hours after its start (`Agenda.urgency`, `Agenda.forToday(hideAfterMin)`). All three times are sliders in Settings -> Calendar (`agendaWarnMin`, `agendaRedMin`, `agendaHideAfterMin`; 0 turns a colour off, 0 for hiding keeps the event until it ends). Colours adapt to light and dark panels. All-day events are unchanged.
+
 ## 0.23.0
 - NEW: Settings -> Desk / night clock chooses which small buttons the widget shows: none, night (moon), desk (sun) or both. Each opens its own mode: night mode shows the chosen night look (dim, lowest brightness), desk mode shows its own chosen desk look (bright). Both keep the screen on, hide the status and navigation bars and restore brightness and bars when you leave. Two "Try" buttons open either mode from Settings.
 - CHANGE: the look is now stored per mode (`bedsideLook` = night, new `deskLook` = desk); an older desk look stored in `bedsideLook` moves to `deskLook`. `showBedsideButton` became `bedsideButtons` (default night only, as before).

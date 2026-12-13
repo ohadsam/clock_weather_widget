@@ -141,7 +141,7 @@ open class ClockWidgetProvider : AppWidgetProvider() {
     /** True when the events or parked vehicles banner has more than one item, so it needs the half-minute turn. */
     private fun bannersRotate(context: Context, now: Instant): Boolean {
         val st = Snapshot.build(context, now)
-        val events = if (st.settings.showAgenda) com.clockweather.core.agenda.Agenda.forToday(st.agenda, st.now, st.zone, st.settings.agendaIncludeAllDay).size else 0
+        val events = if (st.settings.showAgenda) com.clockweather.core.agenda.Agenda.forToday(st.agenda, st.now, st.zone, st.settings.agendaIncludeAllDay, st.settings.agendaHideAfterMin).size else 0
         return com.clockweather.core.widget.Rotation.rotates(events) || (st.settings.showParkingRow && com.clockweather.core.widget.Rotation.rotates(st.parked.size))
     }
 

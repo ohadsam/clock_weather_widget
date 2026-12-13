@@ -19,6 +19,8 @@ data class SearchItem(val title: String, val where: String, val action: SearchAc
 
 /** Set by the search screen; the matching [SectionCard] opens itself and scrolls into view once. */
 object SearchNav {
+    /** Set by the Home update banner: the Updates section checks, downloads and offers the install by itself when it opens. */
+    var autoUpdate: Boolean = false
     var pending by androidx.compose.runtime.mutableStateOf<String?>(null)
 }
 
@@ -46,6 +48,9 @@ object SearchIndex {
         "clock_hands" to "sec_look",
         "dial_art" to "sec_look",
         "rotate_every" to "sec_calendar",
+        "agenda_warn_min" to "sec_calendar",
+        "agenda_red_min" to "sec_calendar",
+        "agenda_hide_min" to "sec_calendar",
         "bedside_look" to "sec_bedside",
         "bedside_items" to "sec_bedside",
         "show_bedside_button" to "sec_bedside",

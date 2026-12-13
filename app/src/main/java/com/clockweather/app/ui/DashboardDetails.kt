@@ -56,7 +56,7 @@ fun DashDetailScreen(tile: DashTile, settings: WidgetSettings, onBack: () -> Uni
                     OutlinedButton(onClick = { SourceApps.openCalendar(ctx) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.open_calendar)) }
                 }
                 DashTile.AGENDA -> {
-                    val events = Agenda.forToday(st.agenda, st.now, st.zone)
+                    val events = Agenda.forToday(st.agenda, st.now, st.zone, true, settings.agendaHideAfterMin)
                     if (events.isEmpty()) Text(stringResource(R.string.no_events_today), style = MaterialTheme.typography.bodyLarge)
                     events.forEach { e ->
                         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button) { SourceApps.openEvent(ctx, e.id) }, verticalAlignment = Alignment.CenterVertically) {

@@ -49,6 +49,34 @@ fun UpdatesSection(hebrew: Boolean, settings: com.clockweather.core.widget.Widge
     val version = remember { runCatching { Updater.installedName(ctx) }.getOrDefault("") }
     val lastInstall = remember { Updater.lastInstallStatus(ctx) }
 
+    // one place for the whole flow: check -> (download -> verify -> ready); the banner starts it all, the buttons start single steps
+    fun download(remote: RemoteVersion, thenInstall: Boolean) {
+        state = UpdateUi.Downloading(0)
+        scope.launch {
+            val file = withContext(Dispatchers.IO) { Updater.download(ctx, remote) { pct -> state = UpdateUi.Downloading(pct) } }
+            state = when {
+                file == null -> UpdateUi.Problem(R.string.update_download_error)
+                withContext(Dispatchers.IO) { Updater.verify(ctx, file) } != null -> UpdateUi.Problem(R.string.update_verify_error)
+                else -> UpdateUi.Ready(file, remote)
+            }
+            // allowed to install: hand the verified file to the system installer right away (it asks the owner to confirm)
+            if (thenInstall && state is UpdateUi.Ready && Updater.canInstall(ctx) && !Updater.install(ctx, file!!)) state = UpdateUi.Problem(R.string.update_install_error)
+        }
+    }
+    fun check(auto: Boolean) {
+        state = UpdateUi.Checking
+        scope.launch {
+            val r = withContext(Dispatchers.IO) { Updater.check(ctx) }
+            state = when (r) {
+                is Updater.Check.Available -> UpdateUi.Available(r.remote)
+                is Updater.Check.UpToDate -> UpdateUi.UpToDate
+                is Updater.Check.Failed -> UpdateUi.Problem(if (r.reason == "network") R.string.update_network_error else R.string.update_manifest_error)
+            }
+            if (auto && r is Updater.Check.Available) download(r.remote, thenInstall = true)
+        }
+    }
+    androidx.compose.runtime.LaunchedEffect(Unit) { if (com.clockweather.app.ui.SearchNav.autoUpdate) { com.clockweather.app.ui.SearchNav.autoUpdate = false; check(auto = true) } }
+
     SectionCard(stringResource(R.string.sec_updates), stringResource(R.string.sec_updates_sum, version)) {
         Text(stringResource(R.string.updates_hint), style = MaterialTheme.typography.bodySmall)
         SwitchRow(stringResource(R.string.auto_update_check), settings.autoUpdateCheck) { onChange(settings.copy(autoUpdateCheck = it)) }
@@ -57,32 +85,13 @@ fun UpdatesSection(hebrew: Boolean, settings: com.clockweather.core.widget.Widge
             UpdateUi.Idle, UpdateUi.UpToDate, is UpdateUi.Problem -> {
                 if (s == UpdateUi.UpToDate) Text(stringResource(R.string.update_up_to_date, version), style = MaterialTheme.typography.bodyLarge)
                 if (s is UpdateUi.Problem) Text(stringResource(s.messageRes), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
-                Button(onClick = {
-                    state = UpdateUi.Checking
-                    scope.launch {
-                        state = when (val r = withContext(Dispatchers.IO) { Updater.check(ctx) }) {
-                            is Updater.Check.Available -> UpdateUi.Available(r.remote)
-                            is Updater.Check.UpToDate -> UpdateUi.UpToDate
-                            is Updater.Check.Failed -> UpdateUi.Problem(if (r.reason == "network") R.string.update_network_error else R.string.update_manifest_error)
-                        }
-                    }
-                }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.update_check)) }
+                Button(onClick = { check(auto = false) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.update_check)) }
             }
             UpdateUi.Checking -> { Text(stringResource(R.string.update_checking)); LinearProgressIndicator(Modifier.fillMaxWidth()) }
             is UpdateUi.Available -> {
                 Text(stringResource(R.string.update_available, s.remote.versionName), style = MaterialTheme.typography.titleSmall)
                 if (s.remote.notes.isNotBlank()) Text(s.remote.notes, style = MaterialTheme.typography.bodySmall)
-                Button(onClick = {
-                    state = UpdateUi.Downloading(0)
-                    scope.launch {
-                        val file = withContext(Dispatchers.IO) { Updater.download(ctx, s.remote) { pct -> state = UpdateUi.Downloading(pct) } }
-                        state = when {
-                            file == null -> UpdateUi.Problem(R.string.update_download_error)
-                            withContext(Dispatchers.IO) { Updater.verify(ctx, file) } != null -> UpdateUi.Problem(R.string.update_verify_error)
-                            else -> UpdateUi.Ready(file, s.remote)
-                        }
-                    }
-                }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.update_download)) }
+                Button(onClick = { download(s.remote, thenInstall = false) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.update_download)) }
             }
             is UpdateUi.Downloading -> { Text(stringResource(R.string.update_downloading, s.pct)); LinearProgressIndicator(progress = { s.pct / 100f }, modifier = Modifier.fillMaxWidth()) }
             is UpdateUi.Ready -> {
@@ -108,7 +117,12 @@ fun UpdateBanner(onOpenSettings: () -> Unit) {
     val ctx = LocalContext.current
     androidx.compose.runtime.LaunchedEffect(Unit) { Updater.live.value = Updater.pendingVersion(ctx) }
     val pending = Updater.live.value ?: return
-    androidx.compose.material3.Card(onClick = onOpenSettings, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+    androidx.compose.material3.Card(onClick = {
+        // open Settings straight at the Updates section and let it check, download and offer the install
+        com.clockweather.app.ui.SearchNav.pending = ctx.getString(R.string.sec_updates)
+        com.clockweather.app.ui.SearchNav.autoUpdate = true
+        onOpenSettings()
+    }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
         Text(stringResource(R.string.update_banner, pending), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(12.dp))
     }
 }

@@ -73,6 +73,12 @@
     <string name="calendar_hint">האירועים נקראים מלוח השנה של המכשיר, שאליו Google Calendar (Gmail) מסנכרן. קריאה בלבד.</string>
     <string name="allow_calendar">אפשר גישה ללוח השנה</string>
     <string name="include_all_day">כולל אירועי \"כל היום\"</string>
+    <string name="agenda_warn_min">תזכורת צהובה לפני מועדה</string>
+    <string name="agenda_red_min">תזכורת אדומה מרגע מועדה למשך</string>
+    <string name="agenda_hide_min">הסתרת תזכורת אחרי מועדה</string>
+    <string name="agenda_hide_never">לא להסתיר</string>
+    <string name="agenda_colors_note">תזכורת מהיומן הופכת צהובה לפני שהיא מתחילה, אדומה כשהגיע זמנה, ונעלמת לאחר הזמן שנבחר (אירועי כל היום לא משתנים).</string>
+    <string name="minutes_short">%1$d ד׳</string>
     <string name="rotate_every">החלפת פריט בבאנר (אירועים, חניות) כל</string>
     <string name="sec_weather_opts">מזג אוויר ותאריכים</string>
     <string name="sec_weather_opts_sum">יחידות, סף גשם, שקיעה וחגים</string>
@@ -222,7 +228,7 @@
     <string name="whats_new_ok">הבנתי</string>
     <string name="sec_whats_new">מה חדש</string>
     <string name="sec_whats_new_sum">גרסה %1$s</string>
-    <string name="whats_new_body">0.23.0:\n• בהגדרות בוחרים אילו כפתורים יופיעו בווידג\'ט: לילה ☾, שולחן ☼, שניהם או בלי\n• כל כפתור פותח את המצב שלו עם מראה משלו: המסך נשאר דולק, שורת המצב מוסתרת והבהירות מתאימה</string>
+    <string name="whats_new_body">0.24.0:\n• תזכורת מהיומן הופכת צהובה 15 דקות לפני, אדומה ל‑15 דקות מרגע מועדה, ונעלמת שעתיים אחריו\n• את שלושת הזמנים אפשר לשנות בהגדרות, בקטע היומן\n• תוקן: לחיצה על הודעת הגרסה החדשה בראשי פותחת עכשיו את העדכון: בדיקה, הורדה והתקנה</string>
     <string name="steps_unsupported">אין במכשיר הזה חיישן צעדים.</string>
     <string name="perm_steps">פעילות גופנית (צעדים)</string>
     <string name="perm_steps_why">לספירת הצעדים היום, מחיישן הצעדים של הטלפון. לא נשלח לשום מקום.</string>

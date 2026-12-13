@@ -430,6 +430,10 @@ private fun CalendarSection(s: WidgetSettings, onChange: (WidgetSettings) -> Uni
                 style = MaterialTheme.typography.bodySmall,
                 color = if (com.clockweather.core.widget.Rotation.costsBattery(s.agendaRotateSeconds)) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            SliderRow(stringResource(R.string.agenda_warn_min), s.agendaWarnMin, 0..120, if (s.agendaWarnMin == 0) stringResource(R.string.off) else stringResource(R.string.minutes_short, s.agendaWarnMin)) { onChange(s.copy(agendaWarnMin = it)) }
+            SliderRow(stringResource(R.string.agenda_red_min), s.agendaRedMin, 0..60, if (s.agendaRedMin == 0) stringResource(R.string.off) else stringResource(R.string.minutes_short, s.agendaRedMin)) { onChange(s.copy(agendaRedMin = it)) }
+            SliderRow(stringResource(R.string.agenda_hide_min), s.agendaHideAfterMin, 0..720, if (s.agendaHideAfterMin == 0) stringResource(R.string.agenda_hide_never) else stringResource(R.string.minutes_short, s.agendaHideAfterMin)) { onChange(s.copy(agendaHideAfterMin = it)) }
+            Text(stringResource(R.string.agenda_colors_note), style = MaterialTheme.typography.bodySmall)
             SwitchRow(stringResource(R.string.include_all_day), s.agendaIncludeAllDay) { onChange(s.copy(agendaIncludeAllDay = it)) }
         }
     }

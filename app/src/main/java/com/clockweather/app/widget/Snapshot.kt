@@ -62,7 +62,7 @@ object Snapshot {
         val timesLines = if (effective.showShabbatTimes) com.clockweather.app.data.TimesPlaces.lines(ctx, effective, now, hebrewNow) else emptyList()
         // rows with nothing to show must not reserve space, or the rows below float far from the weather panel
         val alarmShown = alarm != null && com.clockweather.core.alarm.AlarmIndicator.visible(alarm, now, effective.alarmShowWithinHours, effective.alarmPackage)
-        val agendaShown = com.clockweather.core.agenda.Agenda.forToday(agenda, now, zone, effective.agendaIncludeAllDay).isNotEmpty()
+        val agendaShown = com.clockweather.core.agenda.Agenda.forToday(agenda, now, zone, effective.agendaIncludeAllDay, effective.agendaHideAfterMin).isNotEmpty()
         val tightened = if (forDashboard) effective else effective.copy(showAlarm = effective.showAlarm && alarmShown, showAgenda = effective.showAgenda && agendaShown)
         val parked = if (!forDashboard && kind.shape(s).showParkingRow) parkedVehicles(ctx, now) else emptyList()
         val withTimers = tightened.copy(parkingRowActive = parked.isNotEmpty(), timesRowActive = timesLines.isNotEmpty(), timerRowActive = lines.isNotEmpty(), musicRowActive = com.clockweather.core.music.MusicBanner.lines(music) != null, paletteId = Appearance.paletteId(effective, seasonDay, night))

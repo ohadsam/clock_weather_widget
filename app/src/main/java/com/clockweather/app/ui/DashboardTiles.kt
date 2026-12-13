@@ -166,7 +166,7 @@ internal fun AlarmTile(st: RenderState, index: Int, animate: Boolean, onOpen: ()
 @Composable
 internal fun AgendaTile(st: RenderState, index: Int, animate: Boolean, calendarAllowed: Boolean, onOpen: () -> Unit) {
     val ctx = LocalContext.current
-    val events = Agenda.forToday(st.agenda, st.now, st.zone)
+    val events = Agenda.forToday(st.agenda, st.now, st.zone, true, st.settings.agendaHideAfterMin)
     DashCard(index, animate, DashTitles.of(com.clockweather.core.dashboard.DashTile.AGENDA, st.hebrew), onOpen, stringResource(R.string.open_calendar), { SourceApps.openCalendar(ctx) }) {
         when {
             !calendarAllowed -> Text(stringResource(R.string.calendar_not_allowed), style = MaterialTheme.typography.bodyMedium)

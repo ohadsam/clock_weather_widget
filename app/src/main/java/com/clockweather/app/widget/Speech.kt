@@ -19,7 +19,7 @@ object Speech {
         val weather = cur?.let { TempFormat.short(it.tempC, s.fahrenheit) + ", " + it.sky.label(st.hebrew) }
         val extras = buildList {
             st.nextAlarm?.takeIf { AlarmIndicator.visible(it, st.now, s.alarmShowWithinHours, s.alarmPackage) }?.let { add(AlarmIndicator.label(it, st.now, st.zone, s.use24h, st.hebrew)) }
-            Agenda.forToday(st.agenda, st.now, st.zone).firstOrNull()?.let { add(Agenda.bannerText(it, st.now, st.zone, s.use24h, st.hebrew)) }
+            Agenda.forToday(st.agenda, st.now, st.zone, true, s.agendaHideAfterMin).firstOrNull()?.let { add(Agenda.bannerText(it, st.now, st.zone, s.use24h, st.hebrew)) }
             addAll(st.timerLines)
         }
         return WidgetSpeech.sentence(st.hebrew, time, day, weather, extras)

@@ -637,8 +637,15 @@ object WidgetRenderer {
             return if (rtl) RectF(inner.left + w, inner.top, inner.right, inner.bottom) else RectF(inner.left, inner.top, inner.right - w, inner.bottom)
         }
 
+        /** Reminder text colour: yellow shortly before it starts, red just after, else the normal panel ink. */
+        fun urgentInk(e: com.clockweather.core.agenda.AgendaEvent): Int {
+            val u = Agenda.urgency(e, st.now, s.agendaWarnMin, s.agendaRedMin)
+            val light = (android.graphics.Color.red(pal.panelText) + android.graphics.Color.green(pal.panelText) + android.graphics.Color.blue(pal.panelText)) > 3 * 128
+            return Agenda.urgencyColor(u, light) ?: pal.panelText
+        }
+
         fun drawAgenda(r: RectF) {
-            val today = Agenda.forToday(st.agenda, st.now, st.zone, s.agendaIncludeAllDay)
+            val today = Agenda.forToday(st.agenda, st.now, st.zone, s.agendaIncludeAllDay, s.agendaHideAfterMin)
             if (r.height() > dp(64f)) { drawAgendaList(r, today); return }
             if (today.isEmpty()) return
             val at = st.bannerNow ?: st.now
@@ -646,7 +653,7 @@ object WidgetRenderer {
             val box = RectF(r.left + dp(6f), r.top + dp(2f), r.right - dp(6f), r.bottom - dp(2f))
             pill(box)
             val text = Agenda.bannerText(today[i], st.now, st.zone, use24, st.hebrew)
-            fitText(text, drawCounter(box, i, today.size), faded(pal.panelText), 12f, shadow = false)
+            fitText(text, drawCounter(box, i, today.size), faded(urgentInk(today[i])), 12f, shadow = false)
         }
 
         /**
@@ -731,7 +738,7 @@ object WidgetRenderer {
             today.take(rows).forEachIndexed { i, e ->
                 val box = RectF(r.left + dp(6f), r.top + i * rowH + dp(2f), r.right - dp(6f), r.top + (i + 1) * rowH - dp(2f))
                 pill(box)
-                fitText(Agenda.bannerText(e, st.now, st.zone, use24, st.hebrew), RectF(box.left + dp(10f), box.top, box.right - dp(10f), box.bottom), pal.panelText, 12f, align = startAlign(), shadow = false)
+                fitText(Agenda.bannerText(e, st.now, st.zone, use24, st.hebrew), RectF(box.left + dp(10f), box.top, box.right - dp(10f), box.bottom), urgentInk(e), 12f, align = startAlign(), shadow = false)
             }
         }
 

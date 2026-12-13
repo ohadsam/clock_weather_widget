@@ -1,5 +1,11 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.24.0 (2026-12-13, reminder colours)
+- Done: yellow / red / hide for timed calendar events, three sliders, colours picked for light or dark panel ink; tests for the timing edges, zero = off, all-day exempt, clamping.
+- Not verifiable here: legibility of the yellow and red on every palette and photo background, and that the minute tick redraws exactly at the boundaries (it re-renders each minute, so up to one minute late).
+- Update banner fix: tap now opens Settings at Updates and runs check -> download -> verify -> installer. Not verifiable here: that the system installer prompt appears on every Android version and after the allow-installs screen the owner has to tap the button again.
+- Note: I read "reminders" as calendar events in the banner and list; timers and parking reminders are unchanged.
+
 ## Release check 0.23.0 (2026-12-13, night / desk buttons)
 - Done: `bedsideButtons` (none/night/desk/both), per-mode looks, `desk` screen route, second widget button slot (`tap_desk`), system bars hidden while a mode is open. Tests: button helpers, look per mode, legacy migration.
 - Not verifiable here: the two buttons side by side next to the gear on a real launcher (34 dp targets), bar hiding on each Android version, brightness restore after leaving by the back gesture.
