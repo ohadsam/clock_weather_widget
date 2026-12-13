@@ -44,7 +44,7 @@ class AgendaUrgencyTest {
     }
 
     @Test fun settingsAreClamped() {
-        val s = WidgetSettings(agendaWarnMin = 999, agendaRedMin = -3, agendaHideAfterMin = 5000).sanitized()
-        assertEquals(120, s.agendaWarnMin); assertEquals(0, s.agendaRedMin); assertEquals(720, s.agendaHideAfterMin)
+        val s = WidgetSettings(agendaWarnMin = 999, agendaNowRedMin = -3, agendaHideAfterMin = 5000).sanitized()
+        assertEquals(120, s.agendaWarnMin); assertEquals(0, s.agendaNowRedMin); assertEquals(720, s.agendaHideAfterMin)
     }
 }

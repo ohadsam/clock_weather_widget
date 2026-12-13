@@ -1,5 +1,8 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.24.3 (2026-12-13, red "now" for 30 min)
+- Done: red period default 30 min under a new setting name; the "Now" prefix already comes from `Agenda.bannerText` for every started event. Not verifiable here: legibility on the phone.
+
 ## Release check 0.24.2 (2026-12-13, desk layout fit)
 - Done: all desk / night looks fit the width (size from `fitSp`), no wrapping, narrow screens stack split / analog looks. Root cause: fixed 100 sp digits in 22 dp padded cards need about 380 dp.
 - Not verifiable here: how each look and each look in landscape and at large font scales appears on the phone (the font scale still enlarges sp text).

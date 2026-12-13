@@ -74,7 +74,7 @@
     <string name="allow_calendar">Allow calendar access</string>
     <string name="include_all_day">Include all-day events</string>
     <string name="agenda_warn_min">Reminder turns yellow before its time</string>
-    <string name="agenda_red_min">Reminder is red from its time for</string>
+    <string name="agenda_red_min">"Now" in red from the event start for</string>
     <string name="agenda_hide_min">Hide a reminder after its time</string>
     <string name="agenda_hide_never">Never hide</string>
     <string name="agenda_colors_note">A calendar reminder turns yellow shortly before it starts, red when its time comes, and disappears after the chosen time (all-day events are unchanged).</string>
@@ -228,7 +228,7 @@
     <string name="whats_new_ok">Got it</string>
     <string name="sec_whats_new">What\'s new</string>
     <string name="sec_whats_new_sum">Version %1$s</string>
-    <string name="whats_new_body">0.24.2:\n• Fixed the desk "flip cards" look: digits were cut off and piled up. All desk and night looks now fit the screen width</string>
+    <string name="whats_new_body">0.24.3:\n• An event happening now shows in red with the word "Now" for 30 minutes (changeable in Calendar settings)</string>
     <string name="steps_unsupported">This device has no step counter.</string>
     <string name="perm_steps">Physical activity (steps)</string>
     <string name="perm_steps_why">To count today\'s steps from the phone\'s step counter. Never sent anywhere.</string>

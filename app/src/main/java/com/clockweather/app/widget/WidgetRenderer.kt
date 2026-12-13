@@ -639,7 +639,7 @@ object WidgetRenderer {
 
         /** Reminder text colour: yellow shortly before it starts, red just after, else the normal panel ink. */
         fun urgentInk(e: com.clockweather.core.agenda.AgendaEvent): Int {
-            val u = Agenda.urgency(e, st.now, s.agendaWarnMin, s.agendaRedMin)
+            val u = Agenda.urgency(e, st.now, s.agendaWarnMin, s.agendaNowRedMin)
             val light = (android.graphics.Color.red(pal.panelText) + android.graphics.Color.green(pal.panelText) + android.graphics.Color.blue(pal.panelText)) > 3 * 128
             return Agenda.urgencyColor(u, light) ?: pal.panelText
         }

@@ -137,7 +137,7 @@ data class WidgetSettings(
     /** Minutes before a calendar reminder when its text turns yellow (0 = never). */
     val agendaWarnMin: Int = 15,
     /** Minutes from its start during which a calendar reminder is red (0 = never). */
-    val agendaRedMin: Int = 15,
+    val agendaNowRedMin: Int = 30,
     /** Minutes after its start when a timed reminder is hidden (0 = keep until it ends). */
     val agendaHideAfterMin: Int = 120,
     /** How many saved places the widget's weather panel shows side by side (1..3; the active place first, then the next saved ones). */
@@ -232,7 +232,7 @@ data class WidgetSettings(
             dashboardHidden = dashboardHidden.filter { com.clockweather.core.dashboard.DashTile.byId(it) != null }.distinct(),
             agendaRotateSeconds = Rotation.valid(agendaRotateSeconds),
             agendaWarnMin = agendaWarnMin.coerceIn(0, 120),
-            agendaRedMin = agendaRedMin.coerceIn(0, 60),
+            agendaNowRedMin = agendaNowRedMin.coerceIn(0, 60),
             agendaHideAfterMin = agendaHideAfterMin.coerceIn(0, 720),
             weatherPlaceCount = weatherPlaceCount.coerceIn(1, MAX_WEATHER_PLACES),
             jewishEventsDays = jewishEventsDays.coerceIn(1, 14),

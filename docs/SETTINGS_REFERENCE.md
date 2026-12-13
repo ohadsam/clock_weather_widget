@@ -97,7 +97,7 @@ Scope: **W** = affects the home-screen widget, **D** = the in-app dashboard, **S
 | `dashboardHidden` | `List<String>` | `emptyList()` | Dashboard cards the owner hid. |
 | `agendaRotateSeconds` | `Int` | `30` | Seconds each item stays in a banner with several items (events, parked vehicles): 10, 15, 20, 30 or 60 (`Rotation.ALLOWED`; any other stored value becomes 30). Shown with a fade and a "2/3" counter; 10 and 15 s wake the phone often and settings warn about battery. |
 | `agendaWarnMin` | `Int` | `15` | Minutes before a timed calendar reminder starts when its banner text turns yellow; 0 = never (0..120). |
-| `agendaRedMin` | `Int` | `15` | Minutes from the reminder's start during which its text is red; 0 = never (0..60). |
+| `agendaNowRedMin` | `Int` | `30` | Minutes from the reminder's start during which its text is red and carries the word "Now" / "עכשיו" in front; 0 = never (0..60). Replaces `agendaRedMin` (default was 15). |
 | `agendaHideAfterMin` | `Int` | `120` | Minutes after its start when a timed reminder disappears from banner, list and Home; 0 = stays until it ends (0..720). All-day events are never hidden or coloured. |
 | `agendaIncludeAllDay` | `Boolean` | `true` | Include all-day events. |
 | `weatherPlaceCount` | `Int` | `1` | 1..3 saved places shown side by side in the widget weather panel (active place first, then the next saved ones). |
