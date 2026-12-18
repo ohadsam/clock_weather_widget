@@ -228,7 +228,7 @@
     <string name="whats_new_ok">Got it</string>
     <string name="sec_whats_new">What\'s new</string>
     <string name="sec_whats_new_sum">Version %1$s</string>
-    <string name="whats_new_body">0.24.3:\n• An event happening now shows in red with the word "Now" for 30 minutes (changeable in Calendar settings)</string>
+    <string name="whats_new_body">0.24.4:\n• Fixed the widget clock sometimes looking stuck: it now redraws at once when the screen turns on or the phone is unlocked\n• A new alarm shows in the widget right when you set it</string>
     <string name="steps_unsupported">This device has no step counter.</string>
     <string name="perm_steps">Physical activity (steps)</string>
     <string name="perm_steps_why">To count today\'s steps from the phone\'s step counter. Never sent anywhere.</string>

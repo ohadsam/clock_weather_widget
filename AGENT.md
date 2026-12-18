@@ -1,5 +1,9 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.24.4 (2026-12-18, stuck clock + alarm indicator)
+- Done: tick classification no longer skips a late minute tick; `ScreenWake` redraws on screen-on / unlock (stale > 65 s) and on next-alarm change; tests for the new tick rule.
+- Honest limits: I could not reproduce the stall without the phone (the screenshot shows 15:15 at 15:24; likely a delayed or dropped exact alarm in Doze or an OEM battery cleaner). If it still happens, Settings -> Widget status shows the lateness log; setting the app to "no restrictions" in battery settings helps on most OEMs. For the alarm: if Settings -> Alarm says no alarm is detected, the alarm app is not registering with Android's alarm-clock API (SmartRing falls back to an inexact alarm when exact alarms are not allowed for it), which no widget can see.
+
 ## Release check 0.24.3 (2026-12-13, red "now" for 30 min)
 - Done: red period default 30 min under a new setting name; the "Now" prefix already comes from `Agenda.bannerText` for every started event. Not verifiable here: legibility on the phone.
 

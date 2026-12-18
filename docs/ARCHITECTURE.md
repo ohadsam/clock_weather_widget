@@ -60,10 +60,11 @@ The widget must stay correct with the app closed. Every piece of shown data has 
 | Data on the widget | What changes it | Trigger that redraws it | Worst-case delay |
 |---|---|---|---|
 | Clock, Gregorian date, Hebrew date, holiday, "in 25 min" texts | time passing; midnight; sunset (Hebrew day) | exact alarm on every minute boundary (`TickScheduler`, re-armed first thing in each tick) | <= 1 min (Doze can defer a few min while the screen is off; fires when the device wakes) |
+| Screen turned on / unlocked after a stall | Doze or the OEM delayed or dropped the tick | `ScreenWake` (dynamic receiver for `SCREEN_ON`, `USER_PRESENT`) redraws when the last minute tick is over 65 s old | immediate |
 | Time, zone, locale, DST | user or network changes them | `TIME_SET`, `TIMEZONE_CHANGED`, `LOCALE_CHANGED` receivers | immediate |
 | After reboot / app update | process gone | `BOOT_COMPLETED`, `MY_PACKAGE_REPLACED` re-arm the tick and redraw | immediate |
 | Exact-alarm permission toggled | Settings | `SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED` re-arms | immediate |
-| Next alarm (SmartRing or any app) | an alarm is added, edited, snoozed, fired | `NEXT_ALARM_CLOCK_CHANGED` broadcast, plus the minute tick as a safety net | immediate, <= 1 min if the broadcast is not delivered |
+| Next alarm (SmartRing or any app) | an alarm is added, edited, snoozed, fired | `NEXT_ALARM_CLOCK_CHANGED` broadcast (a manifest receiver cannot get it on Android 8+, so `ScreenWake` registers one while the process lives), plus the minute tick as a safety net | immediate, <= 1 min if the broadcast is not delivered |
 | Calendar events | an event is added/moved/deleted or a sync finishes | `CalendarChangeWorker` (WorkManager content-URI trigger on `CalendarContract`), plus the tick (agenda cache 3 min) | ~2-30 s |
 | Event banner rotation | time | minute tick picks the event from the clock | <= 1 min |
 | The clock itself (safety net) | lost alarm chain, process death, reboot | `HeartbeatWorker` every 15 min (no network) re-arms the tick and redraws if the last tick (`TickState`) is over 2 min old; `RECEIVE_BOOT_COMPLETED` + `MY_PACKAGE_REPLACED` re-arm after reboot/update; Settings -> Widget status shows `WidgetHealth` and has a repair button | <= 15 min worst case, normally < 1 min |

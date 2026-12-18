@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.24.4
+- FIX (clock looked stuck): a minute tick that arrived more than half a rotation period late (Doze, launcher) was mistaken for a banner-rotation turn, which redraws nothing while the screen is off, so a minute could be skipped. A tick is now a rotation turn only when this minute's real tick already ran (`TickMath.isRotationTick(now, period, lastMinuteTick)`).
+- NEW safety net: `ScreenWake` redraws the widget at once when the screen turns on or the phone is unlocked and the last minute tick is over 65 s old.
+- FIX (new alarm not shown): the "next alarm changed" broadcast cannot be received by a manifest receiver on modern Android, so a new alarm appeared only at the next tick, and not at all while ticks stalled. `ScreenWake` now registers that receiver while the process lives and redraws immediately. Note: an alarm app that cannot use exact alarms falls back to an inexact alarm that Android does not report as the "next alarm"; the widget can only show alarms Android reports (Settings -> Alarm shows what it sees).
+
 ## 0.24.3
 - CHANGE: an event that is happening now stays red for 30 minutes from its start (was 15) and shows "Now" / "עכשיו" before its title. The setting is now `agendaNowRedMin` (default 30; 0 turns the red off); the old `agendaRedMin` value is ignored so everyone gets the new default.
 

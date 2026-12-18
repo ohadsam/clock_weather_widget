@@ -27,8 +27,11 @@ class RotationTest {
         assertEquals(30_000L, TickMath.nextTickMs(1L, 30)); assertEquals(60_000L, TickMath.nextTickMs(30_000L, 30))
         assertEquals(10_000L, TickMath.nextTickMs(1L, 10)); assertEquals(20_000L, TickMath.nextTickMs(10_000L, 10))
         assertEquals(60_000L, TickMath.nextTickMs(1L, 0)); assertEquals(60_000L, TickMath.nextTickMs(1L, 60))
-        assertTrue(TickMath.isRotationTick(60_000L + 31_000L, 30)); assertFalse(TickMath.isRotationTick(60_000L + 2_000L, 30)); assertFalse(TickMath.isRotationTick(60_000L * 7 + 14_000L, 30))
-        assertFalse(TickMath.isRotationTick(61_000L, 10)); assertTrue(TickMath.isRotationTick(60_000L + 12_000L, 10)); assertFalse(TickMath.isRotationTick(70_000L, 0))
+        // the minute tick of this minute already ran -> a rotation turn; not yet (even if the tick is very late) -> the minute tick
+        assertTrue(TickMath.isRotationTick(60_000L + 31_000L, 30, 60_000L + 2_000L))
+        assertFalse(TickMath.isRotationTick(60_000L + 31_000L, 30, 5_000L)) // late minute tick: still the minute tick
+        assertFalse(TickMath.isRotationTick(60_000L + 2_000L, 30, 5_000L))
+        assertTrue(TickMath.isRotationTick(60_000L + 12_000L, 10, 60_000L + 1_000L)); assertFalse(TickMath.isRotationTick(70_000L, 0, 61_000L))
     }
 
     @Test fun onlyPeriodsThatDivideAMinuteAreAllowed() {

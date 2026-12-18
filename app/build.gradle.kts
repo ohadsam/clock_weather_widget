@@ -7,7 +7,7 @@ plugins {
 }
 
 // versionName is the single source of truth (docs/CHANGELOG.md must have a matching section; a :core test checks it).
-val appVersionName = "0.24.3"
+val appVersionName = "0.24.4"
 
 android {
     namespace = "com.clockweather.app"

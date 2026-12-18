@@ -18,11 +18,12 @@ object TickMath {
     }
 
     /**
-     * True when a tick that fires at [nowMs] is a rotation-only turn and not the minute tick: it is more than half a period past the minute
-     * boundary (alarms run late, never early, so the minute tick is always inside the first half period).
+     * True when a tick that fires at [nowMs] is a rotation-only turn: the minute tick of this very minute already ran ([lastMinuteTickMs]).
+     * Judging by the last real redraw (not by how far past the boundary the tick is) means a minute tick that Doze or the launcher
+     * delayed by more than half a period is still treated as the minute tick, so the clock never skips a minute.
      */
-    fun isRotationTick(nowMs: Long, rotateSec: Int): Boolean =
-        rotateSec in 1..59 && Math.floorMod(nowMs, MINUTE_MS) >= rotateSec * 500L
+    fun isRotationTick(nowMs: Long, rotateSec: Int, lastMinuteTickMs: Long): Boolean =
+        rotateSec in 1..59 && Math.floorDiv(lastMinuteTickMs, MINUTE_MS) == Math.floorDiv(nowMs, MINUTE_MS)
 
     /** Milliseconds until the next boundary, 1..60000. */
     fun msUntilNextMinute(nowMs: Long): Long = nextMinuteMs(nowMs) - nowMs

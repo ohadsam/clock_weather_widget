@@ -103,6 +103,7 @@ Status: DONE (verified as noted) · CODE (written, needs CI/phone proof) · ART 
 | R96 | (owner, 2026-12-10) Tighter rows when the hourly row is off, hourly row half size, font and a colour per text line, small animated pocket watch on the digital clock, wrong Shabbat times for "My location" | CODE 0.15.0; phone check pending |
 | R97 | (owner, 2026-12-10) Weekly portion before candle times, both only from Friday; an option to see the active parkings in the widget itself | CODE 0.15.1; phone check pending |
 | R98 | (owner, 2026-12-10) Parking not visible in the widget; global search for everything in the app; more colours and gradients for the card clock and backgrounds | CODE 0.16.0 (parking row now on by default); phone check pending |
+| R112 | (owner, 2026-12-18) Bugs: widget clock sometimes stuck (screenshot showed a stale minute); alarm set in the alarm app gave no indication in the widget | CODE 0.24.4 (`isRotationTick` by last tick, `ScreenWake`); alarm owner-side cause CONFIRM on the phone |
 | R111 | (owner, 2026-12-13) An event happening now stays red for 30 minutes with the word "Now" next to it | CODE 0.24.3 (`agendaNowRedMin` = 30) |
 | R110 | (owner, 2026-12-13) Bug: desk "cards" look shows overlapping digits and is cut off on the phone | CODE 0.24.2 (`fitSp`, `narrow`) |
 | R109 | (owner, 2026-12-13) Bug: Settings and Search crash with "Key sec_bedside is missing in the map" | CODE 0.24.1 (section added, hygiene test `everySearchLabelPointsToAKnownSection`) |

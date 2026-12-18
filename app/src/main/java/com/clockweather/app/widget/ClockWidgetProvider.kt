@@ -50,6 +50,7 @@ open class ClockWidgetProvider : AppWidgetProvider() {
     }
 
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
+        ScreenWake.ensure(context)
         pushAll(context, manager, ids, kind)
         TickScheduler.scheduleNext(context)
         HeartbeatWorker.schedule(context)
@@ -76,13 +77,14 @@ open class ClockWidgetProvider : AppWidgetProvider() {
     }
 
     private fun tick(context: Context) {
+        ScreenWake.ensure(context)
         // Re-arm FIRST: if anything below throws or the process dies, the chain of minute ticks must survive.
         TickScheduler.scheduleNext(context)
         val manager = AppWidgetManager.getInstance(context)
         if (allIds(context).isEmpty()) return
         val now = Instant.now()
         val rotateSec = TickState.rotating(context)
-        if (com.clockweather.core.clock.TickMath.isRotationTick(now.toEpochMilli(), rotateSec)) { halfTick(context, manager, now, rotateSec); return }
+        if (com.clockweather.core.clock.TickMath.isRotationTick(now.toEpochMilli(), rotateSec, TickState.last(context))) { halfTick(context, manager, now, rotateSec); return }
         TickState.mark(context)
         val settings = SettingsStore.load(context)
         val zone = java.time.ZoneId.systemDefault()
@@ -233,9 +235,9 @@ open class ClockWidgetProvider : AppWidgetProvider() {
             idsByKind(context, AppWidgetManager.getInstance(context)).flatMap { it.second.toList() }
 
         /** Re-arm the minute tick and redraw. With [onlyIfStale] the redraw happens only when the last tick is over 2 minutes old. */
-        fun repair(context: Context, onlyIfStale: Boolean = false) {
+        fun repair(context: Context, onlyIfStale: Boolean = false, staleMs: Long = 2 * 60_000L) {
             TickScheduler.scheduleNext(context)
-            if (onlyIfStale && System.currentTimeMillis() - TickState.last(context) < 2 * 60_000L) return
+            if (onlyIfStale && System.currentTimeMillis() - TickState.last(context) < staleMs) return
             TickState.mark(context)
             updateAll(context)
         }
