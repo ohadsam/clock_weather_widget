@@ -1,5 +1,9 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.24.5 (2026-12-18, open the alarm app)
+- Done: manifest `<queries>` for SmartRing / Google Clock / Samsung Clock and the SHOW_ALARMS intent; launch order owner intent -> chosen app -> SmartRing -> SHOW_ALARMS -> other clocks.
+- Not verifiable here: that SmartRing starts from the widget tap on the phone (root cause is a likely one: package visibility; the other possible one is that the alarm is not reported by Android, which 0.24.4 notes).
+
 ## Release check 0.24.4 (2026-12-18, stuck clock + alarm indicator)
 - Done: tick classification no longer skips a late minute tick; `ScreenWake` redraws on screen-on / unlock (stale > 65 s) and on next-alarm change; tests for the new tick rule.
 - Honest limits: I could not reproduce the stall without the phone (the screenshot shows 15:15 at 15:24; likely a delayed or dropped exact alarm in Doze or an OEM battery cleaner). If it still happens, Settings -> Widget status shows the lateness log; setting the app to "no restrictions" in battery settings helps on most OEMs. For the alarm: if Settings -> Alarm says no alarm is detected, the alarm app is not registering with Android's alarm-clock API (SmartRing falls back to an inexact alarm when exact alarms are not allowed for it), which no widget can see.

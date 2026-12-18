@@ -228,7 +228,7 @@
     <string name="whats_new_ok">הבנתי</string>
     <string name="sec_whats_new">מה חדש</string>
     <string name="sec_whats_new_sum">גרסה %1$s</string>
-    <string name="whats_new_body">0.24.4:\n• תוקן: השעון בווידג\'ט נראה תקוע לפעמים. עכשיו הוא מתעדכן מיד כשהמסך נדלק או כשפותחים את הנעילה\n• אזעקה חדשה מופיעה בווידג\'ט מיד כשמגדירים אותה</string>
+    <string name="whats_new_body">0.24.5:\n• תוקן: לחיצה על האזעקה בווידג\'ט או על "פתח את אפליקציית השעון" פותחת עכשיו את SmartRing</string>
     <string name="steps_unsupported">אין במכשיר הזה חיישן צעדים.</string>
     <string name="perm_steps">פעילות גופנית (צעדים)</string>
     <string name="perm_steps_why">לספירת הצעדים היום, מחיישן הצעדים של הטלפון. לא נשלח לשום מקום.</string>

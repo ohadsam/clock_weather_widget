@@ -21,10 +21,16 @@ object SourceApps {
     fun openAlarmApp(ctx: Context): Boolean {
         val show = (ctx.getSystemService(Context.ALARM_SERVICE) as? AlarmManager)?.nextAlarmClock?.showIntent
         if (show != null && runCatching { show.send(); true }.getOrDefault(false)) return true
+        // the owner's chosen alarm app, then SmartRing (our own alarm app, which does not answer the generic "show alarms" request),
+        // then whatever handles "show alarms", then any other known clock app (needs the <queries> entries in the manifest)
+        val chosen = runCatching { SettingsStore.load(ctx).alarmPackage }.getOrDefault("")
+        val order = (listOf(chosen, AlarmSource.SMARTRING) + AlarmSource.KNOWN_PACKAGES).filter { it.isNotEmpty() }.distinct()
+        for (pkg in order.take(2)) if (launch(ctx, pkg)) return true
         if (start(ctx, Intent(AlarmClock.ACTION_SHOW_ALARMS))) return true
-        // last resort: the launcher of a known clock app that is installed
-        return AlarmSource.KNOWN_PACKAGES.any { pkg -> ctx.packageManager.getLaunchIntentForPackage(pkg)?.let { start(ctx, it) } == true }
+        return order.drop(2).any { launch(ctx, it) }
     }
+
+    private fun launch(ctx: Context, pkg: String): Boolean = ctx.packageManager.getLaunchIntentForPackage(pkg)?.let { start(ctx, it) } == true
 
     /** What the widget fires for the alarm row: the owning alarm app's own "show" intent when known, else the system alarm list. */
     fun alarmPending(ctx: Context): android.app.PendingIntent? =

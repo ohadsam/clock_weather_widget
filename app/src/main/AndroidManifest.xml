@@ -32,6 +32,13 @@
         <package android:name="com.ohadsam.specialevents" />
         <package android:name="com.ohadsam.osmusic" />
         <package android:name="com.ohadsam.findmycar" />
+        <!-- Alarm apps the "open the alarm app" taps can start (package visibility, Android 11+). -->
+        <package android:name="com.smartring.app" />
+        <package android:name="com.google.android.deskclock" />
+        <package android:name="com.sec.android.app.clockpackage" />
+        <intent>
+            <action android:name="android.intent.action.SHOW_ALARMS" />
+        </intent>
     </queries>
 
     <application

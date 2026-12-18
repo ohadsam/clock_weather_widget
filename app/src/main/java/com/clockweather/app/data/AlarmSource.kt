@@ -20,5 +20,6 @@ object AlarmSource {
     fun raw(ctx: Context): NextAlarm? = next(ctx, hidePhantom = false)
 
     /** Alarm apps worth offering by name in Settings (package, label resource handled by the UI). */
-    val KNOWN_PACKAGES = listOf("com.smartring.app", "com.google.android.deskclock", "com.sec.android.app.clockpackage")
+    const val SMARTRING = "com.smartring.app"
+    val KNOWN_PACKAGES = listOf(SMARTRING, "com.google.android.deskclock", "com.sec.android.app.clockpackage")
 }

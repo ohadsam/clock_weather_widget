@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.24.5
+- FIX: tapping the alarm row (or "Open the alarm app") did not open SmartRing. Android 11+ hides other apps unless they are listed in the manifest `<queries>`; SmartRing and the other clock apps were not, so the fallback launch found nothing, and SmartRing does not answer the generic "show alarms" request. The three known alarm apps and the "show alarms" intent are now listed, and the order is: the app that owns the next alarm, the app chosen in Settings -> Alarm, SmartRing, whatever answers "show alarms", other known clocks.
+
 ## 0.24.4
 - FIX (clock looked stuck): a minute tick that arrived more than half a rotation period late (Doze, launcher) was mistaken for a banner-rotation turn, which redraws nothing while the screen is off, so a minute could be skipped. A tick is now a rotation turn only when this minute's real tick already ran (`TickMath.isRotationTick(now, period, lastMinuteTick)`).
 - NEW safety net: `ScreenWake` redraws the widget at once when the screen turns on or the phone is unlocked and the last minute tick is over 65 s old.
