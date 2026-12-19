@@ -27,6 +27,12 @@ data class Holiday(
 }
 
 object Holidays {
+    /** What to say about [day] in one line: the notable things (a holiday and Rosh Chodesh can fall together), at most [max]; Shabbat only when nothing else. */
+    fun headline(day: LocalDate, inIsrael: Boolean = true, max: Int = 2): List<Holiday> {
+        val all = on(day, inIsrael)
+        return all.filter { it.kind != HolidayKind.SHABBAT }.take(max).ifEmpty { all.take(1) }
+    }
+
     /** Everything special on [day]; [inIsrael] false gives the diaspora second days. Ordered most important first. */
     fun on(day: LocalDate, inIsrael: Boolean = true): List<Holiday> {
         val h = HebrewCalendar.fromGregorian(day)

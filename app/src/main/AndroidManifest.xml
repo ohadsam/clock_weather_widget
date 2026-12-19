@@ -10,9 +10,36 @@
     <!-- The flip clock must change on the exact minute. USE_EXACT_ALARM is auto-granted (API 33+) and fine for a side-loaded app. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <!-- Optional: today's steps from the phone's own step counter (Android 10+ asks at run time). Never sent anywhere. -->
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+    <!-- Optional (Android 13+): the countdown-finished and rain-is-coming notifications. Nothing else is notified. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Optional: read the upcoming events of the Special Events app (its own read-only provider; the user grants it). -->
+    <uses-permission android:name="com.ohadsam.specialevents.permission.READ_UPCOMING" />
+    <!-- Optional: what SoundLikeIt plays (its own read-only provider hands out the media-session token; the user grants it). No Notification access. -->
+    <uses-permission android:name="com.ohadsam.osmusic.permission.READ_NOW_PLAYING" />
+    <!-- Optional: where each vehicle is parked (the FindMyCar app's own read-only provider; the user grants it). -->
+    <uses-permission android:name="com.ohadsam.findmycar.permission.READ_PARKING" />
+    <!-- Re-arms the minute tick after a reboot (exact alarms do not survive a restart). -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- In-app update: lets this app hand its own newer APK (same signing key) to the system installer as an update. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
-    <!-- Android 11+ hides other apps unless named: needed to open the music app from the banner. -->
-    <queries><package android:name="com.ohadsam.osmusic" /></queries>
+    <!-- Lets the widget see which weather apps are installed (a tap on the weather can open one). -->
+    <queries>
+        <package android:name="com.google.android.apps.weather" />
+        <package android:name="com.sec.android.daemonapp" />
+        <package android:name="com.ohadsam.specialevents" />
+        <package android:name="com.ohadsam.osmusic" />
+        <package android:name="com.ohadsam.findmycar" />
+        <!-- Alarm apps the "open the alarm app" taps can start (package visibility, Android 11+). -->
+        <package android:name="com.smartring.app" />
+        <package android:name="com.google.android.deskclock" />
+        <package android:name="com.sec.android.app.clockpackage" />
+        <intent>
+            <action android:name="android.intent.action.SHOW_ALARMS" />
+        </intent>
+    </queries>
 
     <application
         android:allowBackup="true"
@@ -22,18 +49,11 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ClockWeather">
 
-        <!-- Lets the user grant "Notification access" so the widget can show what the music app plays. It reads no notifications. -->
-        <service
-            android:name=".music.MusicListenerService"
-            android:exported="true"
-            android:label="@string/app_name"
-            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
-            <intent-filter>
-                <action android:name="android.service.notification.NotificationListenerService" />
-            </intent-filter>
-        </service>
-
         <receiver android:name=".music.MusicActionReceiver" android:exported="false" />
+        <!-- SoundLikeIt's "playback changed" poke: exported, but the sender must hold its permission. -->
+        <receiver android:name=".music.MusicStateReceiver" android:exported="true" android:permission="com.ohadsam.osmusic.permission.READ_NOW_PLAYING">
+            <intent-filter><action android:name="com.ohadsam.osmusic.action.STATE_CHANGED" /></intent-filter>
+        </receiver>
 
         <activity
             android:name=".MainActivity"
@@ -43,12 +63,30 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- Long-press on the app icon: weather, bedside clock, settings (static shortcuts; no permission). -->
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
+
+        <!-- Fires when the countdown ends; not exported. -->
+        <receiver android:name=".data.CountdownReceiver" android:exported="false" />
+
+        <!-- Receives the installer result of an in-app update; not exported. -->
+        <receiver android:name=".data.InstallReceiver" android:exported="false" />
+
+        <!-- Hands out the copy of the APK made by "Share the app" (cache/share only). -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
+        </provider>
 
         <!-- Needed so the launcher can open the widget's settings when it is added. -->
         <activity
             android:name=".WidgetConfigActivity"
-            android:exported="true">
+            android:exported="true"
+            android:theme="@style/Theme.ClockWeather">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
             </intent-filter>
@@ -69,10 +107,12 @@
                 <action android:name="android.intent.action.LOCALE_CHANGED" />
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.app.action.NEXT_ALARM_CLOCK_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_clock_info" />
+                android:resource="@xml/widget_classic_info" />
         </receiver>
 
         <receiver
@@ -121,6 +161,78 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_strip_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.TileClockWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name_tile_clock">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_tile_clock_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.TileWeatherWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name_tile_weather">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_tile_weather_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.TileDateWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name_tile_date">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_tile_date_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.TileNextWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name_tile_next">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_tile_next_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.TileSunWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name_tile_sun">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_tile_sun_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.WideClockWeatherWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name_wide_clock_weather">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_wide_clock_weather_info" />
         </receiver>
     </application>
 </manifest>

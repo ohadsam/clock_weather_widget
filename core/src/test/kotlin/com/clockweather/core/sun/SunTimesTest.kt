@@ -25,3 +25,14 @@ class SunTimesTest {
         assertNull(SunTimes.compute(LocalDate.of(2026, 12, 21), 78.2, 15.6, ZoneId.of("Arctic/Longyearbyen")))
     }
 }
+
+class UnknownPlaceTest {
+    @Test
+    fun `place at 0,0 is unknown and yields no times`() {
+        val d = LocalDate.of(2026, 12, 11)
+        val z = ZoneId.of("Asia/Jerusalem")
+        assertNull(SunTimes.compute(d, 0.0, 0.0, z))
+        assertNull(Zmanim.of(d, 0.0, 0.0, z))
+        assertTrue(ShabbatTimes.lines(d, LocalTime.NOON, 0.0, 0.0, z, true, false, true).isEmpty())
+    }
+}

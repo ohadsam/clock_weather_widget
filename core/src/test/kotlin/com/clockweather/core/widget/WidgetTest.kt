@@ -16,8 +16,9 @@ class WidgetTest {
     @Test fun largerWidgetsAddSectionsByPriority() {
         val medium = WidgetLayout.plan(260, 150, full)
         assertTrue(Section.WEATHER_PANEL in medium)
-        val large = WidgetLayout.plan(320, 360, full)
-        assertTrue(large.sections.containsAll(Section.values().filter { it != Section.STRIP && it != Section.MUSIC_BANNER }))
+        val large = WidgetLayout.plan(320, 360, full.copy(timerRowActive = true))
+        assertTrue(large.sections.containsAll(Section.values().filter { it != Section.STRIP && it != Section.HOURLY && it != Section.TIMES && it != Section.PARKING && it != Section.MUSIC_BANNER }))
+        assertFalse(Section.TIMERS in WidgetLayout.plan(320, 360, full)) // no row unless a timer is active
         assertTrue(large.clockHeightDp >= 360 * 0.42f)
         assertEquals(Section.CLOCK, large.sections.first())
     }
@@ -55,7 +56,7 @@ class WidgetTest {
         ).sanitized()
         assertEquals(Palettes.DEFAULT.id, bad.paletteId)
         assertEquals(100, bad.backgroundAlphaPct); assertEquals(50, bad.scalePct); assertEquals(0, bad.cornerRadiusDp)
-        assertEquals("system", bad.language); assertEquals(168, bad.alarmShowWithinHours); assertEquals(3, bad.agendaRotateSeconds)
+        assertEquals("system", bad.language); assertEquals(168, bad.alarmShowWithinHours); assertEquals(30, bad.agendaRotateSeconds)
         assertEquals(WidgetSettings.MAX_PLACES, bad.places.size)
         assertEquals("p0", bad.activePlaceId)
         assertEquals(listOf("Asia/Tokyo"), bad.worldClocks.map { it.zoneId })
@@ -91,32 +92,82 @@ class WidgetTest {
 }
 
 class MusicSectionTest {
-    private val s = WidgetSettings()
+    private val s = WidgetSettings(musicRowActive = true)
 
     @Test fun bannerAppearsOnlyWhileMusicIsActive() {
-        assertFalse(Section.MUSIC_BANNER in WidgetLayout.plan(320, 360, s))
-        assertTrue(Section.MUSIC_BANNER in WidgetLayout.plan(320, 360, s, musicActive = true))
+        assertFalse(Section.MUSIC_BANNER in WidgetLayout.plan(320, 360, WidgetSettings()))
+        assertTrue(Section.MUSIC_BANNER in WidgetLayout.plan(320, 360, s))
     }
 
     @Test fun hideSettingRemovesTheBanner() {
-        assertFalse(Section.MUSIC_BANNER in WidgetLayout.plan(320, 360, s.copy(showMusic = false), musicActive = true))
+        assertFalse(Section.MUSIC_BANNER in WidgetLayout.plan(320, 360, s.copy(showMusic = false)))
+    }
+
+    @Test fun bannerIsAlwaysTheBottomRowSoItsButtonsSitAtAFixedPlace() {
+        for ((w, h) in listOf(320 to 360, 300 to 200, 260 to 150)) {
+            val p = WidgetLayout.plan(w, h, s.copy(timerRowActive = true))
+            if (Section.MUSIC_BANNER in p) assertEquals(Section.MUSIC_BANNER, p.sections.last())
+        }
+        assertEquals(Section.MUSIC_BANNER, WidgetLayout.plan(300, 200, s, WidgetKind.AGENDA).sections.last())
     }
 
     @Test fun smallWidgetsKeepTheClockInsteadOfTheBanner() {
-        assertEquals(listOf(Section.CLOCK), WidgetLayout.plan(110, 70, s, musicActive = true).sections)
+        assertEquals(listOf(Section.CLOCK), WidgetLayout.plan(110, 70, s).sections)
     }
 
-    @Test fun agendaWidgetCanShowItButClockOnlyWidgetCannot() {
-        assertTrue(Section.MUSIC_BANNER in WidgetLayout.plan(300, 200, s, WidgetKind.AGENDA, musicActive = true))
-        assertFalse(Section.MUSIC_BANNER in WidgetLayout.plan(300, 300, s, WidgetKind.CLOCK, musicActive = true))
+    @Test fun clockOnlyAndWeatherWidgetsNeverShowIt() {
+        assertFalse(Section.MUSIC_BANNER in WidgetLayout.plan(300, 300, s, WidgetKind.CLOCK))
+        assertFalse(Section.MUSIC_BANNER in WidgetLayout.plan(300, 300, s, WidgetKind.WEATHER))
     }
 
     @Test fun clockKeepsItsShareWithTheBanner() {
-        val p = WidgetLayout.plan(320, 260, s, musicActive = true)
-        assertTrue(p.clockHeightDp >= 260 * 0.42f)
+        assertTrue(WidgetLayout.plan(320, 260, s).clockHeightDp >= 260 * 0.42f)
     }
 
-    @Test fun oldSavedSettingsDefaultToShowingIt() {
+    @Test fun tapRowsOfTheBannerOpenTheMusicApp() {
+        val rows = TapZones.rows(WidgetLayout.plan(300, 200, s, WidgetKind.AGENDA))
+        assertEquals(TapTarget.MUSIC, rows.last())
+    }
+
+    @Test fun derivedFlagIsNeverStoredAndOldSettingsShowTheBanner() {
+        assertFalse(WidgetSettings.decode(WidgetSettings.encode(s)).musicRowActive)
         assertTrue(WidgetSettings.decode("{\"version\":1}").showMusic)
+    }
+
+    @Test fun theTimesRowNeverPushesOutTheFooterWithStepsAndSunTimes() {
+        val s = WidgetSettings(showSteps = true, showSunTimes = true, showShabbatTimes = true, timesRowActive = true)
+        for (h in 150..420 step 10) {
+            val without = WidgetLayout.plan(320, h, s.copy(timesRowActive = false))
+            val with = WidgetLayout.plan(320, h, s)
+            if (Section.FOOTER in without) assertTrue(Section.FOOTER in with, "footer lost at height $h")
+        }
+    }
+
+    @Test fun parkingRowShowsWhenAParkingIsActiveAndCanBeSwitchedOff() {
+        val s = WidgetSettings()
+        assertFalse(Section.PARKING in WidgetLayout.plan(320, 360, s))
+        assertTrue(Section.PARKING in WidgetLayout.plan(320, 360, s.copy(parkingRowActive = true)))
+        assertFalse(Section.PARKING in WidgetLayout.plan(320, 360, s.copy(parkingRowActive = true, showParkingRow = false)))
+    }
+}
+
+class ColourVarietyTest {
+    @Test fun morePalettesAndGradientsAreOffered() {
+        assertTrue(Palettes.ALL.size >= 20, "palettes ${Palettes.ALL.size}")
+        assertTrue(BackgroundGradients.ALL.size >= 10)
+        assertEquals(BackgroundGradients.ALL.size, BackgroundGradients.ALL.map { it.id }.toSet().size)
+        assertEquals("none", WidgetSettings(backgroundGradient = "nope").sanitized().backgroundGradient)
+        assertEquals("ocean", WidgetSettings(backgroundGradient = "ocean").sanitized().backgroundGradient)
+    }
+}
+
+class CardColorTest {
+    @Test fun everyCardColourHasReadableDigitsAndIsSanitized() {
+        for (c in CardColors.ALL) {
+            assertTrue(Palettes.contrast(c.digit, c.top) >= 3.0 && Palettes.contrast(c.digit, c.bottom) >= 3.0, c.id)
+        }
+        assertEquals(CardColors.ALL.size, CardColors.ALL.map { it.id }.toSet().size)
+        assertEquals("red", WidgetSettings(cardColor = "red").sanitized().cardColor)
+        assertEquals("auto", WidgetSettings(cardColor = "nope").sanitized().cardColor)
     }
 }

@@ -11,15 +11,20 @@ import android.os.PowerManager
 import android.widget.RemoteViews
 import com.clockweather.app.MainActivity
 import com.clockweather.app.R
+import com.clockweather.app.data.HeartbeatWorker
 import com.clockweather.app.data.SettingsStore
+import com.clockweather.app.data.TickState
+import com.clockweather.app.data.DiagLog
+import com.clockweather.app.data.StepWorker
+import com.clockweather.app.data.WeatherRepository
 import com.clockweather.app.data.WeatherWorker
 import com.clockweather.app.music.MusicActionReceiver
 import com.clockweather.app.music.MusicWatcher
 import com.clockweather.core.clock.FlipMath
 import com.clockweather.core.music.MusicBanner
 import com.clockweather.core.widget.Section
-import com.clockweather.core.widget.WidgetLayout
 import com.clockweather.core.clock.WorldClock
+import com.clockweather.core.weather.WeatherAnim
 import com.clockweather.core.widget.ClockStyle
 import com.clockweather.core.widget.WidgetKind
 import java.time.Instant
@@ -35,6 +40,9 @@ open class ClockWidgetProvider : AppWidgetProvider() {
 
     override fun onEnabled(context: Context) {
         WeatherWorker.schedule(context)
+        if (SettingsStore.load(context).showSteps) StepWorker.schedule(context)
+        com.clockweather.app.data.CalendarChangeWorker.schedule(context)
+        HeartbeatWorker.schedule(context)
         TickScheduler.scheduleNext(context)
     }
 
@@ -43,8 +51,11 @@ open class ClockWidgetProvider : AppWidgetProvider() {
     }
 
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
+        ScreenWake.ensure(context)
+        DiagLog.log(context, "onUpdate ${ids.size} widget(s) (launcher or system asked for a redraw)")
         pushAll(context, manager, ids, kind)
         TickScheduler.scheduleNext(context)
+        HeartbeatWorker.schedule(context)
     }
 
     override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, id: Int, newOptions: Bundle) {
@@ -54,40 +65,159 @@ open class ClockWidgetProvider : AppWidgetProvider() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action == TickScheduler.ACTION_TICK) {
             val pending = goAsync()
-            thread(name = "clock-tick") { try { tick(context) } finally { pending.finish() } }
+            val t0 = System.currentTimeMillis()
+            thread(name = "clock-tick") {
+                try {
+                    DiagLog.log(context, "tick recv late=${(t0 % 60_000L) / 1000.0}s into minute, last-minute-tick=${(t0 - TickState.last(context)) / 1000}s ago, ${DiagLog.state(context)}")
+                    tick(context)
+                    DiagLog.log(context, "tick done in ${System.currentTimeMillis() - t0} ms")
+                } catch (t: Throwable) {
+                    DiagLog.error(context, "tick", t)
+                } finally { pending.finish() }
+            }
             return
         }
+        // A new time zone (or a clock change) must be picked up by this long-lived process, or the widget would keep the old zone.
+        if (intent.action == Intent.ACTION_TIMEZONE_CHANGED || intent.action == Intent.ACTION_TIME_CHANGED) java.util.TimeZone.setDefault(null)
+        if (intent.action in RESCHEDULE_ACTIONS) DiagLog.log(context, "recv ${intent.action?.substringAfterLast('.')}")
         super.onReceive(context, intent)
         if (intent.action in RESCHEDULE_ACTIONS) {
             TickScheduler.scheduleNext(context)
+            com.clockweather.app.data.CountdownAlarm.restore(context)
             updateAll(context)
         }
     }
 
     private fun tick(context: Context) {
+        ScreenWake.ensure(context)
+        // Re-arm FIRST: if anything below throws or the process dies, the chain of minute ticks must survive.
+        TickScheduler.scheduleNext(context)
         val manager = AppWidgetManager.getInstance(context)
         if (allIds(context).isEmpty()) return
         val now = Instant.now()
+        val rotateSec = TickState.rotating(context)
+        if (com.clockweather.core.clock.TickMath.isRotationTick(now.toEpochMilli(), rotateSec, TickState.last(context))) { DiagLog.log(context, "rotation turn (period ${rotateSec}s)"); halfTick(context, manager, now, rotateSec); return }
+        DiagLog.log(context, "minute tick draws ${now.atZone(java.time.ZoneId.systemDefault()).toLocalTime().withSecond(0).withNano(0)}")
+        TickState.mark(context)
         val settings = SettingsStore.load(context)
         val zone = java.time.ZoneId.systemDefault()
         val screenOn = (context.getSystemService(Context.POWER_SERVICE) as? PowerManager)?.isInteractive != false
+        // quiet hours (night mode) and "calm animations" both mean: only the plain minute update, no flip / lid / weather loop
+        com.clockweather.app.data.HavdalahAlert.check(context, settings, now)
+        com.clockweather.app.data.CandleAlert.check(context, settings, now)
+        val shabbat = settings.shabbatMode && settings.places.firstOrNull { it.id == settings.activePlaceId }?.let { p ->
+            com.clockweather.core.sun.ShabbatMode.isActive(now.atZone(zone).toLocalDate(), now.atZone(zone).toLocalTime(), p.lat, p.lon, zone, settings.inIsrael)
+        } == true
+        // the system "remove animations" switch (animator scale 0) means: no animation here either
+        val reduceMotion = android.provider.Settings.Global.getFloat(context.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+        val night = settings.calmAtNight && settings.places.firstOrNull { it.id == settings.activePlaceId }?.let { p ->
+            com.clockweather.core.sun.SunTimes.compute(now.atZone(zone).toLocalDate(), p.lat, p.lon, zone)?.let { t -> val lt = now.atZone(zone).toLocalTime(); lt.isAfter(t.sunset) || lt.isBefore(t.sunrise) }
+        } == true
+        val calm = settings.calmAnimations || shabbat || night || reduceMotion || com.clockweather.core.widget.QuietHours.isQuiet(settings.quietHoursEnabled, settings.quietFromHour, settings.quietToHour, now.atZone(zone).toLocalTime())
         val before = now.minusSeconds(60).atZone(zone)
         val from = WorldClock.digits(before.hour, before.minute, settings.use24h)
-        val flipKinds = if (screenOn && !settings.calmAnimations && settings.clockStyle == ClockStyle.FLIP) setOf(WidgetKind.CLASSIC, WidgetKind.CLOCK) else emptySet()
-        for ((k, ids) in idsByKind(context, manager)) if (k !in flipKinds) pushAll(context, manager, ids, k, now)
+        val flipKinds = if (screenOn && !calm) kindsWithStyle(context, manager, settings, ClockStyle.FLIP) else emptySet()
+        // banners with several items (events, parked vehicles) take turns every 30 s: the minute tick is one of those turns and fades like the half-minute one
+        val rotating = bannersRotate(context, now)
+        val period = com.clockweather.core.widget.Rotation.valid(settings.agendaRotateSeconds)
+        // a period of 60 s needs no wake-up between minute ticks; shorter ones do
+        TickState.setRotating(context, if (rotating && period < 60) period else 0)
+        val rotKinds = if (rotating && screenOn && !calm) ROTATING_KINDS else emptySet()
+        val old = now.minusSeconds(period.toLong())
+        for ((k, ids) in idsByKind(context, manager)) if (k !in flipKinds && k !in rotKinds) pushAll(context, manager, ids, k, now)
         if (flipKinds.isNotEmpty()) {
-            for (p in FlipMath.burst()) {
-                for ((k, ids) in idsByKind(context, manager)) if (k in flipKinds) pushAll(context, manager, ids, k, now, from, p)
+            val burst = FlipMath.burst()
+            for ((i, p) in burst.withIndex()) {
+                // the banner fades out over the first half of the flip and the next item fades in over the second half
+                val half = i < burst.size / 2
+                val fade = (if (half) 1f - (i + 1f) / (burst.size / 2f + 1f) else (i - burst.size / 2 + 1f) / (burst.size - burst.size / 2 + 0f)).coerceIn(0f, 1f)
+                for ((k, ids) in idsByKind(context, manager)) if (k in flipKinds) {
+                    if (k in rotKinds) pushAll(context, manager, ids, k, now, from, p, fade = fade, bannerNow = if (half) old else null) else pushAll(context, manager, ids, k, now, from, p)
+                }
                 if (p < 1f) Thread.sleep(FlipMath.DURATION_MS / FlipMath.FRAMES.toLong())
             }
         }
-        TickScheduler.scheduleNext(context, System.currentTimeMillis())
+        playBannerFade(context, manager, rotKinds - flipKinds, now, period)
+        playLidOpening(context, manager, settings, screenOn && !calm, now)
+        playWeatherLoop(context, manager, settings, screenOn && !calm, now)
+    }
+
+    /** The mid-minute tick: only the rotating banners change (the clock minute did not), fading from one item to the next. */
+    private fun halfTick(context: Context, manager: AppWidgetManager, now: Instant, period: Int) {
+        if (period <= 0) return
+        val settings = SettingsStore.load(context)
+        val screenOn = (context.getSystemService(Context.POWER_SERVICE) as? PowerManager)?.isInteractive != false
+        if (!screenOn) return
+        val reduceMotion = android.provider.Settings.Global.getFloat(context.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+        if (settings.calmAnimations || reduceMotion) { for ((k, ids) in idsByKind(context, manager)) if (k in ROTATING_KINDS) pushAll(context, manager, ids, k, now); return }
+        playBannerFade(context, manager, ROTATING_KINDS, now, period)
+    }
+
+    /** True when the events or parked vehicles banner has more than one item, so it needs the half-minute turn. */
+    private fun bannersRotate(context: Context, now: Instant): Boolean {
+        val st = Snapshot.build(context, now)
+        val events = if (st.settings.showAgenda) com.clockweather.core.agenda.Agenda.forToday(st.agenda, st.now, st.zone, st.settings.agendaIncludeAllDay, st.settings.agendaHideAfterMin).size else 0
+        return com.clockweather.core.widget.Rotation.rotates(events) || (st.settings.showParkingRow && com.clockweather.core.widget.Rotation.rotates(st.parked.size))
+    }
+
+    /** Fade the old banner item out and the new one in (3 frames each, about half a second) on the given kinds; the last frame is the normal picture. */
+    private fun playBannerFade(context: Context, manager: AppWidgetManager, kinds: Set<WidgetKind>, now: Instant, period: Int) {
+        if (kinds.isEmpty()) return
+        val targets = idsByKind(context, manager).filter { it.first in kinds }
+        if (targets.isEmpty()) return
+        val steps = 3
+        val old = now.minusSeconds(period.toLong())
+        for (f in 0 until 2 * steps) {
+            val fade = com.clockweather.core.widget.Rotation.fadeAlpha(f, steps)
+            for ((k, ids) in targets) pushAll(context, manager, ids, k, now, fade = fade, bannerNow = if (f < steps) old else null)
+            Thread.sleep(90L)
+        }
+    }
+
+    /** Clock kinds that have at least one placed widget whose effective clock style (global + its own override) is [style]. */
+    private fun kindsWithStyle(context: Context, manager: AppWidgetManager, settings: com.clockweather.core.widget.WidgetSettings, style: ClockStyle): Set<WidgetKind> =
+        idsByKind(context, manager).filter { (k, ids) -> (k == WidgetKind.CLASSIC || k == WidgetKind.CLOCK || k == WidgetKind.TILE_CLOCK || k == WidgetKind.WIDE_CLOCK_WEATHER) && ids.any { settings.forWidget(it).clockStyle == style } }.map { it.first }.toSet()
+
+    /** On the hour the pocket watch lid opens (1 s). Only for clock kinds with the pocket style, screen on, animations not calmed. */
+    private fun playLidOpening(context: Context, manager: AppWidgetManager, settings: com.clockweather.core.widget.WidgetSettings, screenOn: Boolean, now: Instant) {
+        if (!screenOn || settings.calmAnimations) return
+        if (now.atZone(java.time.ZoneId.systemDefault()).minute != 0) return
+        val pocketKinds = kindsWithStyle(context, manager, settings, ClockStyle.POCKET) + (if (settings.goldenClock) kindsWithStyle(context, manager, settings, ClockStyle.DIGITAL) else emptySet())
+        val targets = idsByKind(context, manager).filter { it.first in pocketKinds }
+        if (targets.isEmpty()) return
+        val steps = 12
+        for (i in 0..steps) {
+            val t = i / steps.toFloat(); val eased = (1f - Math.cos(Math.PI * t).toFloat()) / 2f
+            for ((k, ids) in targets) pushAll(context, manager, ids, k, now, lidOpen = eased)
+            Thread.sleep(80L)
+        }
+    }
+
+    /** One 1.5 s loop of the animated weather illustration, only for kinds that show weather and skies that have a loop. */
+    private fun playWeatherLoop(context: Context, manager: AppWidgetManager, settings: com.clockweather.core.widget.WidgetSettings, screenOn: Boolean, now: Instant) {
+        if (!screenOn || settings.calmAnimations || !settings.animateWeather || !settings.showWeather) return
+        val f = settings.activePlaceId?.let { WeatherRepository.cached(context, it) } ?: return
+        val sky = f.current?.sky ?: f.today(now)?.sky ?: return
+        if (!WeatherAnim.has(WeatherAnim.key(sky, f.current?.isDay ?: true))) return
+        val weatherKinds = setOf(WidgetKind.CLASSIC, WidgetKind.WEATHER, WidgetKind.STRIP, WidgetKind.TILE_WEATHER, WidgetKind.WIDE_CLOCK_WEATHER)
+        val targets = idsByKind(context, manager).filter { it.first in weatherKinds }
+        if (targets.isEmpty()) return
+        for (i in 0 until WeatherAnim.FRAMES) {
+            for ((k, ids) in targets) pushAll(context, manager, ids, k, now, animMs = i * 1000L / WeatherAnim.FPS)
+            Thread.sleep(1000L / WeatherAnim.FPS)
+        }
+        for ((k, ids) in targets) pushAll(context, manager, ids, k, now) // back to the still
     }
 
     companion object {
+        /** Kinds that can show the rotating events / vehicles banners. */
+        private val ROTATING_KINDS = setOf(WidgetKind.CLASSIC, WidgetKind.AGENDA, WidgetKind.TILE_NEXT)
+
         private val RESCHEDULE_ACTIONS = setOf(
             Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_LOCALE_CHANGED,
             Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED,
+            android.app.AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED,
+            "android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED",
         )
 
         /** Every provider class and the kind it shows (keep in sync with AndroidManifest.xml). */
@@ -97,39 +227,88 @@ open class ClockWidgetProvider : AppWidgetProvider() {
             WeatherWidgetProvider::class.java to WidgetKind.WEATHER,
             AgendaWidgetProvider::class.java to WidgetKind.AGENDA,
             StripWidgetProvider::class.java to WidgetKind.STRIP,
+            TileClockWidgetProvider::class.java to WidgetKind.TILE_CLOCK,
+            TileWeatherWidgetProvider::class.java to WidgetKind.TILE_WEATHER,
+            TileDateWidgetProvider::class.java to WidgetKind.TILE_DATE,
+            TileNextWidgetProvider::class.java to WidgetKind.TILE_NEXT,
+            TileSunWidgetProvider::class.java to WidgetKind.TILE_SUN,
+            WideClockWeatherWidgetProvider::class.java to WidgetKind.WIDE_CLOCK_WEATHER,
         )
 
         private fun idsByKind(context: Context, manager: AppWidgetManager): List<Pair<WidgetKind, IntArray>> =
             PROVIDERS.map { (cls, k) -> k to manager.getAppWidgetIds(ComponentName(context, cls)) }.filter { it.second.isNotEmpty() }
 
+        fun hasWidgets(context: Context): Boolean = allIds(context).isNotEmpty()
+
+        /** Every placed widget as (appWidgetId, kind), for the "Widgets on my home screen" settings. */
+        fun placed(context: Context): List<Pair<Int, WidgetKind>> =
+            idsByKind(context, AppWidgetManager.getInstance(context)).flatMap { (k, ids) -> ids.map { it to k } }.sortedBy { it.first }
+
         private fun allIds(context: Context): List<Int> =
             idsByKind(context, AppWidgetManager.getInstance(context)).flatMap { it.second.toList() }
+
+        /** Re-arm the minute tick and redraw. With [onlyIfStale] the redraw happens only when the last tick is over 2 minutes old. */
+        fun repair(context: Context, onlyIfStale: Boolean = false, staleMs: Long = 2 * 60_000L) {
+            TickScheduler.scheduleNext(context)
+            val age = (System.currentTimeMillis() - TickState.last(context)) / 1000
+            if (onlyIfStale && age * 1000 < staleMs) { DiagLog.log(context, "repair skipped: last minute tick ${age}s ago is fresh"); return }
+            DiagLog.log(context, "repair redraws (last minute tick ${age}s ago, onlyIfStale=$onlyIfStale)")
+            TickState.mark(context)
+            updateAll(context)
+        }
 
         /** Redraw every placed widget of every kind now (after Settings change or fresh weather data). */
         fun updateAll(context: Context) {
             val manager = AppWidgetManager.getInstance(context)
             for ((k, ids) in idsByKind(context, manager)) pushAll(context, manager, ids, k)
+            com.clockweather.app.data.WearSync.push(context)
         }
 
-        private fun pushAll(context: Context, manager: AppWidgetManager, ids: IntArray, kind: WidgetKind, now: Instant = Instant.now(), flipFrom: IntArray? = null, progress: Float = 1f) {
+        private fun pushAll(context: Context, manager: AppWidgetManager, ids: IntArray, kind: WidgetKind, now: Instant = Instant.now(), flipFrom: IntArray? = null, progress: Float = 1f, animMs: Long = -1L, lidOpen: Float = 1f, fade: Float = 1f, bannerNow: Instant? = null) {
             val density = context.resources.displayMetrics.density
-            val st = Snapshot.build(context, now, flipFrom, progress, kind)
-            for (id in ids) {
+            val global = SettingsStore.load(context)
+            val shared by lazy { Snapshot.build(context, now, flipFrom, progress, kind, animMs, lidOpen, fade = fade, bannerNow = bannerNow) }
+            for (id in ids) try {
+                // a widget the owner customised gets its own snapshot; all others share one
+                val st = if (global.perWidget.containsKey(id.toString())) Snapshot.build(context, now, flipFrom, progress, kind, animMs, lidOpen, widgetId = id, fade = fade, bannerNow = bannerNow) else shared
                 val (wDp, hDp) = sizeDp(manager.getAppWidgetOptions(id), context)
                 val bmp = WidgetRenderer.render(context, (wDp * density).toInt(), (hDp * density).toInt(), density, st)
                 val rv = RemoteViews(context.packageName, R.layout.widget_clock)
                 rv.setImageViewBitmap(R.id.widget_image, bmp)
-                rv.setOnClickPendingIntent(R.id.tap_clock, open(context, if (kind == WidgetKind.WEATHER) "weather" else "settings", id * 2))
-                rv.setOnClickPendingIntent(R.id.tap_weather, open(context, "weather", id * 2 + 1))
-                wireMusic(context, rv, st, wDp, hDp)
+                rv.setContentDescription(R.id.widget_image, Speech.describe(st))
+                val plan = com.clockweather.core.widget.WidgetLayout.plan(wDp, hDp, st.settings, kind)
+                val intents = HashMap<com.clockweather.core.widget.TapTarget, PendingIntent?>()
+                com.clockweather.core.widget.TapZones.rows(plan).forEachIndexed { i, target ->
+                    rv.setOnClickPendingIntent(ROW_IDS[i], intents.getOrPut(target) { WidgetTaps.pending(context, target, st.settings, id) })
+                }
+                rv.setViewVisibility(R.id.tap_settings, if (st.settings.showSettingsButton) android.view.View.VISIBLE else android.view.View.GONE)
+                rv.setOnClickPendingIntent(R.id.tap_settings, open(context, "settings", id * 16 + 15))
+                val roomy = wDp >= 150 && hDp >= 90
+                val nightBtn = com.clockweather.core.widget.BedsideButtons.night(st.settings.bedsideButtons)
+                val deskBtn = com.clockweather.core.widget.BedsideButtons.desk(st.settings.bedsideButtons)
+                // first slot (next to the gear): night when shown, else desk; second slot: desk, only when both are shown
+                rv.setViewVisibility(R.id.tap_bedside, if (roomy && (nightBtn || deskBtn)) android.view.View.VISIBLE else android.view.View.GONE)
+                rv.setOnClickPendingIntent(R.id.tap_bedside, if (nightBtn) open(context, "bedside", 900_000 + id) else open(context, "desk", 910_000 + id))
+                rv.setContentDescription(R.id.tap_bedside, context.getString(if (nightBtn) R.string.open_bedside else R.string.open_desk))
+                rv.setViewVisibility(R.id.tap_desk, if (roomy && nightBtn && deskBtn) android.view.View.VISIBLE else android.view.View.GONE)
+                rv.setOnClickPendingIntent(R.id.tap_desk, open(context, "desk", 910_000 + id))
+                wireMusic(context, rv, st, plan)
                 manager.updateAppWidget(id, rv)
+            } catch (t: Throwable) {
+                // one widget failing to draw must not stop the others, and the reason must be visible in Settings -> Widget status
+                DiagLog.error(context, "push widget $id ($kind)", t)
             }
         }
 
+        private val ROW_IDS = intArrayOf(
+            R.id.tap_r0, R.id.tap_r1, R.id.tap_r2, R.id.tap_r3, R.id.tap_r4, R.id.tap_r5, R.id.tap_r6, R.id.tap_r7, R.id.tap_r8, R.id.tap_r9,
+            R.id.tap_r10, R.id.tap_r11, R.id.tap_r12, R.id.tap_r13, R.id.tap_r14, R.id.tap_r15, R.id.tap_r16, R.id.tap_r17, R.id.tap_r18, R.id.tap_r19,
+        )
+
         /** Show the banner's tap zones only when the renderer drew the banner (same plan call, same inputs). */
-        private fun wireMusic(context: Context, rv: RemoteViews, st: RenderState, wDp: Int, hDp: Int) {
+        private fun wireMusic(context: Context, rv: RemoteViews, st: RenderState, plan: com.clockweather.core.widget.LayoutPlan) {
             val lines = MusicBanner.lines(st.music)
-            val shown = lines != null && Section.MUSIC_BANNER in WidgetLayout.plan(wDp, hDp, st.settings, st.kind, true)
+            val shown = lines != null && Section.MUSIC_BANNER in plan
             val rtl = st.hebrew
             rv.setViewVisibility(R.id.music_row_ltr, if (shown && !rtl) android.view.View.VISIBLE else android.view.View.GONE)
             rv.setViewVisibility(R.id.music_row_rtl, if (shown && rtl) android.view.View.VISIBLE else android.view.View.GONE)
@@ -145,6 +324,15 @@ open class ClockWidgetProvider : AppWidgetProvider() {
         private fun musicAction(context: Context, action: String, code: Int): PendingIntent =
             PendingIntent.getBroadcast(context, code, Intent(context, MusicActionReceiver::class.java).setAction(action), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
 
+        /** Which widget type a placed widget is (read from its provider), for the add-widget wizard. */
+        fun kindOf(context: Context, id: Int): WidgetKind {
+            val cn = AppWidgetManager.getInstance(context).getAppWidgetInfo(id)?.provider?.className
+            return PROVIDERS.firstOrNull { it.first.name == cn }?.second ?: WidgetKind.CLASSIC
+        }
+
+        /** Current size of one placed widget in dp (for the "too small" suggestion in settings). */
+        fun sizeOf(context: Context, id: Int): Pair<Int, Int> = sizeDp(AppWidgetManager.getInstance(context).getAppWidgetOptions(id), context)
+
         private fun sizeDp(o: Bundle, context: Context): Pair<Int, Int> {
             val portrait = context.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT
             val w = if (portrait) o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250) else o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, 250)
@@ -152,7 +340,7 @@ open class ClockWidgetProvider : AppWidgetProvider() {
             return w.coerceIn(60, 800) to h.coerceIn(40, 800)
         }
 
-        private fun open(context: Context, screen: String, code: Int): PendingIntent {
+        internal fun open(context: Context, screen: String, code: Int): PendingIntent {
             val i = Intent(context, MainActivity::class.java).putExtra(MainActivity.EXTRA_SCREEN, screen).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
             return PendingIntent.getActivity(context, code, i, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         }
@@ -170,3 +358,21 @@ class AgendaWidgetProvider : ClockWidgetProvider() { override val kind = WidgetK
 
 /** One slim row: time, date, temperature. */
 class StripWidgetProvider : ClockWidgetProvider() { override val kind = WidgetKind.STRIP }
+
+/** Small clock widget. */
+class TileClockWidgetProvider : ClockWidgetProvider() { override val kind = WidgetKind.TILE_CLOCK }
+
+/** Small weather widget. */
+class TileWeatherWidgetProvider : ClockWidgetProvider() { override val kind = WidgetKind.TILE_WEATHER }
+
+/** Hebrew date widget. */
+class TileDateWidgetProvider : ClockWidgetProvider() { override val kind = WidgetKind.TILE_DATE }
+
+/** Alarm and event widget. */
+class TileNextWidgetProvider : ClockWidgetProvider() { override val kind = WidgetKind.TILE_NEXT }
+
+/** Sun and Shabbat widget. */
+class TileSunWidgetProvider : ClockWidgetProvider() { override val kind = WidgetKind.TILE_SUN }
+
+/** Clock and weather widget. */
+class WideClockWeatherWidgetProvider : ClockWidgetProvider() { override val kind = WidgetKind.WIDE_CLOCK_WEATHER }

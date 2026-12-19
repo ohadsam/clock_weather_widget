@@ -1,12 +1,16 @@
 package com.clockweather.app.ui
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.RowScope
@@ -30,30 +34,44 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.clockweather.app.R
 
 /** Small reusable pieces shared by all screens (every control >= 48 dp, every icon labelled). */
 
 @Composable
-fun ScreenHeader(title: String, backLabel: String, onBack: (() -> Unit)?, trailing: @Composable RowScope.() -> Unit = {}) {
+fun ScreenHeader(title: String, backLabel: String, onBack: (() -> Unit)?, brand: Boolean = false, trailing: @Composable RowScope.() -> Unit = {}) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         if (onBack != null) IconButton(onClick = onBack, modifier = Modifier.semantics { contentDescription = backLabel }) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
         }
-        Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f).padding(horizontal = 8.dp))
+        if (brand) {
+            Image(
+                painterResource(if (isSystemInDarkTheme()) R.drawable.brand_lockup_dark else R.drawable.brand_lockup_light),
+                contentDescription = title, modifier = Modifier.weight(1f).height(44.dp).padding(horizontal = 8.dp),
+                alignment = Alignment.CenterStart,
+            )
+        } else Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f).padding(horizontal = 8.dp))
         trailing()
     }
 }
 
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 /** A settings section: collapsed by default with a one-line summary (owner's rule). */
 @Composable
 fun SectionCard(title: String, summary: String, startOpen: Boolean = false, content: @Composable () -> Unit) {
     var open by rememberSaveable(title) { mutableStateOf(startOpen) }
+    val bring = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    // opened by the global search: expand, scroll here once the layout has settled, then clear the request
+    androidx.compose.runtime.LaunchedEffect(SearchNav.pending) {
+        if (SearchNav.pending == title) { open = true; kotlinx.coroutines.delay(250); runCatching { bring.bringIntoView() }; SearchNav.pending = null }
+    }
     Card(
-        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
+        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).bringIntoViewRequester(bring),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
     ) {
         Row(

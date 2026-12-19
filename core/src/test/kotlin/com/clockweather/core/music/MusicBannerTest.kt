@@ -49,4 +49,10 @@ class MusicBannerTest {
         assertEquals("abc…", MusicBanner.clip("abcdefgh", 4))
         assertEquals("", MusicBanner.clip("abc", 0))
     }
+
+    @Test fun noMusicAppMeansNoBannerAndNoFailure() {
+        assertNull(MusicBanner.lines(null))
+        assertFalse(MusicBanner.visible(true, null)) // OS Music not installed or nothing playing: the widget just has no banner
+        assertFalse(MusicBanner.visible(false, MusicNow("Song")))
+    }
 }

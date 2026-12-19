@@ -38,11 +38,13 @@ Also run `/simplify` and `/code-review` on the diff. Fix findings **before** mov
 
 ## 2. Version + What's New
 `versionName` bumped per release (feature -> minor, fix -> patch) in `app/build.gradle.kts`; `versionCode = 100 + git commit count`. Add `## x.y.z` to `docs/CHANGELOG.md` (a `:core` test fails without it); the in-app What's New dialog shows that section (he + en) after an update.
+**In-app What's New (owner, 2026-12-12):** every release rewrite `whats_new_body` in `values/strings.xml` AND `values-en/strings.xml` (it must start with `<versionName>:` then 3-5 bullets; `RepoHygieneTest.inAppWhatsNewMentionsTheCurrentVersion` fails otherwise). Settings -> What's new and the one-time dialog after an update (`WhatsNewOnce` in HomeScreen) read it. Also set the store whatsNew (he + en lists).
 
 ## 3. User guide - always current
 Every user-visible change updates `docs/USER_GUIDE.md` **and** the in-app guide (he + en; a test checks both languages have every title and every screenshot file exists). Screenshots come from the emulator UI tests (`ui-tests.yml`), never by hand. New setting/screen/feature => guide text, even one sentence.
 
 ## 4. Docs
+The doc set is indexed in `README.md`; `docs/MAINTENANCE.md` says which file each kind of change touches and `RepoHygieneTest` enforces the mechanical parts (settings, dashboard cards, permissions, network hosts, workflows, file map, README links). Update `docs/FEATURES.md`, `docs/SETTINGS_REFERENCE.md`, `docs/DATA_AND_PRIVACY.md`, `docs/OPERATIONS.md` and `docs/ARCHITECTURE.md` whenever their subject changes.
 `README.md` (features, screenshots if UI changed), `docs/ARCHITECTURE.md`, `docs/RELEASING.md` if the pipeline changed. New strings in **both** `values/` and `values-en/` (a unit test checks key parity and `%s`/`%d` placeholders).
 
 ## 5. Skills
@@ -54,13 +56,13 @@ gradle :core:test            # sandbox: all pure logic, docs file-map test, i18n
 # CI only (no Android SDK here): :app:testDebugUnitTest, lintDebug, ktlint/detekt, assembleDebug/Release, emulator UI tests + screenshots
 ```
 New logic => unit test with the code; new flow => UI test; fixed bug => regression test. Kotlin cannot be compiled for `:app` in the sandbox - read the diff by eye, push, read the CI log (`mcp__github__get_job_logs`, grep `e: `/`FAILED`), never claim success from eyeballing. After a `/simplify` pass that deletes "dead" Kotlin, grep every deleted name first.
-Known Kotlin gotchas: block comments nest (never write `/*` inside KDoc); unescaped apostrophe in strings.xml; KSP flake `Expected start of the object` = re-run; lint prints only a count (print the report file).
+Known Kotlin gotchas: block comments nest (never write `/*` inside KDoc); unescaped apostrophe in strings.xml (now caught locally by `RepoHygieneTest.noUnescapedApostropheInStringResources`; write `\'`, also when generating strings from Python); KSP flake `Expected start of the object` = re-run; lint prints only a count (print the report file).
 
 ## 6b. Updates, permissions, background - verify every release
 1. Same `applicationId`, same signing certificate (CI step compares with the published APK), higher `versionCode`.
 2. Settings -> "Check for updates" / "Share the app" (APK + install text via FileProvider, `AppSharer` refuses a stale versionCode) still work; What's New shows after an update; About shows the real version.
 3. **Permissions**: every permission is listed in Settings -> Permissions with state (granted / ask / blocked / unsupported) and an Allow / Open-settings button; start-up sheet asks for missing required ones once per session; a new permission => manifest comment + row + both languages + test.
-4. **Widget survives**: reboot, app update, launcher restart, time-zone/clock change, battery saver (shows last good data, never a blank card).
+4. **Every shown datum has a background trigger** (docs/ARCHITECTURE.md "Background updates" table): a new datum gets a row and a trigger in the same change. **Widget survives**: reboot, app update, launcher restart, time-zone/clock change, battery saver (shows last good data, never a blank card).
 5. After the push verify the real thing: CI run green (build + tests + lint), release asset exists with `app.apk` + `.sha256` and the new version, `latest-apk` comparison step passed.
 6. Say plainly what only a phone proves: widget look on the real launcher and wallpaper, resize behaviour, permission dialogs, exact-alarm timing, Google Calendar sync content, Health Connect steps, the installer/update-over-install.
 
@@ -72,6 +74,14 @@ At the end of every stage (feature batch, asset integration, refactor, before a 
 
 ## 8. Ship
 Commit on the working branch, push, wait for CI green. On `main`, the release job publishes the APK; verify release + asset + version. Don't claim "done" before that.
+
+## Store - update "OS APPs & Downs" (every shipped version)
+The owner's app store (repo `ohadsam/os_app_store`, https://ohadsam.github.io/os_app_store/) must always show this app's latest version.
+1. After the release is live (APK release / Pages deployed), find the app's entry in `web/data/apps.json` (its `source` block says which file here holds the version).
+2. Preferred: trigger the store's sync - GitHub Actions -> "Sync catalog" -> Run workflow in `ohadsam/os_app_store` (or `mcp__github__actions_run_trigger` workflow `sync-catalog.yml`). It reads this repo's version + CHANGELOG and updates version, update date and what's-new.
+3. If this session can write to the store repo instead: edit the entry (`version`, `updated`, `whatsNew` he + en, `links` if the APK name/URL changed, new `shots`), run `npm test` there, push to `main`.
+4. If the change is user-visible, re-capture screenshots (`web/art/shots/<id>/`) from this app's e2e/journey images.
+5. A changed APK file name, package id, min Android, platforms or install flow also changes the entry (`links.apk`, `apk.*`, `platforms`). Say in the report that the store was updated (or why not).
 
 ## Known limitations (do not re-report as new)
 - The APK is signed with a committed sideload key (stable in-place updates, not secret); not for the Play Store.

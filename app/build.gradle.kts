@@ -7,7 +7,7 @@ plugins {
 }
 
 // versionName is the single source of truth (docs/CHANGELOG.md must have a matching section; a :core test checks it).
-val appVersionName = "0.2.0"
+val appVersionName = "0.25.0"
 
 android {
     namespace = "com.clockweather.app"
@@ -65,6 +65,8 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.work.runtime)
     implementation(libs.coroutines.android)
+    implementation(libs.osmdroid)
+    implementation(libs.play.services.wearable)
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.material3)

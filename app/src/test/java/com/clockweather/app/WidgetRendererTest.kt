@@ -13,6 +13,7 @@ import com.clockweather.core.widget.PlaceSetting
 import com.clockweather.core.widget.WidgetKind
 import com.clockweather.core.widget.WidgetSettings
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -97,16 +98,19 @@ class WidgetRendererTest {
         val song = com.clockweather.core.music.MusicNow("Yerushalayim shel zahav", "Shuli", nextTitle = "Hallelujah", playing = true)
         val radio = com.clockweather.core.music.MusicNow("Kan Gimel", radio = true, playing = true)
         for (hebrew in listOf(true, false)) {
-            val base = state(ClockStyle.FLIP, hebrew)
+            // A lean widget (clock only + music) so the banner has room: with every default section on, the planner rightly drops the banner first.
+            val full = state(ClockStyle.FLIP, hebrew)
+            val base = full.copy(settings = full.settings.copy(showWeather = false, showGregorianDate = false, showHebrewDate = false, showHolidays = false, showAlarm = false, showAgenda = false, showWorldClocks = false, showSunTimes = false, showSteps = false, showTimers = false))
             val quiet = WidgetRenderer.render(ctx, 660, 680, 2f, base)
-            val withSong = WidgetRenderer.render(ctx, 660, 680, 2f, base.copy(music = song))
-            val withRadio = WidgetRenderer.render(ctx, 660, 680, 2f, base.copy(music = radio))
-            val hidden = WidgetRenderer.render(ctx, 660, 680, 2f, base.copy(music = song, settings = base.settings.copy(showMusic = false)))
-            assertTrue("the banner adds a pill", opaquePixels(withSong) > opaquePixels(quiet))
-            assertTrue(opaquePixels(withRadio) > opaquePixels(quiet))
+            val withSong = WidgetRenderer.render(ctx, 660, 680, 2f, base.copy(music = song, settings = base.settings.copy(musicRowActive = true)))
+            val withRadio = WidgetRenderer.render(ctx, 660, 680, 2f, base.copy(music = radio, settings = base.settings.copy(musicRowActive = true)))
+            val hidden = WidgetRenderer.render(ctx, 660, 680, 2f, base.copy(music = song, settings = base.settings.copy(showMusic = false, musicRowActive = true)))
+            // The banner takes a bottom row and the clock above it scales down, so the opaque-pixel count can go either way: what must hold is that the picture changes.
+            assertFalse("the banner changes the widget", withSong.sameAs(quiet))
+            assertFalse("a radio banner changes the widget", withRadio.sameAs(quiet))
             assertEquals("the hide switch removes the banner", opaquePixels(quiet), opaquePixels(hidden))
             // A tiny widget keeps the clock and must not crash with music on.
-            assertTrue(opaquePixels(WidgetRenderer.render(ctx, 220, 140, 2f, base.copy(music = song))) > 0)
+            assertTrue(opaquePixels(WidgetRenderer.render(ctx, 220, 140, 2f, base.copy(music = song, settings = base.settings.copy(musicRowActive = true)))) > 0)
         }
     }
 }
