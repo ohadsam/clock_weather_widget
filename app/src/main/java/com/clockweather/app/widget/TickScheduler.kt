@@ -23,6 +23,7 @@ object TickScheduler {
         val exactOk = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || am.canScheduleExactAlarms()
         if (exactOk) am.setExactAndAllowWhileIdle(AlarmManager.RTC, at, pi)
         else am.setAndAllowWhileIdle(AlarmManager.RTC, at, pi)
+        com.clockweather.app.data.DiagLog.log(ctx, "armed next tick in ${(at - nowMs) / 1000.0}s exact=$exactOk")
     }
 
     fun cancel(ctx: Context) {

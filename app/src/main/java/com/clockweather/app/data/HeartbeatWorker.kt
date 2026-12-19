@@ -15,6 +15,7 @@ import java.util.concurrent.TimeUnit
  */
 class HeartbeatWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params) {
     override fun doWork(): Result {
+        DiagLog.log(applicationContext, "heartbeat last-minute-tick=${(System.currentTimeMillis() - TickState.last(applicationContext)) / 1000}s ago, ${DiagLog.state(applicationContext)}")
         if (ClockWidgetProvider.hasWidgets(applicationContext)) ClockWidgetProvider.repair(applicationContext, onlyIfStale = true)
         return Result.success()
     }

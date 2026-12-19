@@ -228,7 +228,7 @@
     <string name="whats_new_ok">הבנתי</string>
     <string name="sec_whats_new">מה חדש</string>
     <string name="sec_whats_new_sum">גרסה %1$s</string>
-    <string name="whats_new_body">0.24.5:\n• תוקן: לחיצה על האזעקה בווידג\'ט או על "פתח את אפליקציית השעון" פותחת עכשיו את SmartRing</string>
+    <string name="whats_new_body">0.25.0:\n• נוסף יומן אבחון: הגדרות ← מצב הווידג\'ט ← יומן אבחון, עם הצגה, העתקה ושיתוף, כדי להבין למה השעון לפעמים לא מתעדכן\n• תקלה בציור של ווידג\'ט אחד כבר לא עוצרת את האחרים</string>
     <string name="steps_unsupported">אין במכשיר הזה חיישן צעדים.</string>
     <string name="perm_steps">פעילות גופנית (צעדים)</string>
     <string name="perm_steps_why">לספירת הצעדים היום, מחיישן הצעדים של הטלפון. לא נשלח לשום מקום.</string>
@@ -256,6 +256,15 @@
     <string name="health_no_exact">אין הרשאת התראות מדויקות, השעון עלול לאחר (הגדרות > הרשאות).</string>
     <string name="health_last_tick">עדכון אחרון לפני %1$d שניות</string>
     <string name="health_hint">השעון מתעדכן בכל תחילת דקה, גם כשהאפליקציה סגורה. אם הוא נראה תקוע, תקן כאן.</string>
+    <string name="diag_title">יומן אבחון</string>
+    <string name="diag_hint">רושם מתי הווידג\'ט התעורר, באיזה איחור ומה היה מצב הטלפון. אין בו מיקומים, שמות או אירועים, והוא נשאר בטלפון עד שתעתיק או תשתף אותו.</string>
+    <string name="diag_show">הצג יומן</string>
+    <string name="diag_hide">הסתר יומן</string>
+    <string name="diag_copy">העתק</string>
+    <string name="diag_share">שתף</string>
+    <string name="diag_clear">נקה</string>
+    <string name="diag_copied">היומן הועתק</string>
+    <string name="diag_empty">(היומן ריק; הוא מתמלא עם כל פעימה של הווידג\'ט)</string>
     <string name="health_repair">תקן עכשיו</string>
     <string name="show_settings_button">כפתור הגדרות בווידג\'ט</string>
     <string name="weather_tap_app">לחיצה על מזג האוויר פותחת</string>

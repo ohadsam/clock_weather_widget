@@ -29,9 +29,10 @@ object ScreenWake {
                     val pending = goAsync()
                     thread(name = "clock-wake") {
                         try {
+                            com.clockweather.app.data.DiagLog.log(c, "wake ${i.action?.substringAfterLast('.')} last-minute-tick=${(System.currentTimeMillis() - com.clockweather.app.data.TickState.last(c)) / 1000}s ago")
                             if (i.action == android.app.AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED) ClockWidgetProvider.updateAll(c.applicationContext)
                             else ClockWidgetProvider.repair(c.applicationContext, onlyIfStale = true, staleMs = 65_000L)
-                        } finally { pending.finish() }
+                        } catch (t: Throwable) { com.clockweather.app.data.DiagLog.error(c, "wake", t) } finally { pending.finish() }
                     }
                 }
             }
@@ -39,7 +40,8 @@ object ScreenWake {
                 // system broadcasts: no export flag is needed below API 33, and RECEIVER_NOT_EXPORTED would block them on 33+
                 if (Build.VERSION.SDK_INT >= 33) app.registerReceiver(receiver, filter, Context.RECEIVER_EXPORTED) else app.registerReceiver(receiver, filter)
                 registered = true
-            }
+                com.clockweather.app.data.DiagLog.log(app, "screen-wake receiver registered")
+            }.onFailure { com.clockweather.app.data.DiagLog.error(app, "register wake receiver", it) }
         }
     }
 }

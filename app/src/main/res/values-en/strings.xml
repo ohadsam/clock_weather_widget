@@ -228,7 +228,7 @@
     <string name="whats_new_ok">Got it</string>
     <string name="sec_whats_new">What\'s new</string>
     <string name="sec_whats_new_sum">Version %1$s</string>
-    <string name="whats_new_body">0.24.5:\n• Fixed: tapping the alarm in the widget or "Open the alarm app" now opens SmartRing</string>
+    <string name="whats_new_body">0.25.0:\n• Added a diagnostic log: Settings, Widget status, Diagnostic log, with show, copy and share, to find out why the clock sometimes does not update\n• A failure drawing one widget no longer stops the others</string>
     <string name="steps_unsupported">This device has no step counter.</string>
     <string name="perm_steps">Physical activity (steps)</string>
     <string name="perm_steps_why">To count today\'s steps from the phone\'s step counter. Never sent anywhere.</string>
@@ -256,6 +256,15 @@
     <string name="health_no_exact">Exact alarms are not allowed, the clock may be late (Settings > Permissions).</string>
     <string name="health_last_tick">Last update %1$d seconds ago</string>
     <string name="health_hint">The clock updates at the start of every minute, even with the app closed. If it looks stuck, repair it here.</string>
+    <string name="diag_title">Diagnostic log</string>
+    <string name="diag_hint">Records when the widget woke, how late and the phone state. It holds no places, names or events and stays on the phone until you copy or share it.</string>
+    <string name="diag_show">Show log</string>
+    <string name="diag_hide">Hide log</string>
+    <string name="diag_copy">Copy</string>
+    <string name="diag_share">Share</string>
+    <string name="diag_clear">Clear</string>
+    <string name="diag_copied">Log copied</string>
+    <string name="diag_empty">(the log is empty; it fills with every widget tick)</string>
     <string name="health_repair">Repair now</string>
     <string name="show_settings_button">Settings button on the widget</string>
     <string name="weather_tap_app">Tapping the weather opens</string>

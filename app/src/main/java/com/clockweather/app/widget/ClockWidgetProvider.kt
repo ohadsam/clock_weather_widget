@@ -14,6 +14,7 @@ import com.clockweather.app.R
 import com.clockweather.app.data.HeartbeatWorker
 import com.clockweather.app.data.SettingsStore
 import com.clockweather.app.data.TickState
+import com.clockweather.app.data.DiagLog
 import com.clockweather.app.data.StepWorker
 import com.clockweather.app.data.WeatherRepository
 import com.clockweather.app.data.WeatherWorker
@@ -51,6 +52,7 @@ open class ClockWidgetProvider : AppWidgetProvider() {
 
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
         ScreenWake.ensure(context)
+        DiagLog.log(context, "onUpdate ${ids.size} widget(s) (launcher or system asked for a redraw)")
         pushAll(context, manager, ids, kind)
         TickScheduler.scheduleNext(context)
         HeartbeatWorker.schedule(context)
@@ -63,11 +65,21 @@ open class ClockWidgetProvider : AppWidgetProvider() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action == TickScheduler.ACTION_TICK) {
             val pending = goAsync()
-            thread(name = "clock-tick") { try { tick(context) } finally { pending.finish() } }
+            val t0 = System.currentTimeMillis()
+            thread(name = "clock-tick") {
+                try {
+                    DiagLog.log(context, "tick recv late=${(t0 % 60_000L) / 1000.0}s into minute, last-minute-tick=${(t0 - TickState.last(context)) / 1000}s ago, ${DiagLog.state(context)}")
+                    tick(context)
+                    DiagLog.log(context, "tick done in ${System.currentTimeMillis() - t0} ms")
+                } catch (t: Throwable) {
+                    DiagLog.error(context, "tick", t)
+                } finally { pending.finish() }
+            }
             return
         }
         // A new time zone (or a clock change) must be picked up by this long-lived process, or the widget would keep the old zone.
         if (intent.action == Intent.ACTION_TIMEZONE_CHANGED || intent.action == Intent.ACTION_TIME_CHANGED) java.util.TimeZone.setDefault(null)
+        if (intent.action in RESCHEDULE_ACTIONS) DiagLog.log(context, "recv ${intent.action?.substringAfterLast('.')}")
         super.onReceive(context, intent)
         if (intent.action in RESCHEDULE_ACTIONS) {
             TickScheduler.scheduleNext(context)
@@ -84,7 +96,8 @@ open class ClockWidgetProvider : AppWidgetProvider() {
         if (allIds(context).isEmpty()) return
         val now = Instant.now()
         val rotateSec = TickState.rotating(context)
-        if (com.clockweather.core.clock.TickMath.isRotationTick(now.toEpochMilli(), rotateSec, TickState.last(context))) { halfTick(context, manager, now, rotateSec); return }
+        if (com.clockweather.core.clock.TickMath.isRotationTick(now.toEpochMilli(), rotateSec, TickState.last(context))) { DiagLog.log(context, "rotation turn (period ${rotateSec}s)"); halfTick(context, manager, now, rotateSec); return }
+        DiagLog.log(context, "minute tick draws ${now.atZone(java.time.ZoneId.systemDefault()).toLocalTime().withSecond(0).withNano(0)}")
         TickState.mark(context)
         val settings = SettingsStore.load(context)
         val zone = java.time.ZoneId.systemDefault()
@@ -237,7 +250,9 @@ open class ClockWidgetProvider : AppWidgetProvider() {
         /** Re-arm the minute tick and redraw. With [onlyIfStale] the redraw happens only when the last tick is over 2 minutes old. */
         fun repair(context: Context, onlyIfStale: Boolean = false, staleMs: Long = 2 * 60_000L) {
             TickScheduler.scheduleNext(context)
-            if (onlyIfStale && System.currentTimeMillis() - TickState.last(context) < staleMs) return
+            val age = (System.currentTimeMillis() - TickState.last(context)) / 1000
+            if (onlyIfStale && age * 1000 < staleMs) { DiagLog.log(context, "repair skipped: last minute tick ${age}s ago is fresh"); return }
+            DiagLog.log(context, "repair redraws (last minute tick ${age}s ago, onlyIfStale=$onlyIfStale)")
             TickState.mark(context)
             updateAll(context)
         }
@@ -253,7 +268,7 @@ open class ClockWidgetProvider : AppWidgetProvider() {
             val density = context.resources.displayMetrics.density
             val global = SettingsStore.load(context)
             val shared by lazy { Snapshot.build(context, now, flipFrom, progress, kind, animMs, lidOpen, fade = fade, bannerNow = bannerNow) }
-            for (id in ids) {
+            for (id in ids) try {
                 // a widget the owner customised gets its own snapshot; all others share one
                 val st = if (global.perWidget.containsKey(id.toString())) Snapshot.build(context, now, flipFrom, progress, kind, animMs, lidOpen, widgetId = id, fade = fade, bannerNow = bannerNow) else shared
                 val (wDp, hDp) = sizeDp(manager.getAppWidgetOptions(id), context)
@@ -279,6 +294,9 @@ open class ClockWidgetProvider : AppWidgetProvider() {
                 rv.setOnClickPendingIntent(R.id.tap_desk, open(context, "desk", 910_000 + id))
                 wireMusic(context, rv, st, plan)
                 manager.updateAppWidget(id, rv)
+            } catch (t: Throwable) {
+                // one widget failing to draw must not stop the others, and the reason must be visible in Settings -> Widget status
+                DiagLog.error(context, "push widget $id ($kind)", t)
             }
         }
 

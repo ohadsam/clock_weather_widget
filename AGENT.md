@@ -1,5 +1,9 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.25.0 (2026-12-19, diagnostic log)
+- Done: `DiagLog` (file, ~200 KB ring), lines for tick received (lateness, screen / doze / power-saver), tick done (ms), armed next tick, rotation turn, wake receiver, heartbeat, repair, onUpdate, boot / replace actions, errors with stack head; per-widget try/catch in `pushAll`; panel with show / copy / share / clear in Widget status.
+- Not verifiable here: the cause of the stale minute (screenshot: 19:39 at 19:42). Next step when it recurs: owner copies the log (Settings -> Widget status -> Show log -> Copy) right after seeing it; look for a gap between `armed` and `tick recv`, a `doze=true` tick, an `ERROR` line, or no `wake` line at screen-on.
+
 ## Release check 0.24.5 (2026-12-18, open the alarm app)
 - Done: manifest `<queries>` for SmartRing / Google Clock / Samsung Clock and the SHOW_ALARMS intent; launch order owner intent -> chosen app -> SmartRing -> SHOW_ALARMS -> other clocks.
 - Not verifiable here: that SmartRing starts from the widget tap on the phone (root cause is a likely one: package visibility; the other possible one is that the alarm is not reported by Android, which 0.24.4 notes).

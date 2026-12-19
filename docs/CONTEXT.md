@@ -211,6 +211,7 @@ Widget-first native Android app. The home-screen widget is the product: a big, b
 | `app/src/main/java/com/clockweather/app/ui/WidgetTile.kt` | Dashboard card with the live widget preview and widget quick settings |
 | `app/src/main/java/com/clockweather/app/ui/WeatherParticles.kt` | Soft rain / snow drifting over the dashboard weather card (code-drawn, only while animation is on) |
 | `app/src/main/java/com/clockweather/app/data/TickState.kt` | When the minute tick last ran |
+| `app/src/main/java/com/clockweather/app/data/DiagLog.kt` | On-device diagnostic log (tick lateness, alarms armed, wake-ups, errors) shown in Settings -> Widget status |
 | `app/src/main/java/com/clockweather/app/widget/ScreenWake.kt` | Redraws the widget on screen-on / unlock after a stall and when the next alarm changes |
 | `app/src/main/java/com/clockweather/app/data/HeartbeatWorker.kt` | 15-minute safety net that re-arms the tick |
 | `app/src/main/java/com/clockweather/app/widget/WidgetTaps.kt` | What each widget tap zone opens (calendar, alarm, weather app, our screens) |

@@ -36,6 +36,7 @@ No analytics, no ads, no accounts, no crash reporting. The phone's own geocoder 
 | `forecast` | raw weather JSON per place + fetch time |
 | `timers` | stopwatches, countdowns (labels, sound / ringtone choices), saved presets, date countdowns |
 | `tick` | when the minute tick last ran and how late the last 30 ticks were (shown in Settings -> Widget status) |
+| `diag.log` (app-private file, newest ~200 KB) | diagnostic log of widget ticks, alarms armed, screen wake-ups and errors; no places, titles or names; shown in Settings -> Widget status, leaves the phone only if the owner copies or shares it, cleared by "Clear" |
 | `steps` | today's baseline and last reading of the step counter |
 | `airq` | last air-quality JSON of the active place (only when switched on) |
 | `wear_sync` | the last state sent to the watch (to send only changes) |
