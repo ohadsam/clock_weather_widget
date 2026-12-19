@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.26.0
+- CHANGE: the Shabbat / holiday / fast times row now shows both times for the whole period. Shabbat and holidays: candle lighting and the end (Shabbat ends / holiday ends / fast ends) appear on the day before the eve (Thursday), on the eve (Friday, also after sunset), and on Shabbat or the holiday itself until it ends. Fasts: start and end appear the day before (start "tomorrow") and on the fast day until it ends (Tisha B'Av and Yom Kippur keep their evening start). On the first day of a Yom Tov the evening line is "candles after nightfall" as before (`ShabbatTimes`, tests updated for the new rule).
+
 ## 0.25.0
 - NEW: diagnostic log (Settings -> Widget status -> Diagnostic log). Every tick records how late it ran and the phone state (screen, Doze, battery saver); also alarms armed, screen wake-ups, heartbeat, repairs and any error with its source line. Show it, copy it, share it or clear it; the header lists the device, Android version, exact-alarm and battery-restriction state. No personal data, and it stays on the phone unless you share it (`DiagLog`).
 - FIX: an exception while drawing one widget no longer aborts the others or silently kills the tick; it is caught per widget and written to the log.

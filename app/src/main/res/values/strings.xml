@@ -228,7 +228,7 @@
     <string name="whats_new_ok">הבנתי</string>
     <string name="sec_whats_new">מה חדש</string>
     <string name="sec_whats_new_sum">גרסה %1$s</string>
-    <string name="whats_new_body">0.25.0:\n• נוסף יומן אבחון: הגדרות ← מצב הווידג\'ט ← יומן אבחון, עם הצגה, העתקה ושיתוף, כדי להבין למה השעון לפעמים לא מתעדכן\n• תקלה בציור של ווידג\'ט אחד כבר לא עוצרת את האחרים</string>
+    <string name="whats_new_body">0.26.0:\n• זמני הדלקת נרות וצאת השבת / החג מוצגים יחד מיום חמישי ועד סוף השבת עצמה\n• זמני הצום מוצגים כבר ביום שלפני וגם ביום הצום</string>
     <string name="steps_unsupported">אין במכשיר הזה חיישן צעדים.</string>
     <string name="perm_steps">פעילות גופנית (צעדים)</string>
     <string name="perm_steps_why">לספירת הצעדים היום, מחיישן הצעדים של הטלפון. לא נשלח לשום מקום.</string>

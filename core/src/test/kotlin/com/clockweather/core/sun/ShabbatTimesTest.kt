@@ -21,22 +21,44 @@ class ShabbatTimesTest {
         assertTrue(lines(friday, he = false)[0].contains("Shabbat ends"))
     }
 
-    @Test fun candlesShowOnlyOnFridayNotEarlierInTheWeek() {
-        assertTrue(lines(friday.minusDays(1)).isEmpty())
+    @Test fun thursdayShowsTheShabbatTimesAheadButNotEarlierInTheWeek() {
+        val l = lines(friday.minusDays(1))
+        assertEquals(1, l.size); assertTrue(l[0].contains("🕯 הדלקת נרות 15:") && l[0].contains("✨ צאת השבת 17:"), l[0])
         assertTrue(lines(friday.minusDays(2)).isEmpty())
         assertTrue(lines(friday.minusDays(4)).isEmpty())
     }
 
-    @Test fun saturdayShowsOnlyTheEndUntilNightfall() {
+    @Test fun saturdayShowsEntryAndEndUntilNightfall() {
         val sat = friday.plusDays(1)
         val l = lines(sat)
-        assertEquals(1, l.size); assertTrue(l[0].startsWith("✨ צאת השבת"), l[0])
+        assertEquals(1, l.size); assertTrue(l[0].contains("🕯 הדלקת נרות 15:") && l[0].contains("✨ צאת השבת 17:"), l[0])
         assertTrue(lines(sat, LocalTime.of(22, 0)).isEmpty())
     }
 
-    @Test fun fridayNightAfterSunsetShowsTheEndOnly() {
+    @Test fun fridayNightAfterSunsetStillShowsBoth() {
         val l = lines(friday, LocalTime.of(19, 0))
-        assertEquals(1, l.size); assertTrue(l[0].startsWith("✨ צאת השבת"), l[0])
+        assertEquals(1, l.size); assertTrue(l[0].contains("🕯 הדלקת נרות") && l[0].contains("✨ צאת השבת"), l[0])
+    }
+
+    @Test fun anOrdinaryFastShowsItsTimesTheDayBeforeToo() {
+        val d = generateSequence(LocalDate.of(2026, 12, 1)) { it.plusDays(1) }.take(60).first { Holidays.on(it, true).any { h -> h.id == "asara_btevet" } }
+        val l = lines(d.minusDays(1)).first { it.startsWith("⏳") }
+        assertTrue(l.contains("תחילת הצום מחר 0") && l.contains("סיום הצום מחר 1"), l)
+        assertTrue(lines(d.minusDays(1), he = false).first { it.startsWith("⏳") }.contains("tomorrow"))
+        assertTrue(lines(d.minusDays(2)).none { it.startsWith("⏳") })
+    }
+
+    @Test fun everyRestDayShowsBothEntryAndEndInTheMorning() {
+        var d = LocalDate.of(2026, 9, 1); var checked = 0
+        while (d.isBefore(LocalDate.of(2028, 9, 1))) {
+            val off = d.dayOfWeek == DayOfWeek.SATURDAY || Holidays.on(d, true).any { it.dayOff && it.kind == com.clockweather.core.hebrew.HolidayKind.MAJOR }
+            if (off) {
+                val l = lines(d).joinToString(" | ")
+                assertTrue(l.contains("🕯") && l.contains("✨"), "$d ${d.dayOfWeek}: $l"); checked++
+            }
+            d = d.plusDays(1)
+        }
+        assertTrue(checked > 100, "checked $checked")
     }
 
     @Test fun anOrdinaryFastShowsDawnAndNightfall() {
@@ -73,7 +95,7 @@ class HolidayEveTimesTest {
     private val zone = ZoneId.of("Asia/Jerusalem")
     private fun lines(d: LocalDate, he: Boolean = true) = ShabbatTimes.lines(d, LocalTime.of(10, 0), 31.77, 35.21, zone, true, he, true)
 
-    @Test fun midweekHolidayEvesShowCandlesOnTheEveOnly() {
+    @Test fun midweekHolidayEvesAndTheDayBeforeShowCandles() {
         // eve of every major holiday that falls on a weekday (not Friday) must show candle lighting that day, and the day before must not
         var checked = 0
         var d = LocalDate.of(2026, 9, 1)
@@ -81,7 +103,8 @@ class HolidayEveTimesTest {
             if (d.dayOfWeek != java.time.DayOfWeek.FRIDAY && Zmanim.isCandleLightingDay(d)) {
                 val l = lines(d)
                 assertTrue(l.any { it.contains("הדלקת נרות") || it.contains("תחילת הצום") }, "$d ${d.dayOfWeek}: $l")
-                if (!Zmanim.isCandleLightingDay(d.minusDays(1))) assertTrue(lines(d.minusDays(1)).none { it.contains("הדלקת נרות") }, "$d day before shows candles")
+                // the day before the eve already shows the times ahead
+                assertTrue(lines(d.minusDays(1)).any { it.contains("הדלקת נרות") || it.contains("תחילת הצום") }, "$d day before shows no times")
                 checked++
             }
             d = d.plusDays(1)

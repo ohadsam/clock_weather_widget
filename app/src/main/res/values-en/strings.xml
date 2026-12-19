@@ -228,7 +228,7 @@
     <string name="whats_new_ok">Got it</string>
     <string name="sec_whats_new">What\'s new</string>
     <string name="sec_whats_new_sum">Version %1$s</string>
-    <string name="whats_new_body">0.25.0:\n• Added a diagnostic log: Settings, Widget status, Diagnostic log, with show, copy and share, to find out why the clock sometimes does not update\n• A failure drawing one widget no longer stops the others</string>
+    <string name="whats_new_body">0.26.0:\n• Candle lighting and Shabbat / holiday end are shown together from Thursday through Shabbat itself\n• Fast times appear the day before as well as on the fast day</string>
     <string name="steps_unsupported">This device has no step counter.</string>
     <string name="perm_steps">Physical activity (steps)</string>
     <string name="perm_steps_why">To count today\'s steps from the phone\'s step counter. Never sent anywhere.</string>

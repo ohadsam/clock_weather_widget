@@ -85,7 +85,7 @@ Scope: **W** = affects the home-screen widget, **D** = the in-app dashboard, **S
 | `showParkingRow` | `Boolean` | `true` | A widget row with the vehicles parked right now, from FindMyCar (needs its permission); tap opens FindMyCar. |
 | `parkingRowActive` | `Boolean` | `false` | DERIVED, never stored: the app sets it while FindMyCar reports an active parking, so the layout reserves the row. |
 | `timesRowActive` | `Boolean` | `false` | DERIVED, never stored by the user: the app sets it while Shabbat / fast times apply so the layout reserves the row. |
-| `showShabbatTimes` | `Boolean` | `true` | Widget row (and sun card): candle lighting and end of Shabbat / holiday from Wednesday, fast start and end. |
+| `showShabbatTimes` | `Boolean` | `true` | Widget row (and sun card): candle lighting and end of Shabbat / holiday together, from the day before the eve until it ends (Thursday, Friday and Shabbat itself); fast start and end from the day before and on the fast day. |
 | `timesPlaceIds` | `List<String>` | `emptyList()` | Saved places (max 3) whose times are shown; empty = the active place. |
 | `rainAlert` | `Boolean` | `false` | Notify when rain is about to start at the active place (opt-in; needs the notification permission). |
 | `quietHoursEnabled` | `Boolean` | `false` | Quiet hours: no animations and no alerts between these hours. |

@@ -1,5 +1,10 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.26.0 (2026-12-19, times window)
+- Done: `ShabbatTimes` shows entry + end from the day before the eve until the end, fasts from the day before; tests rewritten (Thursday, Saturday, Friday night, ordinary fast eve, every rest day in two years).
+- Process note: this session's container is new and could not download Gradle dependencies (Maven returned 429), so `:core:test` ran only on GitHub Actions for this change. The branch is the dev branch `claude/clock-weather-widget-n9su71` (CLAUDE.md no longer names `main`): main was not touched.
+- Not verifiable here: the longer line fitting the widget's times row on narrow widgets (it is the same single line, fitted by `fitText`, but with two parts always present it shrinks more).
+
 ## Release check 0.25.0 (2026-12-19, diagnostic log)
 - Done: `DiagLog` (file, ~200 KB ring), lines for tick received (lateness, screen / doze / power-saver), tick done (ms), armed next tick, rotation turn, wake receiver, heartbeat, repair, onUpdate, boot / replace actions, errors with stack head; per-widget try/catch in `pushAll`; panel with show / copy / share / clear in Widget status.
 - Not verifiable here: the cause of the stale minute (screenshot: 19:39 at 19:42). Next step when it recurs: owner copies the log (Settings -> Widget status -> Show log -> Copy) right after seeing it; look for a gap between `armed` and `tick recv`, a `doze=true` tick, an `ERROR` line, or no `wake` line at screen-on.
