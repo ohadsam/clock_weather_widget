@@ -12,11 +12,22 @@ import java.util.Locale
 /**
  * The times people look for around Shabbat, holidays and fasts, at one place, as ready-made lines. For Shabbat and holidays the entry (candle
  * lighting) and the end are both shown from the day before the eve (Thursday), through the eve (Friday), until the end on the day itself; for a fast
- * its start (dawn, 16.1 degrees; for Tisha B'Av the sunset before) and its end (nightfall) are shown the day before and on the fast day until it ends.
+ * its start (dawn = sunrise minus 72 min; for Tisha B'Av the sunset before) and its end (sunset plus 19 min) are shown the day before and on the fast day until it ends.
  * Pure: date, time and place are parameters; empty list when nothing applies.
  */
 object ShabbatTimes {
-    const val DAWN_DEGREES = 16.1
+    /** Fast start = dawn: a fixed 72 minutes before sunrise (the common Israeli calendar rule; owner-confirmed 2026-12-20: 05:24 in Petah Tikva). */
+    const val DAWN_MINUTES_BEFORE_SUNRISE = 72L
+    /** Fast end = a fixed number of minutes after sunset (owner-confirmed 2026-12-20: 16:58 in Petah Tikva, sunset 16:39). */
+    const val FAST_END_MINUTES_AFTER_SUNSET = 19L
+
+    /** Dawn that starts a fast on [d]; null in polar places. */
+    fun fastStart(d: LocalDate, lat: Double, lon: Double, zone: ZoneId): LocalTime? =
+        SunTimes.compute(d, lat, lon, zone)?.sunrise?.minusMinutes(DAWN_MINUTES_BEFORE_SUNRISE)
+
+    /** The minute a fast on [d] ends. */
+    fun fastEnd(d: LocalDate, lat: Double, lon: Double, zone: ZoneId): LocalTime? =
+        SunTimes.compute(d, lat, lon, zone)?.sunset?.plusMinutes(FAST_END_MINUTES_AFTER_SUNSET)
 
     fun lines(
         date: LocalDate, time: LocalTime, lat: Double, lon: Double, zone: ZoneId, inIsrael: Boolean, hebrew: Boolean, use24h: Boolean,
@@ -34,13 +45,13 @@ object ShabbatTimes {
         val fast = today.firstOrNull { it.kind == HolidayKind.FAST }
         val eveFast = tomorrow.firstOrNull { it.kind == HolidayKind.FAST }
         if (fast != null) {
-            val start = if (fast.id == "tisha_bav") SunTimes.compute(date.minusDays(1), lat, lon, zone)?.sunset else SunTimes.morningAtDepression(date, lat, lon, zone, DAWN_DEGREES)
-            val end = night(date)
+            val start = if (fast.id == "tisha_bav") SunTimes.compute(date.minusDays(1), lat, lon, zone)?.sunset else fastStart(date, lat, lon, zone)
+            val end = fastEnd(date, lat, lon, zone)
             if (start != null && end != null && time < end) out += "⏳ " + (if (hebrew) "תחילת הצום ${t(start)} · סיום הצום ${t(end)}" else "Fast starts ${t(start)} · ends ${t(end)}")
         } else if (eveFast != null) {
             val tisha = eveFast.id == "tisha_bav"
-            val start = if (tisha) SunTimes.compute(date, lat, lon, zone)?.sunset else SunTimes.morningAtDepression(date.plusDays(1), lat, lon, zone, DAWN_DEGREES)
-            val end = night(date.plusDays(1))
+            val start = if (tisha) SunTimes.compute(date, lat, lon, zone)?.sunset else fastStart(date.plusDays(1), lat, lon, zone)
+            val end = fastEnd(date.plusDays(1), lat, lon, zone)
             if (start != null && end != null) out += "⏳ " + (if (hebrew) "תחילת הצום ${if (tisha) "" else "מחר "}${t(start)} · סיום הצום מחר ${t(end)}" else "Fast starts ${if (tisha) "" else "tomorrow "}${t(start)} · ends tomorrow ${t(end)}")
         }
 

@@ -1,5 +1,9 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.27.1 (2026-12-20, fast times)
+- Done: probe against Hebcal (api-probe run) shows our NOAA maths equals Hebcal to the minute (e.g. Petah Tikva 2026-12-20 dawn 16.1 deg 05:18, sunrise 06:36, sunset 16:39, nightfall 8.5 deg 17:19). The owner's 05:24 = sunrise - 72 and 16:58 = sunset + 19, so fasts now use those (`ShabbatTimes.fastStart/fastEnd`); reference test added.
+- Not verifiable here: the sunset + 19 min end rule is fitted to ONE owner data point (16:58); if another fast date differs from the owner's calendar, ask for it and adjust `FAST_END_MINUTES_AFTER_SUNSET`. Sources vary (Hebcal tzeit 7.083 deg would give 17:12). Candle lighting minutes by place are conventions, not maths.
+
 ## Release check 0.27.0 (2026-12-20, day browser)
 - Done: times on the Date card; day browser (step, pick date, events of the day, notable days ahead); core tests for describe / upcoming / shift.
 - Not verifiable here: the Material date picker dialog and the layout of the browser on the phone (`:app` compiles only in CI); RTL order of the four step buttons (first = "previous week" at the start edge); calendar events need the calendar permission and the selected calendars.
@@ -86,7 +90,7 @@
 
 ## Release check 0.13.x (2026-12-09)
 - Done: Shabbat/fast times for several places (`ShabbatTimes`, `timesPlaceIds`), Wear tile with times/alarm/parking, round 9 art, themes, hourly row, steps ring. Review found and fixed: no times row on Friday night.
-- Computation is approximate (sunset minus 18 min, nightfall 8.5 degrees, dawn 16.1 degrees): compare with a trusted calendar before the owner relies on it; Jerusalem's own custom (40 min) is not set.
+- Computation is approximate (sunset minus 18 min, nightfall 8.5 degrees, fasts: sunrise-72 / sunset+19): compare with a trusted calendar before the owner relies on it; Jerusalem's own custom (40 min) is not set.
 - Needs a phone/watch: row layout, per-place zones, Wear tile rendering and Data Layer delivery.
 
 ## Release check 0.9.0/0.9.1 (2026-12-09, by reading + CI green)

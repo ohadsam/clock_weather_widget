@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.27.1
+- FIX: fast times now follow the Israeli calendar convention the owner expects: the fast starts at dawn = sunrise minus 72 minutes (was the sun 16.1 degrees below the horizon, 6 minutes earlier in Petah Tikva) and ends 19 minutes after sunset (was nightfall at 8.5 degrees, 21 minutes later). Petah Tikva on 2026-12-20 now shows 05:24 / 16:58, as in the owner's calendar. Shabbat / holiday end stays at nightfall 8.5 degrees; candle lighting unchanged.
+- VALIDATION: new `ZmanimReferenceTest` compares our offline sunrise, sunset, dawn (16.1 degrees) and nightfall (8.5 degrees) with Hebcal's zmanim API for 7 places (Petah Tikva, Jerusalem, Eilat, Haifa, New York, London, Sydney) on solstice / equinox / winter dates: all within 2 minutes (most exact). The maths was right; only the fast convention differed.
+
 ## 0.27.0
 - NEW: the "Date and holidays" card in the app shows candle lighting, end of Shabbat / holiday and fast times (same lines as the widget row).
 - NEW: day browser. Tapping that card opens a browser: previous / next day and week, "Today", and a date picker; for the chosen day it shows the dates, holidays, weekly portion, Omer, Shabbat / holiday / fast times, sunrise / sunset / nightfall and calendar events, and below it "From here on": the next 20 notable days, each tappable. Pure logic in `DayBrowser` (tested); the screen is `DayBrowserPane`. Replaces the old fixed "upcoming holidays" list.

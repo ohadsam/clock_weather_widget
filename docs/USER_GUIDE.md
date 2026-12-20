@@ -39,6 +39,9 @@ The widget shows candle lighting and when Shabbat or the holiday ends together, 
 ## Browsing days
 The "Date and holidays" card on Home now also shows the candle-lighting, end-of-Shabbat and fast times. Tap it to browse: previous / next day, previous / next week, "Today", or "Pick a date". For the chosen day you see the Gregorian and Hebrew date, holidays, weekly portion, Omer, the Shabbat / holiday / fast times, sunrise, sunset and nightfall, and your calendar events; below, "From here on" lists the next notable days (holidays, fasts, Shabbat times). Tap one to jump to it. Times use the active place (Settings -> Places).
 
+## Fast times
+A fast starts 72 minutes before sunrise and ends 19 minutes after sunset (the common Israeli calendar rule); Shabbat and holiday end at nightfall (sun 8.5 degrees below the horizon). Compare with your own calendar once and tell us if it differs.
+
 ## Nightfall and candle lighting
 The line under the weather shows sunrise, sunset and nightfall; on a Friday or the eve of a holiday it also shows candle lighting (20 minutes before sunset in Israeli cities, 40 in Jerusalem, 18 abroad). Switch it off in Settings.
 

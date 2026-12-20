@@ -110,6 +110,7 @@ Widget-first native Android app. The home-screen widget is the product: a big, b
 | `core/src/main/kotlin/com/clockweather/core/sun/ShabbatTimes.kt` | Candle lighting, end of Shabbat / holiday, fast start and end for a place |
 | `core/src/test/kotlin/com/clockweather/core/weather/TodayRemainingTest.kt` | Tests of "only the hours still ahead today" |
 | `core/src/test/kotlin/com/clockweather/core/sun/ShabbatTimesTest.kt` | Tests of those times |
+| `core/src/test/kotlin/com/clockweather/core/sun/ZmanimReferenceTest.kt` | Our sun / dawn / nightfall vs Hebcal reference values; the owner's fast times |
 | `core/src/main/kotlin/com/clockweather/core/hebrew/JewishEvents.kt` | The next Jewish special days (Rosh Chodesh, fasts, holidays) with "in N days" text |
 | `core/src/test/kotlin/com/clockweather/core/hebrew/JewishEventsTest.kt` | Tests of that list |
 | `core/src/main/kotlin/com/clockweather/core/sun/GoldenHour.kt` | Golden and blue hour windows from sunrise/sunset |
