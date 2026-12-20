@@ -32,3 +32,28 @@ jobs:
         run: |
           curl -sS --fail "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=32.089&longitude=34.886&current=european_aqi,pm10,pm2_5,uv_index&hourly=european_aqi,uv_index,birch_pollen,grass_pollen,olive_pollen&timezone=auto&forecast_days=2" -o aq.json
           python3 -c "import json;d=json.load(open('aq.json'));print('current',d.get('current'));print('hourly keys',sorted(d.get('hourly',{}).keys()));print('olive[0:30]',d['hourly'].get('olive_pollen',[])[:30])"
+      - name: Hebcal zmanim reference (to validate our sun and zmanim maths)
+        run: |
+          # place|lat|lon|tz|dates
+          python3 - <<'PY'
+          import json, urllib.request
+          cases = [
+            ("Petah Tikva", 32.0840, 34.8878, "Asia/Jerusalem", ["2026-12-20", "2026-06-21", "2027-03-20", "2027-09-23"]),
+            ("Jerusalem", 31.7683, 35.2137, "Asia/Jerusalem", ["2026-12-20", "2026-06-21", "2027-03-20"]),
+            ("Eilat", 29.5577, 34.9519, "Asia/Jerusalem", ["2026-12-20", "2026-06-21"]),
+            ("Haifa", 32.7940, 34.9896, "Asia/Jerusalem", ["2026-12-20", "2026-06-21"]),
+            ("New York", 40.7128, -74.0060, "America/New_York", ["2026-12-20", "2026-06-21"]),
+            ("London", 51.5072, -0.1276, "Europe/London", ["2026-12-20", "2026-06-21"]),
+            ("Sydney", -33.8688, 151.2093, "Australia/Sydney", ["2026-12-20", "2026-06-21"]),
+          ]
+          keys = ["alotHaShachar", "sunrise", "sunset", "tzeit7083deg", "tzeit85deg", "tzeit72min"]
+          for name, lat, lon, tz, dates in cases:
+              for d in dates:
+                  url = f"https://www.hebcal.com/zmanim?cfg=json&latitude={lat}&longitude={lon}&tzid={tz}&date={d}"
+                  try:
+                      j = json.load(urllib.request.urlopen(url, timeout=30))
+                      tm = j.get("times", {})
+                      print("ZMANIM", name, d, {k: (tm.get(k) or "")[11:19] for k in keys})
+                  except Exception as e:
+                      print("ZMANIM", name, d, "ERROR", e)
+          PY
