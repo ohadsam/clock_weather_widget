@@ -125,6 +125,11 @@ internal fun DateTile(st: RenderState, index: Int, animate: Boolean, onOpen: () 
         com.clockweather.core.hebrew.Omer.day(hd)?.let { Text(com.clockweather.core.hebrew.Omer.text(it, st.hebrew), style = MaterialTheme.typography.bodyMedium) }
         com.clockweather.core.hebrew.WeeklyPortion.label(local.toLocalDate(), s.inIsrael)?.takeIf { st.hebrew }?.let { Text("פרשת השבוע: $it", style = MaterialTheme.typography.bodyMedium) }
         if (holidays.isNotEmpty()) Text("✡ " + holidays.joinToString(" · ") { it.name(st.hebrew) }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.secondary)
+        // candle lighting, end of Shabbat / holiday, fast times: the same lines as the widget row, kept up to date by the minute
+        val ctx = LocalContext.current
+        val times = remember(st.now.epochSecond / 60, s.timesPlaceIds, s.activePlaceId, s.inIsrael, s.use24h) { com.clockweather.app.data.TimesPlaces.lines(ctx, s, st.now, st.hebrew) }
+        times.forEach { Text(it, style = MaterialTheme.typography.bodyMedium) }
+        Text(stringResource(R.string.day_browse_hint), style = MaterialTheme.typography.bodySmall)
     }
 }
 

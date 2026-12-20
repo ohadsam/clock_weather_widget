@@ -1,5 +1,9 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.27.0 (2026-12-20, day browser)
+- Done: times on the Date card; day browser (step, pick date, events of the day, notable days ahead); core tests for describe / upcoming / shift.
+- Not verifiable here: the Material date picker dialog and the layout of the browser on the phone (`:app` compiles only in CI); RTL order of the four step buttons (first = "previous week" at the start edge); calendar events need the calendar permission and the selected calendars.
+
 ## Release check 0.26.0 (2026-12-19, times window)
 - Done: `ShabbatTimes` shows entry + end from the day before the eve until the end, fasts from the day before; tests rewritten (Thursday, Saturday, Friday night, ordinary fast eve, every rest day in two years).
 - Process note: this session's container is new and could not download Gradle dependencies (Maven returned 429), so `:core:test` ran only on GitHub Actions for this change. The branch is the dev branch `claude/clock-weather-widget-n9su71` (CLAUDE.md no longer names `main`): main was not touched.

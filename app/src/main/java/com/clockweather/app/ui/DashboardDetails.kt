@@ -47,12 +47,8 @@ fun DashDetailScreen(tile: DashTile, settings: WidgetSettings, onBack: () -> Uni
             val today = st.now.atZone(st.zone).toLocalDate()
             when (tile) {
                 DashTile.DATE -> {
-                    val hd = HebrewDateFormat.hebrewDateAt(today, st.now.atZone(st.zone).toLocalTime(), st.forecast?.today(st.now)?.sunset?.toLocalTime(), settings.rollHebrewAtSunset)
-                    Text(HebrewDateFormat.full(hd, hebrew), style = MaterialTheme.typography.headlineSmall)
-                    Text(stringResource(R.string.next_holidays), style = MaterialTheme.typography.titleMedium)
-                    val fmt = DateTimeFormatter.ofPattern(if (hebrew) "EEEE, d בMMMM" else "EEEE, d MMMM", loc)
-                    val upcoming = (0..90).flatMap { d -> val day = today.plusDays(d.toLong()); Holidays.on(day, settings.inIsrael).filter { it.kind != com.clockweather.core.hebrew.HolidayKind.SHABBAT }.take(1).map { day to it } }.take(12)
-                    upcoming.forEach { (day, h) -> Text("${day.format(fmt)} · ${h.name(hebrew)}", style = MaterialTheme.typography.bodyLarge) }
+                    // the day browser replaces the old fixed list: any day, its times, and the notable days after it
+                    DayBrowserPane(st, settings)
                     OutlinedButton(onClick = { SourceApps.openCalendar(ctx) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.open_calendar)) }
                 }
                 DashTile.AGENDA -> {

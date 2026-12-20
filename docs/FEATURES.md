@@ -37,7 +37,7 @@ Rotating banners (events, parked vehicles): every 10-60 s as chosen (default 30)
 | `widget` | live widget preview (same renderer), size/wallpaper switches, style, presets, "add widget" | `WidgetTile` | - |
 | `today` | **Today and next**: one list of the day's holiday / weekly portion / Omer, weather, alarm, next calendar events, running timers, close special events and the evening's candle-lighting or sunset time (`TodaySummary`, max 9 rows; leads the dashboard with the widget) | `TodayTile` | `TimerItemsTest.todaySummary...` |
 | `jewish` | next Jewish special days (Rosh Chodesh, fasts, holidays) with days to go | `JewishTile` | - |
-| `date` | Gregorian + Hebrew date, holiday | `DateTile` | `DashDetailScreen(DATE)`: upcoming holidays |
+| `date` | Gregorian + Hebrew date, holiday, Omer, weekly portion, and the Shabbat / holiday / fast times (candle lighting, end of Shabbat, fast start and end) | `DateTile`, `TimesPlaces` | `DashDetailScreen(DATE)` = the day browser (`DayBrowserPane`, `DayBrowser`): step by day / week or pick a date; shows that day's dates, holidays, portion, Omer, times, sun times and calendar events, then the notable days after it |
 | `weather` | animated icon, now, max/min, rain chance | `WeatherTile` | `WeatherScreen` (pager over places, animated hourly charts: temperature / rain / humidity / UV / wind; feels-like with a comfort word; UV words; rain-radar link) |
 | `places` | every saved place at a glance (when 2+) | `PlacesOverview` | `WeatherScreen` at that place |
 | `alarm` | next alarm | `AlarmTile` | `DashDetailScreen(ALARM)` + open the alarm app |

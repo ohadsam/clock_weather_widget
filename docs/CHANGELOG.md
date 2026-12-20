@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.27.0
+- NEW: the "Date and holidays" card in the app shows candle lighting, end of Shabbat / holiday and fast times (same lines as the widget row).
+- NEW: day browser. Tapping that card opens a browser: previous / next day and week, "Today", and a date picker; for the chosen day it shows the dates, holidays, weekly portion, Omer, Shabbat / holiday / fast times, sunrise / sunset / nightfall and calendar events, and below it "From here on": the next 20 notable days, each tappable. Pure logic in `DayBrowser` (tested); the screen is `DayBrowserPane`. Replaces the old fixed "upcoming holidays" list.
+
 ## 0.26.0
 - CHANGE: the Shabbat / holiday / fast times row now shows both times for the whole period. Shabbat and holidays: candle lighting and the end (Shabbat ends / holiday ends / fast ends) appear on the day before the eve (Thursday), on the eve (Friday, also after sunset), and on Shabbat or the holiday itself until it ends. Fasts: start and end appear the day before (start "tomorrow") and on the fast day until it ends (Tisha B'Av and Yom Kippur keep their evening start). On the first day of a Yom Tov the evening line is "candles after nightfall" as before (`ShabbatTimes`, tests updated for the new rule).
 
