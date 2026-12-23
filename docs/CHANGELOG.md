@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.27.2
+- FIX: the widget preview in the app (Home card and the Settings preview) showed the time it was last seen for a few seconds after the app was opened, then jumped to the right time. The preview now refreshes the moment the app returns to the foreground, exactly at every full minute, and at least every 15 s (`rememberLiveTick`), so the first frame already shows the correct time.
+
 ## 0.27.1
 - FIX: fast times now follow the Israeli calendar convention the owner expects: the fast starts at dawn = sunrise minus 72 minutes (was the sun 16.1 degrees below the horizon, 6 minutes earlier in Petah Tikva) and ends 19 minutes after sunset (was nightfall at 8.5 degrees, 21 minutes later). Petah Tikva on 2026-12-20 now shows 05:24 / 16:58, as in the owner's calendar. Shabbat / holiday end stays at nightfall 8.5 degrees; candle lighting unchanged.
 - VALIDATION: new `ZmanimReferenceTest` compares our offline sunrise, sunset, dawn (16.1 degrees) and nightfall (8.5 degrees) with Hebcal's zmanim API for 7 places (Petah Tikva, Jerusalem, Eilat, Haifa, New York, London, Sydney) on solstice / equinox / winter dates: all within 2 minutes (most exact). The maths was right; only the fast convention differed.

@@ -54,9 +54,10 @@ fun HomeScreen(
 ) {
     val ctx = LocalContext.current
     WhatsNewOnce()
-    var tick by remember { mutableLongStateOf(System.currentTimeMillis()) }
-    LaunchedEffect(Unit) { while (true) { delay(15_000); tick = System.currentTimeMillis() } }
-    val parkingPermission = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { tick = System.currentTimeMillis() }
+    val liveTick = rememberLiveTick()
+    var permissionTick by remember { mutableLongStateOf(0L) }
+    val tick = maxOf(liveTick, permissionTick)
+    val parkingPermission = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { permissionTick = System.currentTimeMillis() }
     val st = remember(settings, tick) { Snapshot.build(ctx, forDashboard = true) }
     val animate = !settings.calmAnimations
     val chosen = Dashboard.visibleTiles(settings.dashboardOrder, settings.dashboardHidden)

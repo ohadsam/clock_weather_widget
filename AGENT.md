@@ -1,5 +1,9 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.27.2 (2026-12-23, fresh preview on open)
+- Done: stale preview cause = the in-app tick state survived while the app was in the background and only changed at the next 15 s timer; `rememberLiveTick` bumps it on ON_RESUME and at minute boundaries.
+- Not verifiable here: that the first frame after resume is already correct on the phone (the lifecycle callback runs before the first draw by design, but only the phone proves it). Home-screen widget itself is unchanged.
+
 ## Release check 0.27.1 (2026-12-20, fast times)
 - Done: probe against Hebcal (api-probe run) shows our NOAA maths equals Hebcal to the minute (e.g. Petah Tikva 2026-12-20 dawn 16.1 deg 05:18, sunrise 06:36, sunset 16:39, nightfall 8.5 deg 17:19). The owner's 05:24 = sunrise - 72 and 16:58 = sunset + 19, so fasts now use those (`ShabbatTimes.fastStart/fastEnd`); reference test added.
 - Not verifiable here: the sunset + 19 min end rule is fitted to ONE owner data point (16:58); if another fast date differs from the owner's calendar, ask for it and adjust `FAST_END_MINUTES_AFTER_SUNSET`. Sources vary (Hebcal tzeit 7.083 deg would give 17:12). Candle lighting minutes by place are conventions, not maths.

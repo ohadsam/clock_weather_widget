@@ -228,7 +228,7 @@
     <string name="whats_new_ok">Got it</string>
     <string name="sec_whats_new">What\'s new</string>
     <string name="sec_whats_new_sum">Version %1$s</string>
-    <string name="whats_new_body">0.27.1:\n• Fast times fixed: a fast starts 72 minutes before sunrise and ends 19 minutes after sunset, as in the common calendar (Petah Tikva: 5:24 – 16:58)\n• Sunrise, sunset, dawn and nightfall maths checked against Hebcal for several cities – they match</string>
+    <string name="whats_new_body">0.27.2:\n• Fix: the widget preview in the app shows the exact time as soon as you open it, instead of briefly showing the old time</string>
     <string name="steps_unsupported">This device has no step counter.</string>
     <string name="perm_steps">Physical activity (steps)</string>
     <string name="perm_steps_why">To count today\'s steps from the phone\'s step counter. Never sent anywhere.</string>

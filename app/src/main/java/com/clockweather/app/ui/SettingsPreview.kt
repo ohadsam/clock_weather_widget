@@ -47,8 +47,7 @@ fun SettingsPreview(settings: WidgetSettings) {
     val density = LocalDensity.current.density
     var open by remember { mutableStateOf(true) }
     var dark by remember { mutableStateOf(true) }
-    var tick by remember { mutableLongStateOf(0L) }
-    LaunchedEffect(Unit) { while (true) { delay(30_000); tick++ } }
+    val tick = rememberLiveTick(30_000L)
     val wDp = 300; val hDp = 150
     Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {

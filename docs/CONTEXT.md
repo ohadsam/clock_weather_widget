@@ -46,6 +46,7 @@ Widget-first native Android app. The home-screen widget is the product: a big, b
 | `app/src/main/java/com/clockweather/app/data/AppInstaller.kt` | Download + verify + install of the owner's other apps (PresentSimple, SoundLikeIt, FindMyCar) |
 | `app/src/main/java/com/clockweather/app/data/UpdateCheckWorker.kt` | Daily "is there a newer ClockWise" check |
 | `app/src/main/java/com/clockweather/app/ui/OurAppsSection.kt` | Settings section "Our apps": status, download/install, open |
+| `app/src/main/java/com/clockweather/app/ui/LiveTick.kt` | `rememberLiveTick`: a "now" that refreshes on resume, at each full minute and every few seconds, so in-app previews never show a stale time |
 | `app/src/main/java/com/clockweather/app/ui/SettingsPreview.kt` | Live widget preview pinned at the top of Settings |
 | `app/src/androidTest/java/com/clockweather/app/ScreenshotJourneyTest.kt` | Emulator test: walks the main screens and saves screenshots |
 | `app/src/androidTest/java/com/clockweather/app/HomeScreenTest.kt` | Emulator smoke test |
