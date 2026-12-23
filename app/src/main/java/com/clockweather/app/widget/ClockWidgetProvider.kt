@@ -98,6 +98,10 @@ open class ClockWidgetProvider : AppWidgetProvider() {
         val rotateSec = TickState.rotating(context)
         if (com.clockweather.core.clock.TickMath.isRotationTick(now.toEpochMilli(), rotateSec, TickState.last(context))) { DiagLog.log(context, "rotation turn (period ${rotateSec}s)"); halfTick(context, manager, now, rotateSec); return }
         DiagLog.log(context, "minute tick draws ${now.atZone(java.time.ZoneId.systemDefault()).toLocalTime().withSecond(0).withNano(0)}")
+        // the flip / fade / loop animations only make sense when the widget was showing the previous minute; after missed ticks (screen off, Doze) or a second tick in the
+        // same minute the right time is pushed at once, plain, so waking the phone never shows the old time for the length of an animation
+        val nowMs = now.toEpochMilli()
+        val showedPreviousMinute = TickState.last(context) / 60_000L == nowMs / 60_000L - 1
         TickState.mark(context)
         val settings = SettingsStore.load(context)
         val zone = java.time.ZoneId.systemDefault()
@@ -116,13 +120,14 @@ open class ClockWidgetProvider : AppWidgetProvider() {
         val calm = settings.calmAnimations || shabbat || night || reduceMotion || com.clockweather.core.widget.QuietHours.isQuiet(settings.quietHoursEnabled, settings.quietFromHour, settings.quietToHour, now.atZone(zone).toLocalTime())
         val before = now.minusSeconds(60).atZone(zone)
         val from = WorldClock.digits(before.hour, before.minute, settings.use24h)
-        val flipKinds = if (screenOn && !calm) kindsWithStyle(context, manager, settings, ClockStyle.FLIP) else emptySet()
+        val animate = screenOn && !calm && showedPreviousMinute
+        val flipKinds = if (animate) kindsWithStyle(context, manager, settings, ClockStyle.FLIP) else emptySet()
         // banners with several items (events, parked vehicles) take turns every 30 s: the minute tick is one of those turns and fades like the half-minute one
         val rotating = bannersRotate(context, now)
         val period = com.clockweather.core.widget.Rotation.valid(settings.agendaRotateSeconds)
         // a period of 60 s needs no wake-up between minute ticks; shorter ones do
         TickState.setRotating(context, if (rotating && period < 60) period else 0)
-        val rotKinds = if (rotating && screenOn && !calm) ROTATING_KINDS else emptySet()
+        val rotKinds = if (rotating && animate) ROTATING_KINDS else emptySet()
         val old = now.minusSeconds(period.toLong())
         for ((k, ids) in idsByKind(context, manager)) if (k !in flipKinds && k !in rotKinds) pushAll(context, manager, ids, k, now)
         if (flipKinds.isNotEmpty()) {
@@ -138,8 +143,8 @@ open class ClockWidgetProvider : AppWidgetProvider() {
             }
         }
         playBannerFade(context, manager, rotKinds - flipKinds, now, period)
-        playLidOpening(context, manager, settings, screenOn && !calm, now)
-        playWeatherLoop(context, manager, settings, screenOn && !calm, now)
+        playLidOpening(context, manager, settings, animate, now)
+        playWeatherLoop(context, manager, settings, animate, now)
     }
 
     /** The mid-minute tick: only the rotating banners change (the clock minute did not), fading from one item to the next. */

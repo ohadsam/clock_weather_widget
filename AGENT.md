@@ -1,5 +1,9 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.27.3 (2026-12-23, instant redraw after sleep)
+- Done: diagnostic log analysed (Xiaomi, Android 17, batteryUnrestricted=false): ticks are skipped while the screen is off in Doze (gaps up to 30 min, heartbeat repairs), and each wake-up tick took 4 s because of the flip burst. Animations are now gated on `showedPreviousMinute` (`TickState.last` minute == now minute - 1).
+- Not verifiable here: the phone. Expect: waking after a long sleep shows the right time at once; the flip still plays on ordinary minute changes while the screen is on. Missed ticks in Doze themselves cannot be fixed by the app; owner can set battery to "No restrictions".
+
 ## Release check 0.27.2 (2026-12-23, fresh preview on open)
 - Done: stale preview cause = the in-app tick state survived while the app was in the background and only changed at the next 15 s timer; `rememberLiveTick` bumps it on ON_RESUME and at minute boundaries.
 - Not verifiable here: that the first frame after resume is already correct on the phone (the lifecycle callback runs before the first draw by design, but only the phone proves it). Home-screen widget itself is unchanged.

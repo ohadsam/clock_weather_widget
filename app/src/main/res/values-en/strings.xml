@@ -228,7 +228,7 @@
     <string name="whats_new_ok">Got it</string>
     <string name="sec_whats_new">What\'s new</string>
     <string name="sec_whats_new_sum">Version %1$s</string>
-    <string name="whats_new_body">0.27.2:\n• Fix: the widget preview in the app shows the exact time as soon as you open it, instead of briefly showing the old time</string>
+    <string name="whats_new_body">0.27.3:\n• Fix: after the phone slept, the widget shows the right time at once instead of waiting for the animation (about 4 s) to finish\n• Tip: set the app battery usage to \"Unrestricted\" so the clock updates on time while the screen is off</string>
     <string name="steps_unsupported">This device has no step counter.</string>
     <string name="perm_steps">Physical activity (steps)</string>
     <string name="perm_steps_why">To count today\'s steps from the phone\'s step counter. Never sent anywhere.</string>

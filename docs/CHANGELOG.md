@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.27.3
+- FIX: after the phone slept (screen off / Doze delays the minute alarms) the widget showed the old time until the 4-second flip animation finished. From the diagnostic log: every wake-up redraw ran the full flip burst (about 4 s), and a second tick in the same minute ran it again. Now the animations (flip, banner fade, pocket-watch lid, weather loop) play only when the widget was showing the previous minute; otherwise the correct time is pushed at once, plain.
+- NOTE: while the screen is off, Android may delay the minute alarms (Doze, Xiaomi battery rules; the log header shows `batteryUnrestricted=false`). Nothing is visible then, and the first draw at screen-on is now immediate. Setting the app to "No restrictions" in battery settings keeps the ticks on time.
+
 ## 0.27.2
 - FIX: the widget preview in the app (Home card and the Settings preview) showed the time it was last seen for a few seconds after the app was opened, then jumped to the right time. The preview now refreshes the moment the app returns to the foreground, exactly at every full minute, and at least every 15 s (`rememberLiveTick`), so the first frame already shows the correct time.
 
