@@ -46,8 +46,13 @@ object DiagLog {
         val exact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || am?.canScheduleExactAlarms() == true
         val version = runCatching { Updater.installedName(ctx) }.getOrDefault("?")
         return "ClockWise $version | ${Build.MANUFACTURER} ${Build.MODEL} | Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) | " +
-            "exactAlarms=$exact | batteryUnrestricted=${pm?.isIgnoringBatteryOptimizations(ctx.packageName)} | powerSave=${pm?.isPowerSaveMode} | doze=${pm?.isDeviceIdleMode} | tz=${ZoneId.systemDefault()}"
+            "exactAlarms=$exact | batteryUnrestricted=${pm?.isIgnoringBatteryOptimizations(ctx.packageName)} | powerSave=${pm?.isPowerSaveMode} | doze=${pm?.isDeviceIdleMode} | tz=${ZoneId.systemDefault()} | standbyBucket=${bucket(ctx)} | alarmType=RTC (does not wake a sleeping phone; screen-on redraws instead)"
     }
+
+    private fun bucket(ctx: Context): String = runCatching {
+        val b = (ctx.getSystemService(Context.USAGE_STATS_SERVICE) as android.app.usage.UsageStatsManager).appStandbyBucket
+        when (b) { 5 -> "EXEMPTED"; 10 -> "ACTIVE"; 20 -> "WORKING_SET"; 30 -> "FREQUENT"; 40 -> "RARE"; 45 -> "RESTRICTED"; 50 -> "NEVER"; else -> b.toString() }
+    }.getOrDefault("?")
 
     /** Short state for tick lines: screen, doze, power saver. */
     fun state(ctx: Context): String {

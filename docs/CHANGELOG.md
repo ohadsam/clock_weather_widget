@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.27.4
+- FIX: the widget could show the previous minute for up to ~20 s when the screen was turned on. From the diagnostic log: the minute alarm is `RTC` (it does not wake a sleeping phone, on purpose) and fires 7-20 s late while the screen is off; the screen-on redraw was skipped because "the last draw was under 65 s ago", although that draw was the previous minute. The screen-on / unlock redraw now compares MINUTES (does the widget show this minute?) and draws at once, plain; the late tick that follows no longer animates.
+- FIX: global search now finds buttons, hints and headings, not only switches and sliders: "Diagnostic log" (and copy / share / clear), "Repair now", open alarm app, night / desk try buttons, calendar permission, "use my location", guide and more (`SearchIndex.LABELS`, new hygiene test).
+- LOG: the diagnostic header now shows the app standby bucket and the alarm type; the screen-on repair logs which minute the widget showed and how long the redraw took.
+
 ## 0.27.3
 - FIX: after the phone slept (screen off / Doze delays the minute alarms) the widget showed the old time until the 4-second flip animation finished. From the diagnostic log: every wake-up redraw ran the full flip burst (about 4 s), and a second tick in the same minute ran it again. Now the animations (flip, banner fade, pocket-watch lid, weather loop) play only when the widget was showing the previous minute; otherwise the correct time is pushed at once, plain.
 - NOTE: while the screen is off, Android may delay the minute alarms (Doze, Xiaomi battery rules; the log header shows `batteryUnrestricted=false`). Nothing is visible then, and the first draw at screen-on is now immediate. Setting the app to "No restrictions" in battery settings keeps the ticks on time.

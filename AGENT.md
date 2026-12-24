@@ -1,5 +1,9 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.27.4 (2026-12-24, wake redraw by minute, search)
+- Done: log analysis (Xiaomi): screen-off ticks are 7-20 s late (RTC alarm, drift +0.25 s/min) and a wake in that window showed the old minute; `repair(wrongMinuteOnly)` fixes it; search labels extended; extra log lines.
+- Not verifiable here: the phone. If a stale minute still appears right after waking, the new log lines `repair redraws at once: widget shows minute -N` / `repair drew in N ms` tell whether the wake broadcast came late (Xiaomi may delay SCREEN_ON receivers for unrestricted-battery-off apps). A 40 s `tick done` was seen once after the app update (cold start).
+
 ## Release check 0.27.3 (2026-12-23, instant redraw after sleep)
 - Done: diagnostic log analysed (Xiaomi, Android 17, batteryUnrestricted=false): ticks are skipped while the screen is off in Doze (gaps up to 30 min, heartbeat repairs), and each wake-up tick took 4 s because of the flip burst. Animations are now gated on `showedPreviousMinute` (`TickState.last` minute == now minute - 1).
 - Not verifiable here: the phone. Expect: waking after a long sleep shows the right time at once; the flip still plays on ordinary minute changes while the screen is on. Missed ticks in Doze themselves cannot be fixed by the app; owner can set battery to "No restrictions".

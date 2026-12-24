@@ -8,7 +8,7 @@ import android.os.Build
 import kotlin.concurrent.thread
 
 /**
- * Redraws the widget the moment the owner turns the screen on or unlocks, if the last minute tick is more than a minute old, and as soon as
+ * Redraws the widget the moment the owner turns the screen on or unlocks, if the widget does not show the current minute, and as soon as
  * the system's next alarm changes (so a new alarm shows at once). These broadcasts cannot be declared in the manifest, so a receiver is
  * registered while this process lives; every minute tick (which revives the process) and every widget update makes sure it is registered.
  */
@@ -31,7 +31,7 @@ object ScreenWake {
                         try {
                             com.clockweather.app.data.DiagLog.log(c, "wake ${i.action?.substringAfterLast('.')} last-minute-tick=${(System.currentTimeMillis() - com.clockweather.app.data.TickState.last(c)) / 1000}s ago")
                             if (i.action == android.app.AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED) ClockWidgetProvider.updateAll(c.applicationContext)
-                            else ClockWidgetProvider.repair(c.applicationContext, onlyIfStale = true, staleMs = 65_000L)
+                            else ClockWidgetProvider.repair(c.applicationContext, wrongMinuteOnly = true)
                         } catch (t: Throwable) { com.clockweather.app.data.DiagLog.error(c, "wake", t) } finally { pending.finish() }
                     }
                 }

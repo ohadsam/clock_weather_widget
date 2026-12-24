@@ -145,6 +145,13 @@ class RepoHygieneTest {
         }
     }
 
+    @Test fun searchFindsTheDiagnosticLogAndOtherButtons() {
+        // 0.27.4: search listed only switches and sliders, so "diagnostic log" and "repair now" were not found
+        val index = read("app/src/main/java/com/clockweather/app/ui/SearchIndex.kt")
+        for (name in listOf("diag_title", "health_repair", "alarm_open", "bedside_try_night", "allow_calendar", "use_my_location"))
+            assertTrue(index.contains("\"$name\" to \"sec_"), "$name must be searchable")
+    }
+
     @Test fun everySearchLabelPointsToAKnownSection() {
         // a label whose section is missing from SECTIONS crashed Settings and Search (0.21.0 - 0.24.0)
         val index = read("app/src/main/java/com/clockweather/app/ui/SearchIndex.kt")

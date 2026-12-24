@@ -253,9 +253,21 @@ open class ClockWidgetProvider : AppWidgetProvider() {
             idsByKind(context, AppWidgetManager.getInstance(context)).flatMap { it.second.toList() }
 
         /** Re-arm the minute tick and redraw. With [onlyIfStale] the redraw happens only when the last tick is over 2 minutes old. */
-        fun repair(context: Context, onlyIfStale: Boolean = false, staleMs: Long = 2 * 60_000L) {
+        fun repair(context: Context, onlyIfStale: Boolean = false, staleMs: Long = 2 * 60_000L, wrongMinuteOnly: Boolean = false) {
             TickScheduler.scheduleNext(context)
-            val age = (System.currentTimeMillis() - TickState.last(context)) / 1000
+            val nowMs = System.currentTimeMillis()
+            val age = (nowMs - TickState.last(context)) / 1000
+            // wake-ups (screen on): what matters is whether the widget shows THIS minute, not how many seconds ago it was drawn - the minute alarm of a sleeping phone
+            // runs 7-20 s late, so a draw 56 s ago is already the wrong minute
+            if (wrongMinuteOnly) {
+                val shown = TickState.last(context) / 60_000L; val current = nowMs / 60_000L
+                if (shown == current) { DiagLog.log(context, "repair skipped: widget already shows this minute (drawn ${age}s ago)"); return }
+                DiagLog.log(context, "repair redraws at once: widget shows minute -${current - shown} (drawn ${age}s ago)")
+                TickState.mark(context)
+                updateAll(context)
+                DiagLog.log(context, "repair drew in ${System.currentTimeMillis() - nowMs} ms")
+                return
+            }
             if (onlyIfStale && age * 1000 < staleMs) { DiagLog.log(context, "repair skipped: last minute tick ${age}s ago is fresh"); return }
             DiagLog.log(context, "repair redraws (last minute tick ${age}s ago, onlyIfStale=$onlyIfStale)")
             TickState.mark(context)
