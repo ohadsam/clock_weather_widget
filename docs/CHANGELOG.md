@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.27.6
+- FIX: the widget still showed an old minute for 10-40 s after the screen came on (diagnostic log 0.27.5: the process is killed while the screen is off, the screen-on receiver dies with it, and the minute alarm was a plain `RTC` alarm that only fired when the phone woke by itself). The minute alarm is now `RTC_WAKEUP`, so the widget is already drawn with the right minute (plain, ~150 ms) when the screen turns on. Cost: one short wake-up per minute.
+- FIX: a tick that is more than 3 s late no longer plays the 4-second flip (it showed the old digits flipping slowly on top of the delay); the right time is drawn at once.
+
 ## 0.27.5
 - NEW: Settings -> Permissions has a "Battery optimization" row showing at a glance whether the app is unrestricted or restricted (`PowerManager.isIgnoringBatteryOptimizations`), with a button that opens the system battery-optimization list. No new manifest permission (the settings list needs none). It is counted in the permissions summary and is searchable.
 

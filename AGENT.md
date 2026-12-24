@@ -1,5 +1,10 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.27.6 (2026-12-24, wake-up alarm)
+- Analysis of the 0.27.5 log: after `MY_PACKAGE_REPLACED` only 3 lines are new, but the older part shows: ticks while the screen is off arrive when the phone wakes (`late` 7-40 s), the process had been killed (`screen-wake receiver registered` again after a 578 s gap), so no SCREEN_ON redraw happened; the late tick then played the flip (3.6-5 s). Fixes: RTC_WAKEUP alarm + no animation for ticks > 3 s late.
+- Trade-off, say it openly: one wake-up per minute costs some battery. In deep Doze Android still limits exact alarms to about one per 9 minutes; the screen-on path covers that. If the owner prefers battery, revert `TickScheduler` to `RTC`.
+- Not verifiable here: the phone.
+
 ## Release check 0.27.5 (2026-12-24, battery row)
 - Done: Permissions card row with the battery-optimization state and a button to the system list. Not verifiable here: the intent opens the right screen on Xiaomi/Android 17 (falls back to app settings if it fails).
 

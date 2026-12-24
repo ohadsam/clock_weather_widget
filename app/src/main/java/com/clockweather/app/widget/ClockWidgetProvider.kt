@@ -101,7 +101,9 @@ open class ClockWidgetProvider : AppWidgetProvider() {
         // the flip / fade / loop animations only make sense when the widget was showing the previous minute; after missed ticks (screen off, Doze) or a second tick in the
         // same minute the right time is pushed at once, plain, so waking the phone never shows the old time for the length of an animation
         val nowMs = now.toEpochMilli()
-        val showedPreviousMinute = TickState.last(context) / 60_000L == nowMs / 60_000L - 1
+        // a tick more than 3 s late means the owner has been looking at the old minute already: no 4 s flip on top of that, show the right time at once
+        val onTime = nowMs % 60_000L < 3_000L || com.clockweather.core.widget.Rotation.valid(SettingsStore.load(context).agendaRotateSeconds) < 60 && TickState.rotating(context) > 0
+        val showedPreviousMinute = onTime && TickState.last(context) / 60_000L == nowMs / 60_000L - 1
         TickState.mark(context)
         val settings = SettingsStore.load(context)
         val zone = java.time.ZoneId.systemDefault()

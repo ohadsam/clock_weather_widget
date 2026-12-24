@@ -46,7 +46,7 @@ object DiagLog {
         val exact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || am?.canScheduleExactAlarms() == true
         val version = runCatching { Updater.installedName(ctx) }.getOrDefault("?")
         return "ClockWise $version | ${Build.MANUFACTURER} ${Build.MODEL} | Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) | " +
-            "exactAlarms=$exact | batteryUnrestricted=${pm?.isIgnoringBatteryOptimizations(ctx.packageName)} | powerSave=${pm?.isPowerSaveMode} | doze=${pm?.isDeviceIdleMode} | tz=${ZoneId.systemDefault()} | standbyBucket=${bucket(ctx)} | alarmType=RTC (does not wake a sleeping phone; screen-on redraws instead)"
+            "exactAlarms=$exact | batteryUnrestricted=${pm?.isIgnoringBatteryOptimizations(ctx.packageName)} | powerSave=${pm?.isPowerSaveMode} | doze=${pm?.isDeviceIdleMode} | tz=${ZoneId.systemDefault()} | standbyBucket=${bucket(ctx)} | alarmType=RTC_WAKEUP"
     }
 
     private fun bucket(ctx: Context): String = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) "n/a" else runCatching {

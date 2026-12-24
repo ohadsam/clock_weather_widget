@@ -232,7 +232,7 @@
     <string name="whats_new_ok">Got it</string>
     <string name="sec_whats_new">What\'s new</string>
     <string name="sec_whats_new_sum">Version %1$s</string>
-    <string name="whats_new_body">0.27.5:\n• Settings > Permissions now has a Battery optimization row that shows whether the app is restricted, with a button to the battery settings\n• Fix: the clock shows the right minute at once when the screen turns on, and search also finds buttons and headings (such as Diagnostic log)</string>
+    <string name="whats_new_body">0.27.6:\n• Fix: when the screen turns on, the clock already shows the right minute (the minute alarm now briefly wakes the phone)\n• A late update no longer plays the slow flip animation</string>
     <string name="steps_unsupported">This device has no step counter.</string>
     <string name="perm_steps">Physical activity (steps)</string>
     <string name="perm_steps_why">To count today\'s steps from the phone\'s step counter. Never sent anywhere.</string>

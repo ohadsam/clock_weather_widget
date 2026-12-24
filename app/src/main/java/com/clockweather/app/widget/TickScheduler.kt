@@ -7,7 +7,8 @@ import android.content.Intent
 import android.os.Build
 import com.clockweather.core.clock.TickMath
 
-/** Wakes the widget on the next minute boundary so the flip happens on time. One alarm at a time, re-armed by each tick. */
+/** Wakes the widget on the next minute boundary so the flip happens on time. RTC_WAKEUP: a plain RTC alarm waits for the phone to wake by itself, which on Xiaomi made the
+ * widget show an old minute for 10-40 s after the screen came on (diagnostic log 2026-12-24); the screen-off draw is plain and takes ~150 ms. One alarm at a time, re-armed by each tick. */
 object TickScheduler {
     const val ACTION_TICK = "com.clockweather.app.TICK"
 
@@ -21,8 +22,8 @@ object TickScheduler {
         val at = TickMath.nextTickMs(nowMs, com.clockweather.app.data.TickState.rotating(ctx))
         val pi = pending(ctx)
         val exactOk = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || am.canScheduleExactAlarms()
-        if (exactOk) am.setExactAndAllowWhileIdle(AlarmManager.RTC, at, pi)
-        else am.setAndAllowWhileIdle(AlarmManager.RTC, at, pi)
+        if (exactOk) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
+        else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
         com.clockweather.app.data.DiagLog.log(ctx, "armed next tick in ${(at - nowMs) / 1000.0}s exact=$exactOk")
     }
 
