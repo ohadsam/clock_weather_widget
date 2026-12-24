@@ -63,7 +63,7 @@ fun PermissionsSection() {
     val special = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { refresh++ }
     val music = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> if (ok) com.clockweather.app.widget.ClockWidgetProvider.updateAll(ctx); refresh++ }
     val parking = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { refresh++ }
-    val granted = refresh.let { listOf(has(ctx, Manifest.permission.ACCESS_COARSE_LOCATION), has(ctx, Manifest.permission.READ_CALENDAR), exactAlarms(ctx), canInstall(ctx), com.clockweather.app.data.StepSource.granted(ctx), com.clockweather.app.data.Notifier.canPost(ctx), com.clockweather.app.data.SpecialEventsSource.providerGranted(ctx), com.clockweather.app.music.MusicWatcher.granted(ctx), com.clockweather.app.data.FindMyCarSource.granted(ctx)) }
+    val granted = refresh.let { listOf(has(ctx, Manifest.permission.ACCESS_COARSE_LOCATION), has(ctx, Manifest.permission.READ_CALENDAR), exactAlarms(ctx), canInstall(ctx), com.clockweather.app.data.StepSource.granted(ctx), com.clockweather.app.data.Notifier.canPost(ctx), com.clockweather.app.data.SpecialEventsSource.providerGranted(ctx), com.clockweather.app.music.MusicWatcher.granted(ctx), com.clockweather.app.data.FindMyCarSource.granted(ctx), batteryUnrestricted(ctx)) }
     SectionCard(stringResource(R.string.sec_permissions), stringResource(R.string.sec_permissions_sum, granted.count { it }, granted.size)) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.permissions_hint), style = MaterialTheme.typography.bodySmall)
@@ -75,6 +75,7 @@ fun PermissionsSection() {
             if (com.clockweather.app.data.SpecialEventsSource.installed(ctx)) PermRow(stringResource(R.string.perm_special), stringResource(R.string.perm_special_why), granted[6], { special.launch(com.clockweather.app.data.SpecialEventsSource.PERMISSION) }) { appSettings(ctx) }
             if (com.clockweather.app.music.MusicWatcher.installed(ctx)) PermRow(stringResource(R.string.perm_music), stringResource(R.string.perm_music_why), granted[7], { music.launch(com.clockweather.app.music.MusicWatcher.PERMISSION) }) { appSettings(ctx) }
             if (com.clockweather.app.data.FindMyCarSource.installed(ctx)) PermRow(stringResource(R.string.perm_parking), stringResource(R.string.perm_parking_why), granted[8], { parking.launch(com.clockweather.app.data.FindMyCarSource.PERMISSION) }) { appSettings(ctx) }
+            PermRow(stringResource(R.string.perm_battery) + " (" + stringResource(if (granted[9]) R.string.perm_battery_unrestricted else R.string.perm_battery_optimized) + ")", stringResource(R.string.perm_battery_why), granted[9], null) { batterySettings(ctx) }
             PermRow(stringResource(R.string.perm_install), stringResource(R.string.perm_install_why), granted[3], null) { installSettings(ctx) }
         }
     }
@@ -96,6 +97,12 @@ private fun has(ctx: Context, p: String) = ContextCompat.checkSelfPermission(ctx
 
 private fun exactAlarms(ctx: Context): Boolean =
     Build.VERSION.SDK_INT < Build.VERSION_CODES.S || (ctx.getSystemService(Context.ALARM_SERVICE) as AlarmManager).canScheduleExactAlarms()
+
+/** True when the system does not battery-optimize the app ("Unrestricted" / "No restrictions"); only then do minute alarms run on time with the screen off. */
+private fun batteryUnrestricted(ctx: Context): Boolean =
+    (ctx.getSystemService(Context.POWER_SERVICE) as? android.os.PowerManager)?.isIgnoringBatteryOptimizations(ctx.packageName) == true
+
+private fun batterySettings(ctx: Context) = open(ctx, Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
 
 private fun canInstall(ctx: Context): Boolean = ctx.packageManager.canRequestPackageInstalls()
 

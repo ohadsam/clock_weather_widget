@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.27.5
+- NEW: Settings -> Permissions has a "Battery optimization" row showing at a glance whether the app is unrestricted or restricted (`PowerManager.isIgnoringBatteryOptimizations`), with a button that opens the system battery-optimization list. No new manifest permission (the settings list needs none). It is counted in the permissions summary and is searchable.
+
 ## 0.27.4
 - FIX: the widget could show the previous minute for up to ~20 s when the screen was turned on. From the diagnostic log: the minute alarm is `RTC` (it does not wake a sleeping phone, on purpose) and fires 7-20 s late while the screen is off; the screen-on redraw was skipped because "the last draw was under 65 s ago", although that draw was the previous minute. The screen-on / unlock redraw now compares MINUTES (does the widget show this minute?) and draws at once, plain; the late tick that follows no longer animates.
 - FIX: global search now finds buttons, hints and headings, not only switches and sliders: "Diagnostic log" (and copy / share / clear), "Repair now", open alarm app, night / desk try buttons, calendar permission, "use my location", guide and more (`SearchIndex.LABELS`, new hygiene test).

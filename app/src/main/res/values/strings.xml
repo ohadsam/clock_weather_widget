@@ -220,6 +220,10 @@
     <string name="perm_calendar_why">לבאנר האירועים של היום (גוגל קלנדר מסתנכרן ליומן המכשיר). קריאה בלבד.</string>
     <string name="perm_exact">התראות מדויקות</string>
     <string name="perm_exact_why">כדי שהשעון יתחלף בדיוק בתחילת הדקה.</string>
+    <string name="perm_battery">אופטימיזציית סוללה</string>
+    <string name="perm_battery_unrestricted">ללא הגבלות</string>
+    <string name="perm_battery_optimized">מוגבל</string>
+    <string name="perm_battery_why">כדי שהשעון יתעדכן בזמן גם כשהמסך כבוי, בחר לאפליקציה \"ללא הגבלות\" / \"לא לבצע אופטימיזציה\". ב-Xiaomi: אבטחה ← סוללה ← ClockWise.</string>
     <string name="perm_install">התקנת עדכונים</string>
     <string name="perm_install_why">כדי להתקין עדכון של האפליקציה מתוך האפליקציה.</string>
     <string name="perm_allow">אפשר</string>
@@ -228,7 +232,7 @@
     <string name="whats_new_ok">הבנתי</string>
     <string name="sec_whats_new">מה חדש</string>
     <string name="sec_whats_new_sum">גרסה %1$s</string>
-    <string name="whats_new_body">0.27.4:\n• תיקון: כשהמסך נדלק או כשהטלפון נפתח, הווידג\'ט מוצג מיד עם הדקה הנכונה (לפני כן יכול היה להישאר על הדקה הקודמת עד 20 שניות)\n• החיפוש הכללי מוצא עכשיו גם כפתורים וכותרות, כמו \"יומן אבחון\" ו\"תקן עכשיו\"\n• יומן האבחון מכיל פרטים נוספים</string>
+    <string name="whats_new_body">0.27.5:\n• בהגדרות ← הרשאות נוספה שורת \"אופטימיזציית סוללה\" שמראה אם האפליקציה מוגבלת, עם כפתור שפותח את הגדרות הסוללה\n• תיקון: השעון מוצג מיד עם הדקה הנכונה כשהמסך נדלק, והחיפוש מוצא גם כפתורים וכותרות (כמו יומן אבחון)</string>
     <string name="steps_unsupported">אין במכשיר הזה חיישן צעדים.</string>
     <string name="perm_steps">פעילות גופנית (צעדים)</string>
     <string name="perm_steps_why">לספירת הצעדים היום, מחיישן הצעדים של הטלפון. לא נשלח לשום מקום.</string>

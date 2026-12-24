@@ -16,7 +16,7 @@ The promise: **everything stays on the device**; the network is used only for th
 | `READ_UPCOMING` (custom permission of the Special Events app) | read the upcoming events straight from its read-only provider (titles, types, dates) | birthdays/memorials in the widget without the calendar export | the calendar export route is used instead |
 | `READ_PARKING` (custom permission of the FindMyCar app) | read which vehicles are parked and their address through FindMyCar's read-only provider | the "Parked vehicles" card | the card says how to allow it, nothing is read |
 | `REQUEST_INSTALL_PACKAGES` | install an app update from inside the app | in-app update | install the APK by hand |
-The Settings -> Permissions screen lists each one with its state and an Allow / Open settings button.
+The Settings -> Permissions screen lists each one with its state and an Allow / Open settings button. It also shows the battery-optimization state of the app (read-only check, opens the system list; no permission is declared for it).
 
 ## 2. Network hosts (HTTPS only)
 | Host | What is sent | When |

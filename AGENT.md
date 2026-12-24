@@ -1,5 +1,8 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.27.5 (2026-12-24, battery row)
+- Done: Permissions card row with the battery-optimization state and a button to the system list. Not verifiable here: the intent opens the right screen on Xiaomi/Android 17 (falls back to app settings if it fails).
+
 ## Release check 0.27.4 (2026-12-24, wake redraw by minute, search)
 - Done: log analysis (Xiaomi): screen-off ticks are 7-20 s late (RTC alarm, drift +0.25 s/min) and a wake in that window showed the old minute; `repair(wrongMinuteOnly)` fixes it; search labels extended; extra log lines.
 - Not verifiable here: the phone. If a stale minute still appears right after waking, the new log lines `repair redraws at once: widget shows minute -N` / `repair drew in N ms` tell whether the wake broadcast came late (Xiaomi may delay SCREEN_ON receivers for unrestricted-battery-off apps). A 40 s `tick done` was seen once after the app update (cold start).

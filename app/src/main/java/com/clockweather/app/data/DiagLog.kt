@@ -49,7 +49,7 @@ object DiagLog {
             "exactAlarms=$exact | batteryUnrestricted=${pm?.isIgnoringBatteryOptimizations(ctx.packageName)} | powerSave=${pm?.isPowerSaveMode} | doze=${pm?.isDeviceIdleMode} | tz=${ZoneId.systemDefault()} | standbyBucket=${bucket(ctx)} | alarmType=RTC (does not wake a sleeping phone; screen-on redraws instead)"
     }
 
-    private fun bucket(ctx: Context): String = runCatching {
+    private fun bucket(ctx: Context): String = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) "n/a" else runCatching {
         val b = (ctx.getSystemService(Context.USAGE_STATS_SERVICE) as android.app.usage.UsageStatsManager).appStandbyBucket
         when (b) { 5 -> "EXEMPTED"; 10 -> "ACTIVE"; 20 -> "WORKING_SET"; 30 -> "FREQUENT"; 40 -> "RARE"; 45 -> "RESTRICTED"; 50 -> "NEVER"; else -> b.toString() }
     }.getOrDefault("?")

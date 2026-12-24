@@ -55,6 +55,7 @@ object SearchIndex {
         "privacy_body" to "sec_privacy",
         "quiet_hint" to "sec_show",
         "shabbat_mode_hint" to "sec_show",
+        "perm_battery" to "sec_permissions",
         "weekly_backup" to "sec_backup",
         "themes_gallery" to "sec_look",
         "pocket_metal" to "sec_look",
