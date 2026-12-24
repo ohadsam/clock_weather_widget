@@ -40,6 +40,8 @@ data class RenderState(
     val fade: Float = 1f,
     /** The moment the rotating banners pick their item from (during a fade-out it is the previous slot); null = [now]. */
     val bannerNow: Instant? = null,
+    /** True only when pushing to the real widget with the system TextClock on: the picture leaves the time out (the preview inside the app always draws it). */
+    val nativeTime: Boolean = false,
 )
 
 /** One extra place of the multi-place weather panel. */

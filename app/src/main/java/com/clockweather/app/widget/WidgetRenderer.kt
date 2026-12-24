@@ -157,6 +157,7 @@ object WidgetRenderer {
         fun digits() = WorldClock.digits(local.hour, local.minute, use24)
 
         fun drawClock(r: RectF) {
+            if (st.nativeTime && com.clockweather.core.widget.NativeClock.face(s) != null) return // the system TextClock sits here
             when (s.clockStyle) {
                 ClockStyle.FLIP -> drawFlip(r)
                 ClockStyle.DIGITAL -> {

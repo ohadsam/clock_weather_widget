@@ -305,11 +305,16 @@ open class ClockWidgetProvider : AppWidgetProvider() {
                     .copy(flipFrom = flipFrom, flipProgress = progress, animMs = animMs, lidOpen = lidOpen, fade = fade, bannerNow = bannerNow)
                 else if (own) Snapshot.build(context, now, flipFrom, progress, kind, animMs, lidOpen, widgetId = id, fade = fade, bannerNow = bannerNow) else shared
                 val (wDp, hDp) = sizeDp(manager.getAppWidgetOptions(id), context)
-                val bmp = WidgetRenderer.render(context, (wDp * density).toInt(), (hDp * density).toInt(), density, st)
+                // optional system TextClock for the time (the launcher updates it itself, exactly on the minute); the picture then leaves the time out
+                val shaped = st.kind.shape(st.settings)
+                val face = com.clockweather.core.widget.NativeClock.face(shaped)
+                val plan = com.clockweather.core.widget.WidgetLayout.plan(wDp, hDp, st.settings, kind)
+                val box = if (face != null) com.clockweather.core.widget.NativeClock.box(plan, shaped) else null
+                val bmp = WidgetRenderer.render(context, (wDp * density).toInt(), (hDp * density).toInt(), density, if (face != null && box != null) st.copy(nativeTime = true) else st)
                 val rv = RemoteViews(context.packageName, R.layout.widget_clock)
                 rv.setImageViewBitmap(R.id.widget_image, bmp)
                 rv.setContentDescription(R.id.widget_image, Speech.describe(st))
-                val plan = com.clockweather.core.widget.WidgetLayout.plan(wDp, hDp, st.settings, kind)
+                setNativeClock(rv, face, box, shaped, wDp, hDp, density)
                 val intents = HashMap<com.clockweather.core.widget.TapTarget, PendingIntent?>()
                 com.clockweather.core.widget.TapZones.rows(plan).forEachIndexed { i, target ->
                     rv.setOnClickPendingIntent(ROW_IDS[i], intents.getOrPut(target) { WidgetTaps.pending(context, target, st.settings, id) })
@@ -330,6 +335,30 @@ open class ClockWidgetProvider : AppWidgetProvider() {
             } catch (t: Throwable) {
                 // one widget failing to draw must not stop the others, and the reason must be visible in Settings -> Widget status
                 DiagLog.error(context, "push widget $id ($kind)", t)
+            }
+        }
+
+        /** Show (or hide) the system TextClock over the clock area: right face, colour like the picture clock's digits, 12 / 24 h as chosen, box set by padding. */
+        private fun setNativeClock(rv: RemoteViews, face: com.clockweather.core.widget.NativeClock.Face?, box: com.clockweather.core.widget.NativeClock.Box?, s: com.clockweather.core.widget.WidgetSettings, wDp: Int, hDp: Int, density: Float) {
+            val ids = mapOf(
+                com.clockweather.core.widget.NativeClock.Face.THIN to R.id.native_clock_thin, com.clockweather.core.widget.NativeClock.Face.BLACK to R.id.native_clock_black,
+                com.clockweather.core.widget.NativeClock.Face.MONO to R.id.native_clock_mono, com.clockweather.core.widget.NativeClock.Face.LIGHT to R.id.native_clock_light,
+            )
+            if (face == null || box == null) { rv.setViewVisibility(R.id.native_clock_box, android.view.View.GONE); return }
+            val pal = com.clockweather.core.widget.Palettes.byId(s.paletteId) ?: com.clockweather.core.widget.Palettes.DEFAULT
+            fun ch(a: Int, b: Int, shift: Int) = (((a shr shift) and 0xFF) * 0.45f + ((b shr shift) and 0xFF) * 0.55f).toInt().coerceIn(0, 255)
+            val color = (0xFF shl 24) or (ch(pal.accent, pal.panelText, 16) shl 16) or (ch(pal.accent, pal.panelText, 8) shl 8) or ch(pal.accent, pal.panelText, 0)
+            val pattern = com.clockweather.core.widget.NativeClock.pattern(s.use24h)
+            rv.setViewVisibility(R.id.native_clock_box, android.view.View.VISIBLE)
+            val top = (box.topDp * density).toInt(); val bottom = ((hDp - box.topDp - box.heightDp).coerceAtLeast(0f) * density).toInt(); val side = (4 * density).toInt()
+            rv.setViewPadding(R.id.native_clock_box, side, top, side, bottom)
+            for ((f, id) in ids) {
+                rv.setViewVisibility(id, if (f == face) android.view.View.VISIBLE else android.view.View.GONE)
+                if (f == face) {
+                    rv.setTextColor(id, color)
+                    rv.setCharSequence(id, "setFormat12Hour", pattern)
+                    rv.setCharSequence(id, "setFormat24Hour", pattern)
+                }
             }
         }
 

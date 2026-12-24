@@ -1,5 +1,9 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.28.0 (2026-12-24, optional TextClock)
+- Done: `nativeClock` setting (default off) + explanation text; `NativeClock` core tests; layout has 4 TextClocks (one per font face) in a padded box under the tap rows.
+- Not verifiable here (CI compiles only): launcher rendering of `autoSizeTextType` TextClock inside RemoteViews, text size matching the old picture, alignment with the clock area on different launchers, `setCharSequence(setFormat12Hour/24Hour)` being honoured. If the size or position is off on the owner's phone, the fix is in `widget_clock.xml` / `setNativeClock` only. The picture clock remains the default and the fallback.
+
 ## Release check 0.27.7 (2026-12-24, snapshot per tick)
 - Done: found why a minute tick with the screen on took 4-5 s (a full `Snapshot.build` per animation frame); frames reuse one snapshot. Not verifiable here: the new duration on the phone (the log lines `data snapshot built in` and `tick done in` show it; expect ~1 s or less).
 - Open idea, not built (needs the owner's decision because fonts/looks change): native `TextClock`/`AnalogClock` in the RemoteViews for the digital / minimal / analog styles. `TextClock` cannot use the app's custom number fonts, the flip-card look cannot be done natively, and positions must be matched to the bitmap layout; the flip style would stay a bitmap.

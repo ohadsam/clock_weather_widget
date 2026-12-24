@@ -224,6 +224,8 @@
     <string name="perm_battery_unrestricted">unrestricted</string>
     <string name="perm_battery_optimized">restricted</string>
     <string name="perm_battery_why">So the clock updates on time while the screen is off, set the app to \"Unrestricted\" / \"Don\'t optimize\". On Xiaomi: Security > Battery > ClockWise.</string>
+    <string name="native_clock">System clock (TextClock) instead of a picture</string>
+    <string name="native_clock_note">Default (off): the time is painted into the widget picture, in every font and look, with the flip animation, but it is only refreshed when the app wakes up (usually within a second, sometimes late while the phone sleeps).\nOn: the time is a real Android clock view, like the manufacturers\' clock widgets. The launcher updates it itself exactly on the minute, with no dependence on the app and no battery cost. Trade-off: it works only with the plain digital look (thin / bold / mono) or minimal, in the default number font; no animation, no shadow and no graded digit colour. Other looks (flip, analog, pocket watch, stacked, pill, golden clock) stay a picture.</string>
     <string name="perm_install">Install updates</string>
     <string name="perm_install_why">To install an app update from inside the app.</string>
     <string name="perm_allow">Allow</string>
@@ -232,7 +234,7 @@
     <string name="whats_new_ok">Got it</string>
     <string name="sec_whats_new">What\'s new</string>
     <string name="sec_whats_new_sum">Version %1$s</string>
-    <string name="whats_new_body">0.27.7:\n• Delay fix: the new minute appeared 3-5 s late because every frame of the flip animation reloaded all the data. The data is now loaded once and the minute changes within about a second</string>
+    <string name="whats_new_body">0.28.0:\n• New: an optional real system clock (TextClock) in Settings > Look, off by default. The launcher updates it exactly on the minute, like the manufacturers\' clock widgets. Works with the plain digital and minimal looks, without animation. Full explanation next to the switch</string>
     <string name="steps_unsupported">This device has no step counter.</string>
     <string name="perm_steps">Physical activity (steps)</string>
     <string name="perm_steps_why">To count today\'s steps from the phone\'s step counter. Never sent anywhere.</string>

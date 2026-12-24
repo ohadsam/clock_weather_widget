@@ -39,6 +39,9 @@ The widget shows candle lighting and when Shabbat or the holiday ends together, 
 ## Browsing days
 The "Date and holidays" card on Home now also shows the candle-lighting, end-of-Shabbat and fast times. Tap it to browse: previous / next day, previous / next week, "Today", or "Pick a date". For the chosen day you see the Gregorian and Hebrew date, holidays, weekly portion, Omer, the Shabbat / holiday / fast times, sunrise, sunset and nightfall, and your calendar events; below, "From here on" lists the next notable days (holidays, fasts, Shabbat times). Tap one to jump to it. Times use the active place (Settings -> Places).
 
+## System clock (TextClock)
+Settings -> Look -> "System clock (TextClock) instead of a picture". Off (default): the time is part of the widget picture - every font and look, with the flip animation - but it refreshes when the app wakes (normally within a second). On: the time is a real Android clock, like the stock clock widgets: the launcher updates it exactly on the minute, with no battery cost. It works only with the plain digital look (thin / bold / mono) or minimal, in the default number font, with no animation or shadow; flip, analog, pocket watch, stacked, pill and golden clock stay pictures. The in-app preview always shows the picture version.
+
 ## Battery optimization
 Settings -> Permissions shows whether Android battery optimization restricts the app. For a clock that updates on time with the screen off, set it to unrestricted (on Xiaomi: Security -> Battery -> ClockWise -> No restrictions). The button opens the system list; come back and the state refreshes.
 

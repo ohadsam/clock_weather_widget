@@ -103,6 +103,7 @@ Status: DONE (verified as noted) · CODE (written, needs CI/phone proof) · ART 
 | R96 | (owner, 2026-12-10) Tighter rows when the hourly row is off, hourly row half size, font and a colour per text line, small animated pocket watch on the digital clock, wrong Shabbat times for "My location" | CODE 0.15.0; phone check pending |
 | R97 | (owner, 2026-12-10) Weekly portion before candle times, both only from Friday; an option to see the active parkings in the widget itself | CODE 0.15.1; phone check pending |
 | R98 | (owner, 2026-12-10) Parking not visible in the widget; global search for everything in the app; more colours and gradients for the card clock and backgrounds | CODE 0.16.0 (parking row now on by default); phone check pending |
+| R124 | (owner, 2026-12-24) Offer the system TextClock as an option in settings (default as now) with an explanation of the difference | CODE 0.28.0 (`nativeClock` + `NativeClock`; needs a phone check) |
 | R123 | (owner, 2026-12-24) Still delays; research how other widgets (HTC, stock clock widgets) show the exact time | CODE 0.27.7 (animation frames share one data snapshot: 4 s -> ~1 s) + research notes in CHANGELOG / ARCHITECTURE |
 | R122 | (owner, 2026-12-24) Still not showing the right time after updating to 0.27.5 (log attached) | CODE 0.27.6 (`RTC_WAKEUP` minute alarm, no flip on late ticks) |
 | R121 | (owner, 2026-12-24) Check the battery-optimization state directly in the permissions check, to verify the setup | CODE 0.27.5 (Permissions row + button) |

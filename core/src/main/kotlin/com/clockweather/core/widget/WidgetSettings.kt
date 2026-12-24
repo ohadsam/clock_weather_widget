@@ -157,6 +157,8 @@ data class WidgetSettings(
     val weatherWarnings: Boolean = false,
     /** After sunset the widget stops animating (a quiet night look; the dim palette is [autoDayNight]). */
     val calmAtNight: Boolean = false,
+    /** The time is a real system TextClock (updated by the launcher itself, exact to the second) for the plain digital and minimal looks; the picture clock stays the default. */
+    val nativeClock: Boolean = false,
     /** Write a backup file to Downloads once a week (no storage permission: Android 10+ only). */
     val weeklyBackup: Boolean = false,
     /** Notify once when a vehicle (from FindMyCar) has been parked this many hours; 0 = off. */

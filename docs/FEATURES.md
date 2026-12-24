@@ -64,6 +64,7 @@ Rotating banners (events, parked vehicles): every 10-60 s as chosen (default 30)
 - Countdown end: one exact `RTC_WAKEUP` alarm per running countdown -> `CountdownReceiver` -> notification channel per (sound x vibration) combination, insistent ring until dismissed or 5 minutes.
 - Jewish events (`JewishEvents`): the date line of the widget also shows the next Rosh Chodesh / fast / holiday when it is within `jewishEventsDays`; the `jewish` card lists the next six.
 - Weather warnings (`WeatherWarnings`, `WeatherWarningAlerts`): heat, strong wind, high UV on the weather card and as an opt-in notification once a day.
+- Optional system clock (`nativeClock`, default off): a real `TextClock` over the clock area for the plain digital and minimal looks, updated by the launcher itself on the system minute (`NativeClock`, `ClockWidgetProvider.setNativeClock`, `res/layout/widget_clock.xml`); the picture leaves the time out (`RenderState.nativeTime`), the in-app preview always draws it.
 - Golden and blue hour (`GoldenHour`) on the sun card. Calm night (`calmAtNight`): no animations after sunset. Per-widget number font, places count and tomorrow line.
 - Readable text on light wallpapers (`textColor`, `textPlatePct`) and a small pocket watch beside the digital clock (`goldenClock`).
 - Today card: "Read my day aloud" (phone text-to-speech) and, from 18:00, tomorrow's first calendar event. Parked card: navigate button (`geo:` link) and an opt-in "parked N hours" reminder. Weekly backup to Downloads (`WeeklyBackupWorker`).

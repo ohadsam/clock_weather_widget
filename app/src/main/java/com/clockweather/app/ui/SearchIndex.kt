@@ -85,6 +85,7 @@ object SearchIndex {
         "clock_size" to "sec_look",
         "use_24h" to "sec_look",
         "calm_animations" to "sec_look",
+        "native_clock" to "sec_look",
         "animate_weather" to "sec_look",
         "widget_language" to "sec_look",
         "show_clock" to "sec_show",

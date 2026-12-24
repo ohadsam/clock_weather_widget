@@ -62,6 +62,7 @@ Scope: **W** = affects the home-screen widget, **D** = the in-app dashboard, **S
 | `showJewishEvents` | `Boolean` | `true` | Widget date line: also show the next Jewish special day when none is today. |
 | `jewishEventsDays` | `Int` | `3` | How many days ahead that line looks (1-14). |
 | `weatherWarnings` | `Boolean` | `false` | Notify once a day about heat, strong wind or high UV at the active place (opt-in; needs the notification permission). |
+| `nativeClock` | `Boolean` | `false` | The time is a real system `TextClock` (updated by the launcher exactly on the minute) instead of digits painted into the widget picture. Only for the plain digital (thin / bold / mono) and minimal looks in the default number font; no animation, shadow or graded digit colour. Other looks stay a picture. |
 | `calmAtNight` | `Boolean` | `false` | No widget animations between sunset and sunrise. |
 | `backgroundGradient` | `String` | `none` | Two-colour gradient behind the widget (`aurora`, `dusk`, `ocean`, `ember`, `forest`, `candy`, `mono`, `gold`, `sky`, `rose`, `lagoon`, `royal`; see `BackgroundGradients`); drawn at `backgroundAlphaPct`. |
 | `textColor` | `String` | `auto` | Colour of loose text on the wallpaper: `auto` (theme), `light`, `dark`, `gold`, `sky`, `mint`, `rose`. |
