@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.27.7
+- FIX (the real delay): the new minute appeared 3-5 s after the minute boundary. Every one of the 8 flip frames rebuilt the whole data snapshot (calendar query, alarm, steps, music, parking, settings: ~0.5 s each), so the burst that is designed to last 0.45 s took 4 s and the new digits only landed at its end. The frames of one tick now share the snapshot built for the first frame (`frameCache`), so the flip takes about a second. The same saving applies to the banner fade, the pocket-watch lid and the weather loop. The log shows `data snapshot ... built in N ms`.
+- RESEARCH (how stock clock widgets stay exact): Google / Samsung / HTC-style clock widgets do not draw the time themselves. They use `TextClock` / `AnalogClock` inside RemoteViews; the launcher process updates those views from the system time tick, so they never wait for an app alarm or process, and cost no battery. ClockWise draws the whole face as one bitmap, so it depends on its own alarm. See `docs/ARCHITECTURE.md` for the hybrid option (native `TextClock` for the digital / minimal styles).
+
 ## 0.27.6
 - FIX: the widget still showed an old minute for 10-40 s after the screen came on (diagnostic log 0.27.5: the process is killed while the screen is off, the screen-on receiver dies with it, and the minute alarm was a plain `RTC` alarm that only fired when the phone woke by itself). The minute alarm is now `RTC_WAKEUP`, so the widget is already drawn with the right minute (plain, ~150 ms) when the screen turns on. Cost: one short wake-up per minute.
 - FIX: a tick that is more than 3 s late no longer plays the 4-second flip (it showed the old digits flipping slowly on top of the delay); the right time is drawn at once.

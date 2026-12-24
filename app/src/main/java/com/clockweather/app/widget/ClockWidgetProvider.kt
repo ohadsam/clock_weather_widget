@@ -89,6 +89,11 @@ open class ClockWidgetProvider : AppWidgetProvider() {
     }
 
     private fun tick(context: Context) {
+        frameCache.set(HashMap())
+        try { tickFrames(context) } finally { frameCache.remove() }
+    }
+
+    private fun tickFrames(context: Context) {
         ScreenWake.ensure(context)
         // Re-arm FIRST: if anything below throws or the process dies, the chain of minute ticks must survive.
         TickScheduler.scheduleNext(context)
@@ -283,13 +288,22 @@ open class ClockWidgetProvider : AppWidgetProvider() {
             com.clockweather.app.data.WearSync.push(context)
         }
 
+        /** While one tick plays its frames: the data snapshot per (kind, own-settings widget) built for the first frame (thread of that tick only). */
+        private val frameCache = ThreadLocal<MutableMap<Pair<WidgetKind, Int?>, RenderState>?>()
+
         private fun pushAll(context: Context, manager: AppWidgetManager, ids: IntArray, kind: WidgetKind, now: Instant = Instant.now(), flipFrom: IntArray? = null, progress: Float = 1f, animMs: Long = -1L, lidOpen: Float = 1f, fade: Float = 1f, bannerNow: Instant? = null) {
             val density = context.resources.displayMetrics.density
             val global = SettingsStore.load(context)
+            val cache = frameCache.get()
             val shared by lazy { Snapshot.build(context, now, flipFrom, progress, kind, animMs, lidOpen, fade = fade, bannerNow = bannerNow) }
             for (id in ids) try {
                 // a widget the owner customised gets its own snapshot; all others share one
-                val st = if (global.perWidget.containsKey(id.toString())) Snapshot.build(context, now, flipFrom, progress, kind, animMs, lidOpen, widgetId = id, fade = fade, bannerNow = bannerNow) else shared
+                val own = global.perWidget.containsKey(id.toString())
+                // the frames of one animation burst reuse the first frame's data (calendar, alarm, steps, music ... cost ~0.5 s per build, which made the 8-frame flip
+                // take 4 s, so the new minute appeared seconds late); only the animation fields change per frame
+                val st = if (cache != null) cache.getOrPut(kind to (if (own) id else null)) { val t1 = System.currentTimeMillis(); Snapshot.build(context, now, kind = kind, widgetId = if (own) id else null).also { DiagLog.log(context, "data snapshot $kind built in ${System.currentTimeMillis() - t1} ms") } }
+                    .copy(flipFrom = flipFrom, flipProgress = progress, animMs = animMs, lidOpen = lidOpen, fade = fade, bannerNow = bannerNow)
+                else if (own) Snapshot.build(context, now, flipFrom, progress, kind, animMs, lidOpen, widgetId = id, fade = fade, bannerNow = bannerNow) else shared
                 val (wDp, hDp) = sizeDp(manager.getAppWidgetOptions(id), context)
                 val bmp = WidgetRenderer.render(context, (wDp * density).toInt(), (hDp * density).toInt(), density, st)
                 val rv = RemoteViews(context.packageName, R.layout.widget_clock)

@@ -232,7 +232,7 @@
     <string name="whats_new_ok">Got it</string>
     <string name="sec_whats_new">What\'s new</string>
     <string name="sec_whats_new_sum">Version %1$s</string>
-    <string name="whats_new_body">0.27.6:\n• Fix: when the screen turns on, the clock already shows the right minute (the minute alarm now briefly wakes the phone)\n• A late update no longer plays the slow flip animation</string>
+    <string name="whats_new_body">0.27.7:\n• Delay fix: the new minute appeared 3-5 s late because every frame of the flip animation reloaded all the data. The data is now loaded once and the minute changes within about a second</string>
     <string name="steps_unsupported">This device has no step counter.</string>
     <string name="perm_steps">Physical activity (steps)</string>
     <string name="perm_steps_why">To count today\'s steps from the phone\'s step counter. Never sent anywhere.</string>

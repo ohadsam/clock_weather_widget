@@ -232,7 +232,7 @@
     <string name="whats_new_ok">הבנתי</string>
     <string name="sec_whats_new">מה חדש</string>
     <string name="sec_whats_new_sum">גרסה %1$s</string>
-    <string name="whats_new_body">0.27.6:\n• תיקון: כשהמסך נדלק, השעון כבר מוצג עם הדקה הנכונה (ההתראה של כל דקה מעירה עכשיו את הטלפון לרגע קצר)\n• עדכון שמאחר לא מפעיל עוד את אנימציית הדפדוף האיטית</string>
+    <string name="whats_new_body">0.27.7:\n• תיקון הדיליי: הדקה החדשה הופיעה 3-5 שניות באיחור כי כל פריים של אנימציית הדפדוף טען מחדש את כל הנתונים. עכשיו הנתונים נטענים פעם אחת והדקה מתחלפת תוך כשנייה</string>
     <string name="steps_unsupported">אין במכשיר הזה חיישן צעדים.</string>
     <string name="perm_steps">פעילות גופנית (צעדים)</string>
     <string name="perm_steps_why">לספירת הצעדים היום, מחיישן הצעדים של הטלפון. לא נשלח לשום מקום.</string>
