@@ -35,5 +35,6 @@ class DayChartTest {
         assertEquals(2, DayChart.nowIndex(hours, base.plusHours(12).plusMinutes(30)))
         assertNull(DayChart.nowIndex(hours, base.plusDays(1)))
         assertEquals("22°", DayChart.label(Metric.TEMP, 21.6)); assertEquals("60%", DayChart.label(Metric.RAIN, 60.0)); assertEquals("–", DayChart.label(Metric.RAIN, null))
+        assertEquals("1.2", DayChart.label(Metric.PRECIP, 1.24)); assertEquals("0", DayChart.label(Metric.PRECIP, 0.0))
     }
 }

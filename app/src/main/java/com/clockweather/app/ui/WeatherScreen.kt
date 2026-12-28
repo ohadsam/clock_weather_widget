@@ -2,6 +2,9 @@ package com.clockweather.app.ui
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
+import com.clockweather.core.weather.WeatherWords
+import com.clockweather.core.weather.DayForecast
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -112,14 +115,14 @@ private fun PlaceForecast(place: PlaceSetting, s: WidgetSettings) {
     val now = remember { LocalDateTime.now(forecast.zone) }
     val series = remember(place.id, dayIndex, metric, s.fahrenheit) { DayChart.series(hours, metric, s.fahrenheit) }
     val dayFmt = DateTimeFormatter.ofPattern("EEE d/M", if (hebrew) Locale("he") else Locale.ENGLISH)
-    val metricColor = when (metric) { Metric.TEMP -> Color(0xFFFF9800); Metric.RAIN -> Color(0xFF4FA3E0); Metric.HUMIDITY -> Color(0xFF26A69A); Metric.UV -> Color(0xFF8E5BD6); Metric.WIND -> Color(0xFF607D8B) }
+    val metricColor = when (metric) { Metric.TEMP -> Color(0xFFFF9800); Metric.RAIN -> Color(0xFF4FA3E0); Metric.PRECIP -> Color(0xFF2E7DC4); Metric.HUMIDITY -> Color(0xFF26A69A); Metric.UV -> Color(0xFF8E5BD6); Metric.WIND -> Color(0xFF607D8B) }
 
     LazyColumn(Modifier.fillMaxWidth(), contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 24.dp)) {
         item { SummaryCard(place, forecast, dayIndex, s, hebrew) }
         item { ChipRow(forecast.days.mapIndexed { i, d -> i to d.date.format(dayFmt) }, { it == dayIndex }, { dayIndex = it }) }
         item {
             ChipRow(
-                listOf(Metric.TEMP to R.string.metric_temp, Metric.RAIN to R.string.metric_rain, Metric.HUMIDITY to R.string.metric_humidity, Metric.UV to R.string.metric_uv, Metric.WIND to R.string.metric_wind).map { it.first.name to stringResource(it.second) },
+                listOf(Metric.TEMP to R.string.metric_temp, Metric.RAIN to R.string.metric_rain, Metric.PRECIP to R.string.metric_precip, Metric.HUMIDITY to R.string.metric_humidity, Metric.UV to R.string.metric_uv, Metric.WIND to R.string.metric_wind).map { it.first.name to stringResource(it.second) },
                 { it == metricName }, { metricName = it },
             )
         }
@@ -135,7 +138,68 @@ private fun PlaceForecast(place: PlaceSetting, s: WidgetSettings) {
                 Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodySmall,
             )
         }
-        items(hours) { h -> HourRow(h, s.fahrenheit) }
+        items(hours) { h -> HourRow(h, s.fahrenheit, hebrew) }
+        item { WordsLegend() }
+    }
+}
+
+private fun levelColor(l: WeatherWords.Level): Color = when (l) {
+    WeatherWords.Level.CALM -> Color(0xFF7A8794)
+    WeatherWords.Level.NOTICE -> Color(0xFFE5A100)
+    WeatherWords.Level.STRONG -> Color(0xFFF06A00)
+    WeatherWords.Level.SEVERE -> Color(0xFFD32F2F)
+}
+
+/** One line of "icon, colour dot, words": the dot colour says how much attention the condition deserves (grey calm, yellow notice, orange strong, red severe). */
+@Composable
+private fun ConditionRow(icon: String, text: String, level: WeatherWords.Level, detail: String? = null) {
+    Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.Top) {
+        Text(icon, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.width(26.dp))
+        Text("●", color = levelColor(level), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(end = 6.dp))
+        Column(Modifier.weight(1f)) {
+            Text(text, style = MaterialTheme.typography.bodyMedium, fontWeight = if (level >= WeatherWords.Level.STRONG) androidx.compose.ui.text.font.FontWeight.Bold else null)
+            if (!detail.isNullOrBlank()) Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f))
+        }
+    }
+}
+
+/** What the day brings in words: rain / snow (strength, amount, chance, the strongest hour), wind and heat (now and the day's peak). */
+@Composable
+private fun ConditionsBlock(f: Forecast, day: DayForecast, dayIndex: Int, cur: com.clockweather.core.weather.CurrentWeather?, s: WidgetSettings, hebrew: Boolean) {
+    val hours = f.hoursOf(day.date)
+    val precip = WeatherWords.ofDayPrecipitation(day, hours, hebrew)
+    val none = stringResource(R.string.no_precipitation)
+    ConditionRow("☔", precip?.text ?: none, precip?.level ?: WeatherWords.Level.CALM, precip?.detail)
+    val peakWind = hours.filter { it.windKmh != null }.maxByOrNull { it.windKmh!! }
+    val windNow = cur?.windKmh?.let { WeatherWords.wind(it, hebrew) to WeatherWords.windText(it, hebrew) }
+    val windPeak = peakWind?.let { WeatherWords.wind(it.windKmh, hebrew) to (WeatherWords.windText(it.windKmh, hebrew) + (if (hebrew) " ב-" else " at ") + "%02d:00".format(it.time.hour)) }
+    val nowLabel = stringResource(R.string.cond_now); val peakLabel = stringResource(R.string.cond_peak)
+    val windText = listOfNotNull(windNow?.second?.let { "$nowLabel: $it" }, windPeak?.second?.let { "$peakLabel: $it" }).joinToString("\n").ifEmpty { null }
+    if (windText != null) ConditionRow("💨", windText, maxOf(windNow?.first?.level ?: WeatherWords.Level.CALM, windPeak?.first?.level ?: WeatherWords.Level.CALM))
+    val hot = hours.maxByOrNull { it.feelsC ?: it.tempC }
+    val heatNow = cur?.let { WeatherWords.heat(it.tempC, it.feelsLikeC, it.humidityPct, it.sky, hebrew)?.let { w -> w to (w.text + (it.feelsLikeC?.let { fl -> " · " + stringResource(R.string.feels_like) + " " + TempFormat.short(fl, s.fahrenheit) } ?: "")) } }
+    val heatPeak = hot?.let { WeatherWords.heat(it.tempC, it.feelsC, it.humidityPct, it.sky, hebrew)?.let { w -> w to (w.text + " · " + TempFormat.short(it.feelsC ?: it.tempC, s.fahrenheit) + (if (hebrew) " ב-" else " at ") + "%02d:00".format(it.time.hour)) } }
+    val heatText = listOfNotNull(if (dayIndex == 0) heatNow?.second?.let { "$nowLabel: $it" } else null, heatPeak?.second?.let { "$peakLabel: $it" }).joinToString("\n").ifEmpty { null }
+    if (heatText != null) ConditionRow("🌡", heatText, maxOf(if (dayIndex == 0) heatNow?.first?.level ?: WeatherWords.Level.CALM else WeatherWords.Level.CALM, heatPeak?.first?.level ?: WeatherWords.Level.CALM))
+}
+
+/** The scales behind the words, so "light rain" or "strong wind" can be read as numbers. */
+@Composable
+private fun WordsLegend() {
+    var open by rememberSaveable { mutableStateOf(false) }
+    Card(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
+        Column(Modifier.padding(12.dp)) {
+            Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { open = !open }, verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.legend_title), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                Text(if (open) "▴" else "▾", style = MaterialTheme.typography.titleMedium)
+            }
+            if (open) {
+                Text(stringResource(R.string.legend_rain), style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.legend_wind), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp))
+                Text(stringResource(R.string.legend_heat), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp))
+                Text(stringResource(R.string.legend_dots), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp))
+            }
+        }
     }
 }
 
@@ -156,6 +220,7 @@ private fun SummaryCard(place: PlaceSetting, f: Forecast, dayIndex: Int, s: Widg
                 cur?.humidityPct?.let { Text("💧 $it%", style = MaterialTheme.typography.bodySmall) }
                 cur?.feelsLikeC?.let { Text("${stringResource(R.string.feels_like)} ${TempFormat.short(it, s.fahrenheit)} · ${com.clockweather.core.weather.Comfort.word(it, hebrew)}", style = MaterialTheme.typography.bodyMedium) }
                 f.hoursOf(day.date).mapNotNull { it.uvIndex }.maxOrNull()?.let { Text("UV ${Math.round(it)} · ${com.clockweather.core.weather.Comfort.uvWord(it, hebrew)}", style = MaterialTheme.typography.bodySmall) }
+                ConditionsBlock(f, day, dayIndex, cur, s, hebrew)
                 val ctx = androidx.compose.ui.platform.LocalContext.current
                 androidx.compose.material3.TextButton(onClick = { com.clockweather.app.data.SourceApps.openUrl(ctx, "https://www.windy.com/?rain,${place.lat},${place.lon},8") }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.rain_radar)) }
             }
@@ -164,13 +229,28 @@ private fun SummaryCard(place: PlaceSetting, f: Forecast, dayIndex: Int, s: Widg
 }
 
 @Composable
-private fun HourRow(h: HourPoint, fahrenheit: Boolean) {
-    Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text("%02d:00".format(h.time.hour), Modifier.width(56.dp), style = MaterialTheme.typography.bodyLarge)
-        SkyIcon(h.sky, h.isDay, sizeDp = 32)
-        Text(TempFormat.short(h.tempC, fahrenheit), Modifier.width(52.dp).padding(start = 8.dp), style = MaterialTheme.typography.titleMedium)
-        MiniBar(Modifier.weight(1f).padding(horizontal = 6.dp), "☂", h.rainChancePct, Color(0xFF4FA3E0))
-        MiniBar(Modifier.weight(1f), "💧", h.humidityPct, Color(0xFF26A69A))
+private fun HourRow(h: HourPoint, fahrenheit: Boolean, hebrew: Boolean) {
+    val words = remember(h, hebrew) { WeatherWords.ofHour(h, hebrew) }
+    Column(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 16.dp, vertical = 4.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text("%02d:00".format(h.time.hour), Modifier.width(56.dp), style = MaterialTheme.typography.bodyLarge)
+            SkyIcon(h.sky, h.isDay, sizeDp = 32)
+            Text(TempFormat.short(h.tempC, fahrenheit), Modifier.width(52.dp).padding(start = 8.dp), style = MaterialTheme.typography.titleMedium)
+            MiniBar(Modifier.weight(1f).padding(horizontal = 6.dp), "☂", h.rainChancePct, Color(0xFF4FA3E0))
+            MiniBar(Modifier.weight(1f), "💧", h.humidityPct, Color(0xFF26A69A))
+        }
+        // the same words as the day summary, for this hour: rain / snow strength and amount, wind, how the temperature feels
+        val muted = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f)
+        val text = androidx.compose.ui.text.buildAnnotatedString {
+            fun seg(icon: String, t: String?, level: WeatherWords.Level) {
+                if (t == null) return
+                if (length > 0) append("   ")
+                pushStyle(androidx.compose.ui.text.SpanStyle(color = levelColor(level))); append("● "); pop()
+                append("$icon $t")
+            }
+            seg("☂", words.precipitation, words.precipLevel); seg("💨", words.wind, words.windLevel); seg("🌡", words.heat, words.heatLevel)
+        }
+        if (text.isNotEmpty()) Text(text, Modifier.padding(start = 56.dp, top = 2.dp), style = MaterialTheme.typography.bodySmall, color = muted)
     }
 }
 

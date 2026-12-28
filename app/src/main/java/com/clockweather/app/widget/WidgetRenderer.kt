@@ -23,6 +23,7 @@ import com.clockweather.core.widget.PocketMetal
 import com.clockweather.core.sun.Zmanim
 import com.clockweather.core.weather.TempFormat
 import com.clockweather.core.weather.WeatherOutlook
+import com.clockweather.core.weather.WeatherWords
 import com.clockweather.core.widget.ClockStyle
 import com.clockweather.core.widget.Palette
 import com.clockweather.core.widget.Palettes
@@ -604,8 +605,15 @@ object WidgetRenderer {
             val age = Freshness.ageMinutes(f.fetchedAtEpochSec, st.now.epochSecond)
             val staleNote = if (Freshness.level(age) != Freshness.Level.FRESH && f.fetchedAtEpochSec > 0) " · " + Freshness.label(age, st.hebrew) else ""
             val tomorrow = if (s.showTomorrow) com.clockweather.core.weather.TomorrowText.of(f, st.now, s.fahrenheit, st.hebrew) else null
-            val line = (if (s.showOutlook) WeatherOutlook.text(outlook, left.rainChancePct, st.hebrew) else (cur?.sky ?: day.sky).label(st.hebrew)) + staleNote + (tomorrow?.let { "  ·  $it" } ?: "")
-            fitText(line, lowerLeft, withAlpha(pal.panelText, 85), 11.5f, align = startAlign(), shadow = false)
+            // in words, not only the chance: first line = rain / snow strength, amount and chance (else the outlook); second line = how hot it feels and the wind
+            val words = WeatherWords.widgetLines(f, st.now, s.fahrenheit, st.hebrew)
+            val first = words.first ?: (if (s.showOutlook) WeatherOutlook.text(outlook, left.rainChancePct, st.hebrew) else (cur?.sky ?: day.sky).label(st.hebrew))
+            val line = first + staleNote + (tomorrow?.let { "  ·  $it" } ?: "")
+            if (words.second != null && lowerLeft.height() >= dp(22f)) {
+                val half = lowerLeft.height() / 2f
+                fitText(line, RectF(lowerLeft.left, lowerLeft.top, lowerLeft.right, lowerLeft.top + half), withAlpha(pal.panelText, 85), 10.5f, align = startAlign(), shadow = false)
+                fitText(words.second, RectF(lowerLeft.left, lowerLeft.top + half, lowerLeft.right, lowerLeft.bottom), withAlpha(pal.panelText, 95), 10.5f, align = startAlign(), shadow = false)
+            } else fitText(line, lowerLeft, withAlpha(pal.panelText, 85), 11.5f, align = startAlign(), shadow = false)
             if (s.showHiLo) {
                 val hiLo = RectF(if (rtl) textLeft else textRight - tempW, box.centerY(), if (rtl) textLeft + tempW else textRight, box.bottom - dp(3f))
                 val txt = "${TempFormat.short(day.maxC, s.fahrenheit)}/${TempFormat.short(day.minC, s.fahrenheit)}"

@@ -1,5 +1,9 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.29.0 (2026-12-28, weather in words)
+- Done: `WeatherWords` + tests (scales: rain mm/h, snow, wind km/h, heat with humidity), weather screen summary / hour rows / PRECIP metric / key, Home card, widget panel two lines.
+- Not verifiable here: the layout on the phone (widget panel lower area is ~24 dp: two lines at 10.5 dp may truncate on narrow widgets, text shrinks to 8 dp then ellipsizes); the thresholds are standard scales but "sharav" and "hazy and humid" are heuristics (no visibility or wind-direction data in the request). If wanted, add `visibility` and `wind_direction_10m` to the Open-Meteo request and probe it first.
+
 ## Release check 0.28.0 (2026-12-24, optional TextClock)
 - Done: `nativeClock` setting (default off) + explanation text; `NativeClock` core tests; layout has 4 TextClocks (one per font face) in a padded box under the tap rows.
 - Not verifiable here (CI compiles only): launcher rendering of `autoSizeTextType` TextClock inside RemoteViews, text size matching the old picture, alignment with the clock area on different launchers, `setCharSequence(setFormat12Hour/24Hour)` being honoured. If the size or position is off on the owner's phone, the fix is in `widget_clock.xml` / `setNativeClock` only. The picture clock remains the default and the fallback.

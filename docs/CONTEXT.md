@@ -118,6 +118,8 @@ Widget-first native Android app. The home-screen widget is the product: a big, b
 | `core/src/test/kotlin/com/clockweather/core/hebrew/JewishEventsTest.kt` | Tests of that list |
 | `core/src/main/kotlin/com/clockweather/core/sun/GoldenHour.kt` | Golden and blue hour windows from sunrise/sunset |
 | `core/src/test/kotlin/com/clockweather/core/sun/GoldenHourTest.kt` | Tests of those windows |
+| `core/src/main/kotlin/com/clockweather/core/weather/WeatherWords.kt` | Words for the numbers: rain / snow strength and amount, wind, heat (sharav, humid heat ...), the day's precipitation line, the widget's two weather lines |
+| `core/src/test/kotlin/com/clockweather/core/weather/WeatherWordsTest.kt` | Tests of those words and scales |
 | `core/src/main/kotlin/com/clockweather/core/weather/WeatherWarnings.kt` | Heat / strong wind / high UV warnings for a day |
 | `core/src/test/kotlin/com/clockweather/core/weather/WeatherWarningsTest.kt` | Tests of those warnings |
 | `app/src/main/java/com/clockweather/app/data/WeatherWarningAlerts.kt` | One-a-day weather-warning notification check |

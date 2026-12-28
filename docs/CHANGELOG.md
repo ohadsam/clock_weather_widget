@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.29.0
+- NEW: weather in words, in the app and in the widget (`WeatherWords`, pure and tested). Rain and snow now say how hard (drizzle, light / moderate / heavy / torrential rain, light / heavy snow, freezing rain, hail, thunderstorm) and how much (mm), next to the chance in %. Wind says calm / light / moderate / strong / very strong / gale / storm with km/h. Heat says pleasant ... hot, hot and humid, sharav (hot and dry), severe and extreme heat, hazy and humid (an estimate from humidity and a clear sky: the forecast has no visibility), and cold words down to freezing; "feels like" is used when known.
+- App, weather screen: the summary has precipitation (strongest hour, total, chance), wind and heat lines (now and the day's peak, with the hour) with a colour dot for how much attention it deserves; every hour row has a second line with the same three words for that hour; new chart metric "Amount (mm)" with the value of the highest bar (the rain % chart also labels its highest bar); a collapsible key explains every scale. Home weather card shows the two lines too.
+- Widget: the weather panel's lower area has two lines: rain / snow in words with amount and chance (else the outlook as before), and heat with "feels like" plus wind. Narrow panels shrink the text; single-line panels keep the old line.
+- Not done: the six-hour strip and the multi-place cells of the widget stay graphical (too small for words).
+
 ## 0.28.0
 - NEW: optional system clock. Settings -> Look -> "System clock (TextClock) instead of a picture" (`nativeClock`, OFF by default, so nothing changes unless chosen). The time becomes a real Android `TextClock` over the clock area, updated by the launcher itself on the system minute (exact, no app alarm, no battery cost) like stock clock widgets. Works for the plain digital looks (thin / bold / mono) and minimal, in the default number font; the picture leaves the time out. Limits (explained next to the switch): no flip animation, no shadow, no graded digit colour; flip, analog, pocket watch, stacked, pill, golden clock and custom number fonts stay pictures. The in-app preview always draws the picture version. Pure decision logic in `NativeClock` (tested); view wiring in `ClockWidgetProvider.setNativeClock`.
 

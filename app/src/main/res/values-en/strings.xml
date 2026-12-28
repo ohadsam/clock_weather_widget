@@ -234,7 +234,7 @@
     <string name="whats_new_ok">Got it</string>
     <string name="sec_whats_new">What\'s new</string>
     <string name="sec_whats_new_sum">Version %1$s</string>
-    <string name="whats_new_body">0.28.0:\n• New: an optional real system clock (TextClock) in Settings > Look, off by default. The launcher updates it exactly on the minute, like the manufacturers\' clock widgets. Works with the plain digital and minimal looks, without animation. Full explanation next to the switch</string>
+    <string name="whats_new_body">0.29.0:\n• Weather in words: drizzle / light / heavy rain / snow, how many mm, wind strength and how the heat feels (hot and humid, sharav, severe heat, cold ...) next to the percentages\n• In the app: in the summary, in every hour, in a new precipitation amount chart and in a key that explains each word\n• In the widget: two small lines under the temperature</string>
     <string name="steps_unsupported">This device has no step counter.</string>
     <string name="perm_steps">Physical activity (steps)</string>
     <string name="perm_steps_why">To count today\'s steps from the phone\'s step counter. Never sent anywhere.</string>
@@ -387,6 +387,15 @@
     <string name="special_events_enable_hint">In the Special Events app turn on export to calendar (Settings > Export to calendar) and allow calendar access here.</string>
     <string name="special_events_missing">Install the Special Events app to see birthdays, memorials and other events here.</string>
     <string name="metric_uv">UV</string>
+    <string name="metric_precip">Amount (mm)</string>
+    <string name="no_precipitation">No precipitation expected</string>
+    <string name="cond_now">Now</string>
+    <string name="cond_peak">Day peak</string>
+    <string name="legend_title">Key: what the words mean</string>
+    <string name="legend_rain">Precipitation (mm per hour): drizzle up to 0.5 · light rain up to 2.5 · moderate rain up to 7.5 · heavy rain up to 20 · torrential above 20. Snow (mm of water): light up to 0.5 · snow up to 2 · heavy above 2. Day total: small up to 2 mm · moderate up to 10 · large up to 25 · exceptional above 25. The percentage is the chance that it falls, not how much.</string>
+    <string name="legend_wind">Wind (km/h): calm up to 6 · light up to 20 · moderate up to 30 · strong up to 50 · very strong up to 75 · gale up to 100 · storm above 100.</string>
+    <string name="legend_heat">Heat (by \"feels like\" when known): pleasant 19-24 · warm 24-28 · hot 28-32 · very hot / hot and humid 32-35 · sharav (hot and dry, humidity up to 35%) or very hot and humid 35-38 · severe heat 38-42 · extreme heat above 42. \"Hazy and humid\" is an estimate from high humidity and a clear sky, because the forecast has no visibility. Cold: below 13 cool · below 5 cold · below 0 freezing.</string>
+    <string name="legend_dots">The coloured dot: grey normal · yellow worth noticing · orange strong · red severe.</string>
     <string name="metric_wind">Wind</string>
     <string name="feels_like">Feels like</string>
     <string name="rain_radar">Rain radar (browser)</string>

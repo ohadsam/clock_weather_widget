@@ -50,12 +50,20 @@ fun HourChart(series: ChartSeries, nowIndex: Int?, color: Color, animKey: Any, l
         // grid
         for (k in 0..2) drawLine(grid, Offset(padL, y(k / 2f)), Offset(size.width - padR, y(k / 2f)), strokeWidth = 1.dp.toPx())
         when (series.metric) {
-            Metric.RAIN -> {
+            Metric.RAIN, Metric.PRECIP -> {
                 val barW = (plotW / n) * 0.62f
                 for (i in 0 until n) {
                     val f = series.fraction(i) ?: continue
                     val h = (bottom - top) * f * p
                     drawRoundRect(color, Offset(x(i) - barW / 2f, bottom - h), Size(barW, h.coerceAtLeast(1f)), CornerRadius(barW / 3f))
+                }
+                // the value of the highest bar (and of any bar that is clearly there), so the amount can be read, not guessed
+                val maxI = (0 until n).filter { (series.values[it] ?: 0.0) > 0.0 }.maxByOrNull { series.values[it]!! }
+                val show = ((p - 0.7f) / 0.3f).coerceIn(0f, 1f)
+                if (maxI != null && show > 0f) {
+                    val f = series.fraction(maxI) ?: 0f
+                    paint.color = ink.copy(alpha = show).toArgb(); paint.textSize = 12.dp.toPx()
+                    drawIntoCanvas { it.nativeCanvas.drawText(DayChart.label(series.metric, series.values[maxI]), x(maxI), bottom - (bottom - top) * f - 6.dp.toPx(), paint) }
                 }
             }
             else -> {

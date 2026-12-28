@@ -148,6 +148,10 @@ internal fun WeatherTile(st: RenderState, index: Int, animate: Boolean, onOpen: 
                 Text(s.places.firstOrNull { it.id == s.activePlaceId }?.name ?: "", style = MaterialTheme.typography.bodyMedium)
                 f.current?.let { Text(TempFormat.short(it.tempC, s.fahrenheit), style = MaterialTheme.typography.displaySmall) }
                 Text("${TempFormat.short(day.maxC, s.fahrenheit)} / ${TempFormat.short(day.minC, s.fahrenheit)}" + (f.todayRemaining(st.now)?.rainChancePct?.let { "   ☂ $it%" } ?: ""), style = MaterialTheme.typography.bodyMedium)
+                com.clockweather.core.weather.WeatherWords.widgetLines(f, st.now, s.fahrenheit, st.hebrew).let { w ->
+                    w.first?.let { Text("☔ $it", style = MaterialTheme.typography.bodyMedium) }
+                    w.second?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+                }
                 com.clockweather.core.weather.WeatherWarnings.of(day, f.hours.filter { it.time.toLocalDate() == day.date }, s.fahrenheit, st.hebrew).forEach { Text("⚠ " + it.text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error) }
                 if (s.showAirQuality) com.clockweather.app.data.AirQualityRepository.cached(LocalContext.current)?.let { r -> com.clockweather.core.weather.AirQuality.line(r, st.hebrew)?.let { Text(it, style = MaterialTheme.typography.bodySmall) } }
             }
