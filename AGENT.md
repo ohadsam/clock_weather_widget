@@ -1,5 +1,9 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.29.1 (2026-12-31, partial updates for the system clock)
+- Hypothesis (not provable here): re-sending the full RemoteViews each minute / screen-on makes the launcher rebuild the TextClock view; partial updates avoid it. Added `pushed widget` timing log. If the owner still sees ~2 s, the log shows `render` vs `send` (bitmap size, up to 1.6 MP = 6 MB ARGB through binder); next step would be a smaller bitmap or a launcher-specific cause (Xiaomi/HyperOS widget host).
+- Not verifiable here: everything on the phone.
+
 ## Release check 0.29.0 (2026-12-28, weather in words)
 - Done: `WeatherWords` + tests (scales: rain mm/h, snow, wind km/h, heat with humidity), weather screen summary / hour rows / PRECIP metric / key, Home card, widget panel two lines.
 - Not verifiable here: the layout on the phone (widget panel lower area is ~24 dp: two lines at 10.5 dp may truncate on narrow widgets, text shrinks to 8 dp then ellipsizes); the thresholds are standard scales but "sharav" and "hazy and humid" are heuristics (no visibility or wind-direction data in the request). If wanted, add `visibility` and `wind_direction_10m` to the Open-Meteo request and probe it first.

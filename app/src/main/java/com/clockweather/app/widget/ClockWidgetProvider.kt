@@ -90,7 +90,10 @@ open class ClockWidgetProvider : AppWidgetProvider() {
 
     private fun tick(context: Context) {
         frameCache.set(HashMap())
-        try { tickFrames(context) } finally { frameCache.remove() }
+        // with the system TextClock on, the per-minute redraw only swaps the picture (partial update): the clock view is not rebuilt, so it never blinks or waits;
+        // a full update every 10th minute (and every settings change / repair) re-sends everything as a safety net
+        partialMode.set((System.currentTimeMillis() / 60_000L) % 10L != 0L)
+        try { tickFrames(context) } finally { frameCache.remove(); partialMode.remove() }
     }
 
     private fun tickFrames(context: Context) {
@@ -271,7 +274,8 @@ open class ClockWidgetProvider : AppWidgetProvider() {
                 if (shown == current) { DiagLog.log(context, "repair skipped: widget already shows this minute (drawn ${age}s ago)"); return }
                 DiagLog.log(context, "repair redraws at once: widget shows minute -${current - shown} (drawn ${age}s ago)")
                 TickState.mark(context)
-                updateAll(context)
+                partialMode.set(true)
+                try { updateAll(context) } finally { partialMode.remove() }
                 DiagLog.log(context, "repair drew in ${System.currentTimeMillis() - nowMs} ms")
                 return
             }
@@ -289,6 +293,8 @@ open class ClockWidgetProvider : AppWidgetProvider() {
         }
 
         /** While one tick plays its frames: the data snapshot per (kind, own-settings widget) built for the first frame (thread of that tick only). */
+        /** True while a tick or a screen-on repair pushes: with the system TextClock only the picture is replaced (see [tick]). */
+        private val partialMode = ThreadLocal<Boolean?>()
         private val frameCache = ThreadLocal<MutableMap<Pair<WidgetKind, Int?>, RenderState>?>()
 
         private fun pushAll(context: Context, manager: AppWidgetManager, ids: IntArray, kind: WidgetKind, now: Instant = Instant.now(), flipFrom: IntArray? = null, progress: Float = 1f, animMs: Long = -1L, lidOpen: Float = 1f, fade: Float = 1f, bannerNow: Instant? = null) {
@@ -310,11 +316,14 @@ open class ClockWidgetProvider : AppWidgetProvider() {
                 val face = com.clockweather.core.widget.NativeClock.face(shaped)
                 val plan = com.clockweather.core.widget.WidgetLayout.plan(wDp, hDp, st.settings, kind)
                 val box = if (face != null) com.clockweather.core.widget.NativeClock.box(plan, shaped) else null
+                val tR = System.currentTimeMillis()
                 val bmp = WidgetRenderer.render(context, (wDp * density).toInt(), (hDp * density).toInt(), density, if (face != null && box != null) st.copy(nativeTime = true) else st)
+                val renderMs = System.currentTimeMillis() - tR
                 val rv = RemoteViews(context.packageName, R.layout.widget_clock)
                 rv.setImageViewBitmap(R.id.widget_image, bmp)
                 rv.setContentDescription(R.id.widget_image, Speech.describe(st))
-                setNativeClock(rv, face, box, shaped, wDp, hDp, density)
+                val partial = partialMode.get() == true && face != null && box != null
+                if (!partial) setNativeClock(rv, face, box, shaped, wDp, hDp, density)
                 val intents = HashMap<com.clockweather.core.widget.TapTarget, PendingIntent?>()
                 com.clockweather.core.widget.TapZones.rows(plan).forEachIndexed { i, target ->
                     rv.setOnClickPendingIntent(ROW_IDS[i], intents.getOrPut(target) { WidgetTaps.pending(context, target, st.settings, id) })
@@ -331,7 +340,10 @@ open class ClockWidgetProvider : AppWidgetProvider() {
                 rv.setViewVisibility(R.id.tap_desk, if (roomy && nightBtn && deskBtn) android.view.View.VISIBLE else android.view.View.GONE)
                 rv.setOnClickPendingIntent(R.id.tap_desk, open(context, "desk", 910_000 + id))
                 wireMusic(context, rv, st, plan)
-                manager.updateAppWidget(id, rv)
+                val tU = System.currentTimeMillis()
+                if (partial) manager.partiallyUpdateAppWidget(id, rv) else manager.updateAppWidget(id, rv)
+                // where the time goes (only for plain redraws, not for animation frames): drawing the picture, handing it to the launcher, and its size
+                if (cache == null || flipFrom == null && animMs < 0 && fade >= 1f) DiagLog.log(context, "pushed widget $id $kind: render ${renderMs} ms, send ${System.currentTimeMillis() - tU} ms, picture ${bmp.width}x${bmp.height} (${bmp.byteCount / 1024} KB), ${if (partial) "partial" else "full"}${if (face != null) ", system clock" else ""}")
             } catch (t: Throwable) {
                 // one widget failing to draw must not stop the others, and the reason must be visible in Settings -> Widget status
                 DiagLog.error(context, "push widget $id ($kind)", t)

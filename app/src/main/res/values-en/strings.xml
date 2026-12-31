@@ -234,7 +234,7 @@
     <string name="whats_new_ok">Got it</string>
     <string name="sec_whats_new">What\'s new</string>
     <string name="sec_whats_new_sum">Version %1$s</string>
-    <string name="whats_new_body">0.29.0:\n• Weather in words: drizzle / light / heavy rain / snow, how many mm, wind strength and how the heat feels (hot and humid, sharav, severe heat, cold ...) next to the percentages\n• In the app: in the summary, in every hour, in a new precipitation amount chart and in a key that explains each word\n• In the widget: two small lines under the temperature</string>
+    <string name="whats_new_body">0.29.1:\n• System clock: the minute update and the screen-on redraw now replace only the picture (partial update) and no longer rebuild the clock view, so it shows at once without a delay\n• The diagnostic log shows how long each update takes to draw and send</string>
     <string name="steps_unsupported">This device has no step counter.</string>
     <string name="perm_steps">Physical activity (steps)</string>
     <string name="perm_steps_why">To count today\'s steps from the phone\'s step counter. Never sent anywhere.</string>

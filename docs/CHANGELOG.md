@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.29.1
+- FIX (system clock mode): every minute and every screen-on the whole widget view was re-sent (`updateAppWidget`), so the launcher rebuilt the clock view together with the picture and could show it late or blank for a moment. Now ticks and screen-on repairs send only the new picture (`partiallyUpdateAppWidget`, same layout, clock view untouched); a full update still happens on every settings change, every repair button, and every 10th minute as a safety net.
+- LOG: every plain redraw logs `pushed widget N KIND: render X ms, send Y ms, picture WxH (KB), partial|full, system clock`, so a slow launcher hand-over (big picture) can be told apart from a slow draw.
+- NOTE: the in-widget TextClock itself is updated by the launcher process on the system minute; if a delay of seconds remains, the log lines show whether our side is fast.
+
 ## 0.29.0
 - NEW: weather in words, in the app and in the widget (`WeatherWords`, pure and tested). Rain and snow now say how hard (drizzle, light / moderate / heavy / torrential rain, light / heavy snow, freezing rain, hail, thunderstorm) and how much (mm), next to the chance in %. Wind says calm / light / moderate / strong / very strong / gale / storm with km/h. Heat says pleasant ... hot, hot and humid, sharav (hot and dry), severe and extreme heat, hazy and humid (an estimate from humidity and a clear sky: the forecast has no visibility), and cold words down to freezing; "feels like" is used when known.
 - App, weather screen: the summary has precipitation (strongest hour, total, chance), wind and heat lines (now and the day's peak, with the hour) with a colour dot for how much attention it deserves; every hour row has a second line with the same three words for that hour; new chart metric "Amount (mm)" with the value of the highest bar (the rain % chart also labels its highest bar); a collapsible key explains every scale. Home weather card shows the two lines too.
