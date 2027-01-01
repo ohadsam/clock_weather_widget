@@ -234,7 +234,7 @@
     <string name="whats_new_ok">Got it</string>
     <string name="sec_whats_new">What\'s new</string>
     <string name="sec_whats_new_sum">Version %1$s</string>
-    <string name="whats_new_body">0.29.1:\n• System clock: the minute update and the screen-on redraw now replace only the picture (partial update) and no longer rebuild the clock view, so it shows at once without a delay\n• The diagnostic log shows how long each update takes to draw and send</string>
+    <string name="whats_new_body">0.29.2:\n• Fixed the delay of a few seconds before the new minute shows while the screen is on: the flip animation is now limited to 0.45 s of real time, late frames are skipped, and the new minute is always shown at the end\n• The log shows how long the animation took and how many frames were skipped</string>
     <string name="steps_unsupported">This device has no step counter.</string>
     <string name="perm_steps">Physical activity (steps)</string>
     <string name="perm_steps_why">To count today\'s steps from the phone\'s step counter. Never sent anywhere.</string>

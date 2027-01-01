@@ -1,5 +1,8 @@
 # AGENT.md - memory for the next session
 
+## Release check 0.29.2 (2027-01-01, flip burst time budget)
+- Evidence: owner's log: screen-off ticks 0.15 s, screen-on ticks 3.7-4.3 s (snapshot at :00.1, final push at :03.9); sends are 1-2 ms, renders ~20 ms, so the time is in the animation frames (unlogged, ~0.2 s each, likely launcher / binder back-pressure with 1.4 MB bitmaps while it is visible). Fix: wall-clock budget + frame skipping. Not verifiable here: how many frames are skipped on the phone (see `flip burst took` in the log); if the animation turns out choppy the next step is smaller frame bitmaps (only the changed card region) or a TextClock-only mode without animation.
+
 ## Release check 0.29.1 (2026-12-31, partial updates for the system clock)
 - Hypothesis (not provable here): re-sending the full RemoteViews each minute / screen-on makes the launcher rebuild the TextClock view; partial updates avoid it. Added `pushed widget` timing log. If the owner still sees ~2 s, the log shows `render` vs `send` (bitmap size, up to 1.6 MP = 6 MB ARGB through binder); next step would be a smaller bitmap or a launcher-specific cause (Xiaomi/HyperOS widget host).
 - Not verifiable here: everything on the phone.

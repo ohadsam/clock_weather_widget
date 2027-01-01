@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.29.2
+- FIX (root cause of the "few seconds" delay, from the owner's 0.29.1 log): with the screen on, the flip burst of 8 frames took ~3.8 s (`minute tick draws` at :00.0, the last push at :03.9) while a tick with the screen off took 0.15 s, so the new minute was fully visible only after the animation. The burst now runs on a wall-clock budget of `FlipMath.DURATION_MS` (450 ms): frames whose time has passed are skipped, the last frame (the new minute) is always pushed, and the log says `flip burst took N ms, K of 8 frames skipped`.
+- The 0.29.1 partial update applies only to the system-clock mode (the log shows `full` because the owner's widgets were in the normal picture mode).
+
 ## 0.29.1
 - FIX (system clock mode): every minute and every screen-on the whole widget view was re-sent (`updateAppWidget`), so the launcher rebuilt the clock view together with the picture and could show it late or blank for a moment. Now ticks and screen-on repairs send only the new picture (`partiallyUpdateAppWidget`, same layout, clock view untouched); a full update still happens on every settings change, every repair button, and every 10th minute as a safety net.
 - LOG: every plain redraw logs `pushed widget N KIND: render X ms, send Y ms, picture WxH (KB), partial|full, system clock`, so a slow launcher hand-over (big picture) can be told apart from a slow draw.

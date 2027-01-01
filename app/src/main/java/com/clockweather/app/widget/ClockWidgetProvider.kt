@@ -142,15 +142,22 @@ open class ClockWidgetProvider : AppWidgetProvider() {
         for ((k, ids) in idsByKind(context, manager)) if (k !in flipKinds && k !in rotKinds) pushAll(context, manager, ids, k, now)
         if (flipKinds.isNotEmpty()) {
             val burst = FlipMath.burst()
+            // the animation must take FlipMath.DURATION_MS in real time, however slow a frame is: the owner's log showed 8 frames taking ~3.8 s on a busy launcher, so
+            // the new minute appeared seconds late. Frames whose time has already passed are skipped; the last frame (the new minute) is always pushed
+            val t0 = System.currentTimeMillis()
+            val step = FlipMath.DURATION_MS / FlipMath.FRAMES.toLong()
+            var skipped = 0
             for ((i, p) in burst.withIndex()) {
+                if (i < burst.size - 1 && System.currentTimeMillis() - t0 > (i + 1) * step) { skipped++; continue }
                 // the banner fades out over the first half of the flip and the next item fades in over the second half
                 val half = i < burst.size / 2
                 val fade = (if (half) 1f - (i + 1f) / (burst.size / 2f + 1f) else (i - burst.size / 2 + 1f) / (burst.size - burst.size / 2 + 0f)).coerceIn(0f, 1f)
                 for ((k, ids) in idsByKind(context, manager)) if (k in flipKinds) {
                     if (k in rotKinds) pushAll(context, manager, ids, k, now, from, p, fade = fade, bannerNow = if (half) old else null) else pushAll(context, manager, ids, k, now, from, p)
                 }
-                if (p < 1f) Thread.sleep(FlipMath.DURATION_MS / FlipMath.FRAMES.toLong())
+                if (p < 1f) { val wait = (i + 1) * step - (System.currentTimeMillis() - t0); if (wait > 0) Thread.sleep(wait) }
             }
+            DiagLog.log(context, "flip burst took ${System.currentTimeMillis() - t0} ms, $skipped of ${burst.size} frames skipped")
         }
         playBannerFade(context, manager, rotKinds - flipKinds, now, period)
         playLidOpening(context, manager, settings, animate, now)
